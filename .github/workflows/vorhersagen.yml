@@ -1,0 +1,67 @@
+name: Vorhersagen aktualisieren
+on:
+  schedule:
+    - cron: "47 17 * * *"          # Tageslauf
+      timezone: "Europe/Berlin"
+    - cron: "12 18 * * *"          # zweiter Versuch, falls der erste fehlt
+      timezone: "Europe/Berlin"
+    - cron: "7 10-20 * * *"        # stündlich an Spieltagen
+      timezone: "Europe/Berlin"
+    - cron: "2-57/5 10-20 * * *"   # Endwerte, Prüfung alle 5 Minuten
+      timezone: "Europe/Berlin"
+  push:
+    branches: [main]
+    paths: ["site/**", "ausfaelle.json", ".github/workflows/vorhersagen.yml"]
+  workflow_dispatch:
+    inputs:
+      alles:
+        description: "Kompletten Tageslauf sofort ausführen"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:                       # nie zwei Läufe gleichzeitig
+  group: vorhersagen
+  cancel-in-progress: false
+jobs:
+  lauf:
+    # Privat: keine Website im kostenlosen Tarif, und die Läufe würden das Freikontingent verbrauchen.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main                # nach einer Wartezeit den neuesten Stand nehmen
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install --quiet -r requirements.txt
+      - name: Fälliges berechnen
+        id: lauf
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ALLES: ${{ (github.event_name == 'workflow_dispatch' && inputs.alles) && '--alles' || '' }}
+        run: python3 lauf.py $ALLES
+      - name: Ergebnis sichern
+        if: steps.lauf.outputs.geaendert == 'true'
+        run: |
+          git config user.name "Vorhersage-Lauf"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add zustand archiv site/daten
+          git commit --quiet -m "Vorhersagen $(TZ=Europe/Berlin date '+%d.%m.%Y %H:%M')"
+          git pull --quiet --rebase origin main
+          git push --quiet origin HEAD:main
+      - uses: actions/configure-pages@v6
+        if: steps.lauf.outputs.geaendert == 'true' || github.event_name == 'push'
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.lauf.outputs.geaendert == 'true' || github.event_name == 'push'
+        with:
+          path: site
+      - uses: actions/deploy-pages@v5
+        if: steps.lauf.outputs.geaendert == 'true' || github.event_name == 'push'

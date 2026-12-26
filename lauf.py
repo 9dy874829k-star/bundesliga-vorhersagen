@@ -1,0 +1,59 @@
+"""Betrieb der Website. Wird vom Zeitplan aufgerufen und erledigt nur, was gerade fällig ist.
+
+  python3 lauf.py                  fällige Aufgaben
+  python3 lauf.py --alles          kompletter Tageslauf sofort
+  python3 lauf.py --pruefe-quoten  zeigt, ob alle Vereinsnamen der Quoten erkannt werden (kostet 2 Credits)
+"""
+import argparse, datetime as dt, json, os, sys
+from pathlib import Path
+from betrieb.ablage import laden, speichern
+from betrieb.ablauf import laufen
+from betrieb.quellen import Quellen, QuellenFehler
+from modell.daten import BERLIN, DatenFehler, LIGEN, VEREINE
+
+HIER = Path(__file__).parent
+
+
+def lies_ausfaelle(datei):
+    a = json.loads(datei.read_text(encoding="utf-8")) if datei.exists() else []
+    for x in a:
+        for k in ("spieler", "team", "grund", "quelle", "datum"):
+            if not x.get(k):
+                raise DatenFehler(f"ausfaelle.json: Feld {k!r} fehlt bei {x.get('spieler', '?')}")
+        if x["team"] not in VEREINE.values():
+            raise DatenFehler(f"ausfaelle.json: unbekannter Verein {x['team']!r}")
+        for k in ("datum", "rueckkehr"):
+            if x.get(k):
+                dt.date.fromisoformat(x[k])
+        if not str(x["quelle"]).startswith("https://"):
+            raise DatenFehler(f"ausfaelle.json: Quelle von {x['spieler']} muss mit https:// beginnen")
+    return a
+
+
+def main():
+    p = argparse.ArgumentParser(); p.add_argument("--alles", action="store_true"); p.add_argument("--pruefe-quoten", action="store_true"); a = p.parse_args()
+    q, jetzt = Quellen(), dt.datetime.now(BERLIN)
+    try:
+        if a.pruefe_quoten:
+            for l in LIGEN:
+                w, rest = q.quoten(l, jetzt)
+                print(l, len(w), "Spiele mit mindestens 3 Anbietern, Restcredits", rest)
+                for k, v in w.items(): print("  ", " - ".join(k), v["quote"], v["anbieter"], "Anbieter, Stand", v["stand"])
+            return 0
+        V, aus = json.loads((HIER / "ergebnisse/werte.json").read_text()), lies_ausfaelle(HIER / "ausfaelle.json")
+        e = laufen(laden(HIER), jetzt, q, aus, V, alles=a.alles)
+        if e:
+            speichern(HIER, e, jetzt, V, aus)
+    except (DatenFehler, QuellenFehler) as f:
+        print("ABGEBROCHEN, die letzte Version bleibt online:", f, file=sys.stderr); return 1
+    print("nichts fällig" if not e else f"{len(e.punkte)} Vorhersagen berechnet, davon {sum(x['final'] for x in e.punkte)} Endwerte")
+    if e:
+        for n, s in e.zustand["quellen"].items():
+            if s.get("fehler"): print("Hinweis:", s["fehler"])
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f: f.write(f"geaendert={'true' if e else 'false'}\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

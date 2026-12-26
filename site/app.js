@@ -1,0 +1,190 @@
+"use strict";
+const ZONE = "Europe/Berlin", MINUTE = 6e4, TAG = 864e5;
+const AUSGANG = [["heim", "--heim"], ["remis", "--remis"], ["gast", "--gast"]];
+const datum = (o) => new Intl.DateTimeFormat("de-DE", { timeZone: ZONE, ...o });
+const F = { uhr: datum({ hour: "2-digit", minute: "2-digit" }), wochentag: datum({ weekday: "long" }), tag: datum({ day: "numeric", month: "long" }),
+  kurz: datum({ weekday: "short", day: "2-digit", month: "2-digit" }), key: datum({ year: "numeric", month: "2-digit", day: "2-digit" }) };
+const wann = (d) => `${F.kurz.format(d)}, ${F.uhr.format(d)} Uhr`;
+const zahl = (x, n = 1) => x == null ? "nicht verfügbar" : x.toLocaleString("de-DE", { minimumFractionDigits: n, maximumFractionDigits: n });
+const prozent = (x, art) => (art === "ungefähr" ? "ca. " + x : zahl(x)) + "\u00a0%";
+
+function el(name, eigenschaften, ...kinder) {
+  const svg = ["svg", "path", "line", "circle", "text", "g", "rect"].includes(name);
+  const e = svg ? document.createElementNS("http://www.w3.org/2000/svg", name) : document.createElement(name);
+  for (const [k, v] of Object.entries(eigenschaften || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v);
+  }
+  e.append(...kinder.flat().filter((k) => k != null && k !== false));
+  return e;
+}
+
+let daten = null, liga = new URLSearchParams(location.search).get("liga") || "", offen = Number((location.hash.match(/^#spiel-(\d+)$/) || [])[1]) || null;
+const verlauf = new Map();
+
+/* ---------- Übersicht ---------- */
+function sichtbar(s) {
+  return (!liga || s.liga === liga) && Date.now() < Date.parse(s.anstoss) + 150 * MINUTE;
+}
+
+function zeile(s) {
+  const v = s.vorhersage, p = v.prozent, d = new Date(s.anstoss), laeuft = Date.now() >= d, auf = offen === s.id;
+  const mitte = Math.min(76, Math.max(24, p[0] + p[1] / 2));
+  const stufen = ["niedrig", "mittel", "hoch"], n = stufen.indexOf(s.sicherheit.stufe);
+  const stand = v.final ? `Final, berechnet ${v.minuten_vor_anpfiff} Minuten vor Anpfiff` : (laeuft ? "Letzter Stand, berechnet " : "Berechnet ") + wann(new Date(v.berechnet));
+  return el("li", { class: "spiel" + (v.art === "ungefähr" ? " ungefaehr" : ""), id: "spiel-" + s.id },
+    el("button", { type: "button", class: "zeile", "aria-expanded": String(auf), "aria-controls": "details-" + s.id, onclick: () => umschalten(s.id),
+      "aria-label": `${s.heim.name} gegen ${s.gast.name}, ${wann(d)}. Heimsieg ${prozent(p[0], v.art)}, Unentschieden ${prozent(p[1], v.art)}, Auswärtssieg ${prozent(p[2], v.art)}. Sicherheit ${s.sicherheit.stufe}. ${stand}. Verlauf und Details` },
+      el("span", { class: "paarung" }, el("span", { title: s.heim.name }, s.heim.kurz), el("span", { class: "zeit" }, laeuft ? "läuft seit " + F.uhr.format(d) : F.uhr.format(d) + " Uhr"), el("span", { title: s.gast.name }, s.gast.kurz)),
+      el("span", { class: "werte" }, el("span", {}, prozent(p[0], v.art)), el("span", { class: "mitte", style: `left:${mitte}%`, title: "Unentschieden" }, prozent(p[1], v.art)), el("span", {}, prozent(p[2], v.art))),
+      el("span", { class: "balken" }, p.map((x) => el("i", { style: `flex:${x} 0 0` }))),
+      el("span", { class: "fuss" },
+        el("span", { class: "stufe" }, el("b", {}, stufen.map((_, i) => el("i", { class: i <= n && "an" }))), "Sicherheit " + s.sicherheit.stufe),
+        !s.markt && el("span", {}, "ohne Marktvergleich"),
+        el("span", { class: v.final && "endwert" }, stand),
+        el("span", { class: "oeffnen" }, auf ? "Schließen" : "Verlauf und Details"))),
+    el("div", { class: "details", id: "details-" + s.id, hidden: !auf }));
+}
+
+function abschnitt(titel, text, spiele) {
+  const tage = new Map();
+  for (const s of spiele) { const k = F.key.format(new Date(s.anstoss)); tage.set(k, [...(tage.get(k) || []), s]); }
+  return el("section", { class: "abschnitt" }, el("h2", {}, titel), el("p", {}, text),
+    [...tage.values()].map((t) => { const d = new Date(t[0].anstoss);
+      const st = [...new Set(t.map((s) => `${s.liga === "bl1" ? "1." : "2."} Liga, ${s.spieltag}. Spieltag`))].sort();
+      return el("div", { class: "tag" }, el("h3", {}, `${F.wochentag.format(d)}, ${F.tag.format(d)} `, st.map((x) => el("span", {}, x + " "))), el("ul", { class: "spiele" }, t.map(zeile))); }));
+}
+
+function zeichnen() {
+  if (!daten) return;
+  const fokus = document.activeElement?.closest?.(".spiel")?.id, s = daten.spiele.filter(sichtbar);
+  const genau = s.filter((x) => x.vorhersage.art === "genau"), ungefaehr = s.filter((x) => x.vorhersage.art !== "genau");
+  const stand = new Date(daten.stand), alt = Date.now() - stand > 26 * 60 * MINUTE, teile = [];
+  document.getElementById("stand").textContent = "Letzte Aktualisierung: " + wann(stand);
+  if (alt) teile.push(el("p", { class: "hinweis" }, `Die Vorhersagen sind älter als ein Tag. Die letzte Aktualisierung war ${wann(stand)}.`));
+  if (!s.length) teile.push(el("section", { class: "abschnitt" }, el("h2", {}, "Keine Spiele in den nächsten 21 Tagen"), el("p", {}, "Sobald wieder Spiele anstehen, erscheinen sie hier automatisch.")));
+  else {
+    const n = ungefaehr[0];
+    if (genau.length) teile.push(abschnitt("Die nächsten 7 Tage", "Genaue Werte. Links steht das Heimteam, rechts das Auswärtsteam, grau dazwischen das Unentschieden.", genau));
+    if (n) teile.push(abschnitt(genau.length ? "In 8 bis 21 Tagen" : `Weiter geht es am ${F.wochentag.format(new Date(n.anstoss))}, ${F.tag.format(new Date(n.anstoss))}`,
+      (genau.length ? "" : "In den nächsten 7 Tagen ist kein Spiel. ") + "Ungefähre Werte, auf 5 % gerundet. Bis zum Anpfiff kann sich noch viel ändern." + (genau.length ? "" : " Links steht das Heimteam, rechts das Auswärtsteam, grau dazwischen das Unentschieden."), ungefaehr));
+  }
+  document.getElementById("inhalt").replaceChildren(...teile);
+  for (const b of document.querySelectorAll(".filter button")) b.setAttribute("aria-pressed", String(b.dataset.liga === liga));
+  if (offen) details(offen);
+  if (fokus) document.querySelector(`#${fokus} .zeile`)?.focus({ preventScroll: true });
+}
+
+function umschalten(id) {
+  offen = offen === id ? null : id;
+  history.replaceState(null, "", location.pathname + location.search + (offen ? "#spiel-" + offen : ""));
+  const oben = document.getElementById("spiel-" + id).getBoundingClientRect().top;
+  zeichnen();
+  scrollBy({ top: document.getElementById("spiel-" + id).getBoundingClientRect().top - oben, behavior: "instant" });
+}
+
+/* ---------- Details ---------- */
+function tabelle(kopf, zeilen, haupt) {
+  return el("div", { class: "rollen" }, el("table", {}, kopf && el("thead", {}, el("tr", {}, kopf.map((k) => el("th", { scope: "col" }, k)))),
+    el("tbody", {}, zeilen.map((z, i) => el("tr", { class: haupt === i && "haupt" }, z.map((x, j) => el(j ? "td" : "th", j ? {} : { scope: "row" }, x ?? "nicht verfügbar")))))));
+}
+
+async function details(id) {
+  const s = daten.spiele.find((x) => x.id === id), ziel = document.getElementById("details-" + id);
+  if (!s || !ziel) return;
+  const [h, g] = s.teams, v = s.vorhersage, art = v.art, m = s.markt, namen = [`Sieg ${s.heim.kurz}`, "Unentschieden", `Sieg ${s.gast.kurz}`];
+  const graph = el("div", { class: "graph" }, el("p", { class: "leise" }, "Verlauf wird geladen."));
+  const form = (t) => t?.form?.length ? el("span", { class: "form" }, t.form.map((f) => el("span", { title: { S: "Sieg", U: "Unentschieden", N: "Niederlage" }[f] }, f))) : null;
+  const paar = (t, a, b) => t && t[a] != null ? `${zahl(t[a])} : ${zahl(t[b])}` : null;
+  const ruhe = (n) => n == null ? null : n === 1 ? "1 Tag" : n + " Tage";
+  ziel.replaceChildren(
+    el("h4", {}, "Verlauf der Wahrscheinlichkeiten"), graph,
+    el("div", { class: "zwei" },
+      el("div", {}, el("h4", {}, "Worauf die Prozente beruhen"), el("ul", {}, s.gruende.map((x) => el("li", {}, x)))),
+      el("div", {}, el("h4", {}, `Sicherheit ${s.sicherheit.stufe}`), el("ul", {}, s.sicherheit.gruende.map((x) => el("li", {}, x))))),
+    el("h4", {}, "Markt und eigenes Modell"),
+    tabelle(["", "Angezeigt", "Markt", "Eigenes Modell", "Mittlere Quote"], namen.map((n, i) => [n, prozent(v.prozent[i], art), m ? prozent(m.prozent[i], art) : "–", s.modell ? prozent(s.modell[i], art) : "–", m?.quote ? zahl(m.quote[i], 2) : "–"])),
+    el("p", { class: "leise", style: "margin-top:.6rem" }, m?.stand ? `Markt: ${m.anbieter} Anbieter ohne Marge, ${m.quelle}, Stand ${wann(new Date(m.stand))}. Die mittlere Quote enthält die Marge noch.` : "Aktuelle Quoten sind nicht verfügbar."),
+    el("h4", {}, "Zahlen dieser Saison"),
+    tabelle(["", s.heim.kurz, s.gast.kurz], [
+      ["Erwartete Tore in diesem Spiel", s.erwartete_tore && zahl(s.erwartete_tore[0]), s.erwartete_tore && zahl(s.erwartete_tore[1])],
+      ["Tore : Gegentore pro Spiel", paar(h, "tore", "gegentore"), paar(g, "tore", "gegentore")],
+      ["davon zu Hause", paar(h, "tore_heim", "gegentore_heim"), paar(g, "tore_heim", "gegentore_heim")],
+      ["davon auswärts", paar(h, "tore_ausw", "gegentore_ausw"), paar(g, "tore_ausw", "gegentore_ausw")],
+      ["xG : zugelassene xG pro Spiel", paar(h, "xg", "xg_gegen"), paar(g, "xg", "xg_gegen")],
+      ["Letzte fünf Spiele, neuestes rechts", form(h), form(g)],
+      ["Tage seit dem letzten Ligaspiel", ruhe(s.ruhetage[0]), ruhe(s.ruhetage[1])]]),
+    el("h4", {}, "Bekannte Ausfälle"),
+    s.ausfaelle.length ? el("ul", {}, s.ausfaelle.map((a) => el("li", {}, `${a.spieler} (${a.team}): ${a.grund}, gemeldet am ${F.key.format(new Date(a.datum))}` + (a.rueckkehr ? `, Rückkehr voraussichtlich ${F.key.format(new Date(a.rueckkehr))}` : "") + ". ", /^https:\/\//.test(a.quelle) && el("a", { href: a.quelle, rel: "noreferrer" }, "Quelle")))) : el("p", { class: "leise" }, "Keine Ausfälle eingetragen. Die Liste wird von Hand gepflegt und ist nicht vollständig."));
+  try {
+    if (!verlauf.has(id)) verlauf.set(id, (await hole(`daten/verlauf/${id}.json`)).punkte);
+    if (graph.isConnected) verlaufsgraph(graph, verlauf.get(id), s, namen);
+  } catch { graph.replaceChildren(el("p", {}, "Der Verlauf konnte nicht geladen werden. In fünf Minuten folgt ein neuer Versuch.")); }
+}
+
+/* ---------- Verlaufsgraph: Stufenlinien, weil ein Wert bis zur nächsten Berechnung gilt ---------- */
+function verlaufsgraph(ziel, punkte, s, namen) {
+  const P = punkte.map((p) => ({ ...p, t: Date.parse(p.zeit) })), letzter = P.length - 1;
+  const legende = el("dl", { class: "legende" }), ablesung = el("p", { class: "ablesung leise", "aria-live": "polite" });
+  const werte = [s.heim.kurz, "Unentschieden", s.gast.kurz].map((n, k) => { const dd = el("dd"); legende.append(el("div", {}, el("dt", { style: `--f:var(${AUSGANG[k][1]})` }, n), dd)); return dd; });
+  const B = Math.max(280, ziel.clientWidth - 32), H = B < 500 ? 220 : 280, L = 44, R = 14, O = 10, U = 28;
+  let t0 = P[0].t, t1 = P[letzter].t; if (t1 - t0 < 36e5) { t0 -= 18e5; t1 += 18e5; }
+  const x = (t) => L + (t - t0) / (t1 - t0) * (B - L - R), y = (v) => O + (100 - v) / 100 * (H - O - U);
+  const svg = el("svg", { viewBox: `0 0 ${B} ${H}`, role: "img", tabindex: "0", "aria-label": `Verlauf mit ${P.length} ${P.length === 1 ? "Berechnung" : "Berechnungen"}. Mit den Pfeiltasten einzelne Zeitpunkte ablesen.` });
+  for (const v of [0, 25, 50, 75, 100]) svg.append(el("line", { class: "gitter", x1: L, x2: B - R, y1: y(v), y2: y(v) }), el("text", { class: "achse", x: L - 8, y: y(v) + 4, "text-anchor": "end" }, v + " %"));
+  const kurz = t1 - t0 < 2 * TAG, n = Math.min(B < 500 ? 3 : 6, kurz ? 4 : Math.max(2, Math.round((t1 - t0) / TAG) + 1)), gesehen = new Set();
+  for (let i = 0; i < n; i++) {
+    const t = t0 + (t1 - t0) * i / (n - 1), text = kurz ? `${F.uhr.format(t)} Uhr` : F.kurz.format(t);
+    if (!gesehen.has(text)) svg.append(el("text", { class: "achse", x: x(t), y: H - 8, "text-anchor": i ? (i === n - 1 ? "end" : "middle") : "start" }, text)); gesehen.add(text);
+  }
+  AUSGANG.forEach(([, f], k) => {
+    if (P.length > 1) svg.append(el("path", { fill: "none", stroke: `var(${f})`, "stroke-width": 2, "stroke-linejoin": "round", d: P.map((p, i) => i ? `H${x(p.t).toFixed(1)}V${y(p.prozent[k]).toFixed(1)}` : `M${x(p.t).toFixed(1)} ${y(p.prozent[k]).toFixed(1)}`).join("") }));
+    if (P.every((p, i) => !i || x(p.t) - x(P[i - 1].t) >= 12)) P.forEach((p) => p.final || svg.append(el("circle", { cx: x(p.t), cy: y(p.prozent[k]), r: 4, fill: `var(${f})`, stroke: "var(--flaeche)", "stroke-width": 2 })));
+  });
+  P.forEach((p) => { if (!p.final) return;
+    AUSGANG.forEach(([, f], k) => svg.append(el("circle", { cx: x(p.t), cy: y(p.prozent[k]), r: 6, fill: "var(--flaeche)", stroke: `var(${f})`, "stroke-width": 3 })));
+    svg.append(el("text", { class: "achse", x: x(p.t) + 6, y: O + 10, "text-anchor": "end", style: "font-weight:650;fill:var(--tinte)" }, "Endwert")); });
+  const faden = el("line", { class: "faden", y1: O, y2: H - U, visibility: "hidden" }), marken = AUSGANG.map(([, f]) => el("circle", { r: 5, fill: `var(${f})`, stroke: "var(--flaeche)", "stroke-width": 2, visibility: "hidden" }));
+  svg.append(faden, ...marken);
+  let wahl = letzter;
+  const zeige = (i, aktiv) => {
+    wahl = Math.max(0, Math.min(letzter, i)); const p = P[wahl];
+    werte.forEach((dd, k) => { dd.textContent = prozent(p.prozent[k], p.art); });
+    ablesung.textContent = `${aktiv ? "" : p.final ? "" : "Zuletzt berechnet: "}${wann(new Date(p.t))}${p.final ? ", Endwert" : ""}${p.art === "ungefähr" ? ", ungefähr" : ""}`;
+    faden.setAttribute("x1", x(p.t)); faden.setAttribute("x2", x(p.t)); faden.setAttribute("visibility", aktiv ? "visible" : "hidden");
+    marken.forEach((c, k) => { c.setAttribute("cx", x(p.t)); c.setAttribute("cy", y(p.prozent[k])); c.setAttribute("visibility", aktiv ? "visible" : "hidden"); });
+  };
+  const maus = (e) => { const r = svg.getBoundingClientRect(), q = (e.clientX - r.left) * B / r.width; let b = 0; P.forEach((p, i) => { if (Math.abs(x(p.t) - q) < Math.abs(x(P[b].t) - q)) b = i; }); zeige(b, true); };
+  svg.addEventListener("pointermove", maus); svg.addEventListener("pointerdown", maus);
+  svg.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") zeige(letzter, false); });
+  svg.addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowRight: 1, Home: -1e9, End: 1e9 }[e.key]; if (d) { e.preventDefault(); zeige(wahl + d, true); } });
+  svg.addEventListener("blur", () => zeige(letzter, false));
+  zeige(letzter, false);
+  ziel.replaceChildren(legende, ablesung, svg,
+    P.length === 1 ? el("p", { class: "leise", style: "margin:.5rem 0 0" }, "Bisher gibt es eine Berechnung. Die Linien entstehen mit den nächsten.") : "",
+    el("details", {}, el("summary", {}, P.length === 1 ? "Als Tabelle" : `Alle ${P.length} Berechnungen als Tabelle`), tabelle(["Zeitpunkt", ...namen], [...P].reverse().map((p) => [wann(new Date(p.t)) + (p.final ? ", Endwert" : ""), ...p.prozent.map((v) => prozent(v, p.art))]))));
+}
+
+/* ---------- Laden ---------- */
+async function hole(pfad) {
+  const a = await fetch(pfad, { cache: "no-cache" });
+  if (!a.ok) throw new Error(a.status);
+  return a.json();
+}
+async function laden() {
+  try {
+    const neu = await hole("daten/spiele.json");
+    if (!daten || neu.stand !== daten.stand) { daten = neu; verlauf.clear(); }
+    zeichnen();
+  } catch {
+    document.getElementById("stand").textContent = daten ? "Aktualisierung fehlgeschlagen. Angezeigt wird der Stand " + wann(new Date(daten.stand)) + "." : "Die Vorhersagen konnten nicht geladen werden. In fünf Minuten folgt ein neuer Versuch.";
+  }
+}
+document.querySelector(".filter").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  liga = b.dataset.liga; history.replaceState(null, "", location.pathname + (liga ? "?liga=" + liga : "") + location.hash); zeichnen();
+});
+let breite = innerWidth;
+addEventListener("resize", () => { if (innerWidth !== breite) { breite = innerWidth; if (offen) details(offen); } });
+laden().then(() => { if (offen) document.getElementById("spiel-" + offen)?.scrollIntoView(); });
+setInterval(laden, 5 * MINUTE);

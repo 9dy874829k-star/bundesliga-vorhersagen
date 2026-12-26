@@ -1,0 +1,653 @@
+[
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-08T20:30:00+01:00",
+  "heim": "Borussia Dortmund",
+  "gast": "1. FSV Mainz 05",
+  "art": "ungefähr",
+  "prozent": [
+   45,
+   25,
+   30
+  ],
+  "erwartete_tore": [
+   1.74,
+   1.42
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 7.9,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-09T15:30:00+01:00",
+  "heim": "VfB Stuttgart",
+  "gast": "FC Augsburg",
+  "art": "ungefähr",
+  "prozent": [
+   40,
+   25,
+   35
+  ],
+  "erwartete_tore": [
+   2.06,
+   1.91
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 7.8,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-09T15:30:00+01:00",
+  "heim": "TSG Hoffenheim",
+  "gast": "SV 07 Elversberg",
+  "art": "ungefähr",
+  "prozent": [
+   60,
+   20,
+   20
+  ],
+  "erwartete_tore": [
+   2.34,
+   1.38
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 8.3,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-09T15:30:00+01:00",
+  "heim": "Eintracht Frankfurt",
+  "gast": "FC Schalke 04",
+  "art": "ungefähr",
+  "prozent": [
+   70,
+   20,
+   10
+  ],
+  "erwartete_tore": [
+   2.52,
+   1.06
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 7.4,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-09T15:30:00+01:00",
+  "heim": "1. FC Köln",
+  "gast": "SC Freiburg",
+  "art": "ungefähr",
+  "prozent": [
+   35,
+   25,
+   40
+  ],
+  "erwartete_tore": [
+   1.41,
+   1.58
+  ],
+  "sicherheit": "mittel",
+  "schwankung": 4.7,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-09T15:30:00+01:00",
+  "heim": "SC Paderborn 07",
+  "gast": "RB Leipzig",
+  "art": "ungefähr",
+  "prozent": [
+   25,
+   20,
+   55
+  ],
+  "erwartete_tore": [
+   1.52,
+   2.34
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 9.9,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-09T18:30:00+01:00",
+  "heim": "Borussia Mönchengladbach",
+  "gast": "FC Bayern München",
+  "art": "ungefähr",
+  "prozent": [
+   15,
+   15,
+   70
+  ],
+  "erwartete_tore": [
+   1.17,
+   2.84
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 8.4,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-10T15:30:00+01:00",
+  "heim": "SV Werder Bremen",
+  "gast": "1. FC Union Berlin",
+  "art": "ungefähr",
+  "prozent": [
+   60,
+   20,
+   20
+  ],
+  "erwartete_tore": [
+   2.17,
+   1.16
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 8.4,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-10T17:30:00+01:00",
+  "heim": "Hamburger SV",
+  "gast": "Bayer 04 Leverkusen",
+  "art": "ungefähr",
+  "prozent": [
+   20,
+   20,
+   60
+  ],
+  "erwartete_tore": [
+   1.19,
+   2.24
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 7.5,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-12T18:30:00+01:00",
+  "heim": "RB Leipzig",
+  "gast": "VfB Stuttgart",
+  "art": "ungefähr",
+  "prozent": [
+   65,
+   15,
+   20
+  ],
+  "erwartete_tore": [
+   2.8,
+   1.54
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 8.6,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-12T20:30:00+01:00",
+  "heim": "FC Augsburg",
+  "gast": "Borussia Mönchengladbach",
+  "art": "ungefähr",
+  "prozent": [
+   65,
+   20,
+   15
+  ],
+  "erwartete_tore": [
+   2.8,
+   1.37
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 9.1,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-12T20:30:00+01:00",
+  "heim": "1. FSV Mainz 05",
+  "gast": "TSG Hoffenheim",
+  "art": "ungefähr",
+  "prozent": [
+   40,
+   25,
+   35
+  ],
+  "erwartete_tore": [
+   1.84,
+   1.63
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 6.8,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-12T20:30:00+01:00",
+  "heim": "1. FC Köln",
+  "gast": "Borussia Dortmund",
+  "art": "ungefähr",
+  "prozent": [
+   40,
+   25,
+   35
+  ],
+  "erwartete_tore": [
+   1.53,
+   1.45
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 6.1,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-13T18:30:00+01:00",
+  "heim": "SV 07 Elversberg",
+  "gast": "Eintracht Frankfurt",
+  "art": "ungefähr",
+  "prozent": [
+   35,
+   25,
+   40
+  ],
+  "erwartete_tore": [
+   1.8,
+   1.83
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 7.7,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-13T20:30:00+01:00",
+  "heim": "FC Bayern München",
+  "gast": "Bayer 04 Leverkusen",
+  "art": "ungefähr",
+  "prozent": [
+   55,
+   20,
+   25
+  ],
+  "erwartete_tore": [
+   2.23,
+   1.54
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 10.6,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-13T20:30:00+01:00",
+  "heim": "SC Freiburg",
+  "gast": "Hamburger SV",
+  "art": "ungefähr",
+  "prozent": [
+   60,
+   25,
+   15
+  ],
+  "erwartete_tore": [
+   2.01,
+   1.04
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 5.2,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-13T20:30:00+01:00",
+  "heim": "1. FC Union Berlin",
+  "gast": "SC Paderborn 07",
+  "art": "ungefähr",
+  "prozent": [
+   35,
+   25,
+   40
+  ],
+  "erwartete_tore": [
+   1.5,
+   1.67
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 8.5,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-14T20:30:00+01:00",
+  "heim": "FC Schalke 04",
+  "gast": "SV Werder Bremen",
+  "art": "ungefähr",
+  "prozent": [
+   35,
+   25,
+   40
+  ],
+  "erwartete_tore": [
+   1.48,
+   1.58
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 7.0,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-15T20:30:00+01:00",
+  "heim": "VfB Stuttgart",
+  "gast": "1. FSV Mainz 05",
+  "art": "ungefähr",
+  "prozent": [
+   45,
+   25,
+   30
+  ],
+  "erwartete_tore": [
+   1.96,
+   1.7
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 7.3,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-16T15:30:00+01:00",
+  "heim": "Borussia Dortmund",
+  "gast": "SC Freiburg",
+  "art": "ungefähr",
+  "prozent": [
+   40,
+   25,
+   35
+  ],
+  "erwartete_tore": [
+   1.45,
+   1.38
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 6.2,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-16T15:30:00+01:00",
+  "heim": "TSG Hoffenheim",
+  "gast": "RB Leipzig",
+  "art": "ungefähr",
+  "prozent": [
+   40,
+   25,
+   35
+  ],
+  "erwartete_tore": [
+   2.01,
+   1.91
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 9.0,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-16T15:30:00+01:00",
+  "heim": "Borussia Mönchengladbach",
+  "gast": "1. FC Union Berlin",
+  "art": "ungefähr",
+  "prozent": [
+   55,
+   25,
+   20
+  ],
+  "erwartete_tore": [
+   2.19,
+   1.32
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 9.3,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-16T15:30:00+01:00",
+  "heim": "Hamburger SV",
+  "gast": "FC Augsburg",
+  "art": "ungefähr",
+  "prozent": [
+   35,
+   25,
+   40
+  ],
+  "erwartete_tore": [
+   1.61,
+   1.85
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 7.6,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-16T15:30:00+01:00",
+  "heim": "SC Paderborn 07",
+  "gast": "1. FC Köln",
+  "art": "ungefähr",
+  "prozent": [
+   40,
+   25,
+   35
+  ],
+  "erwartete_tore": [
+   1.63,
+   1.55
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 7.4,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl1",
+  "anstoss": "2027-01-16T18:30:00+01:00",
+  "heim": "Eintracht Frankfurt",
+  "gast": "FC Bayern München",
+  "art": "ungefähr",
+  "prozent": [
+   25,
+   20,
+   55
+  ],
+  "erwartete_tore": [
+   1.47,
+   2.17
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 9.3,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl2",
+  "anstoss": "2027-01-15T18:30:00+01:00",
+  "heim": "DSC Arminia Bielefeld",
+  "gast": "Hannover 96",
+  "art": "ungefähr",
+  "prozent": [
+   50,
+   25,
+   25
+  ],
+  "erwartete_tore": [
+   1.64,
+   1.13
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 6.4,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl2",
+  "anstoss": "2027-01-15T18:30:00+01:00",
+  "heim": "SpVgg Greuther Fürth",
+  "gast": "Karlsruher SC",
+  "art": "ungefähr",
+  "prozent": [
+   50,
+   25,
+   25
+  ],
+  "erwartete_tore": [
+   1.72,
+   1.25
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 6.0,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl2",
+  "anstoss": "2027-01-16T13:00:00+01:00",
+  "heim": "Holstein Kiel",
+  "gast": "VfL Bochum",
+  "art": "ungefähr",
+  "prozent": [
+   45,
+   25,
+   30
+  ],
+  "erwartete_tore": [
+   1.62,
+   1.25
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 7.4,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl2",
+  "anstoss": "2027-01-16T13:00:00+01:00",
+  "heim": "1. FC Magdeburg",
+  "gast": "1. FC Heidenheim 1846",
+  "art": "ungefähr",
+  "prozent": [
+   50,
+   25,
+   25
+  ],
+  "erwartete_tore": [
+   1.83,
+   1.31
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 6.8,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl2",
+  "anstoss": "2027-01-16T13:00:00+01:00",
+  "heim": "Eintracht Braunschweig",
+  "gast": "FC St. Pauli",
+  "art": "ungefähr",
+  "prozent": [
+   35,
+   25,
+   40
+  ],
+  "erwartete_tore": [
+   1.42,
+   1.48
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 5.8,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ },
+ {
+  "liga": "bl2",
+  "anstoss": "2027-01-16T20:30:00+01:00",
+  "heim": "Hertha BSC",
+  "gast": "1. FC Nürnberg",
+  "art": "ungefähr",
+  "prozent": [
+   60,
+   20,
+   20
+  ],
+  "erwartete_tore": [
+   2.26,
+   1.21
+  ],
+  "sicherheit": "niedrig",
+  "schwankung": 6.4,
+  "hinweis": "ohne Marktvergleich",
+  "berechnet": "2026-12-26T23:57+01:00",
+  "version": "1.0"
+ }
+]

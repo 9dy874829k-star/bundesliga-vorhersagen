@@ -1,0 +1,5 @@
+rohdaten/
+__pycache__/
+.pytest_cache/
+ergebnisse/zwischenstand/
+*.zip

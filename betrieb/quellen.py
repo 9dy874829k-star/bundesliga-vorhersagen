@@ -1,0 +1,125 @@
+"""Abruf und Einlesen der Quellen. Rohdaten bleiben im Arbeitsspeicher und werden nie gespeichert."""
+import csv, datetime as dt, email.utils, io, json, os, time, urllib.error, urllib.request
+from modell.daten import BERLIN, LIGEN, VEREINE, _aus_fd, _aus_ol, _quoten, anstosszeit
+from modell.markt import marktwahrscheinlichkeit
+from .namen import verein_aus_quoten
+
+BOERSEN = {"betfair_ex_eu", "betfair_ex_uk", "betfair_ex_au", "matchbook", "smarkets"}
+SPORT = {"bl1": "soccer_germany_bundesliga", "bl2": "soccer_germany_bundesliga2"}
+FRISCH = dt.timedelta(hours=24)
+
+
+class QuellenFehler(Exception):
+    pass
+
+
+def _zeit(s):
+    return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def _markt(anbieter, stand, quelle):
+    p = marktwahrscheinlichkeit(anbieter)
+    if p is None:
+        return None
+    mittel = [round(sum(q[k] for q in anbieter) / len(anbieter), 2) for k in range(3)]
+    return {"p": [round(float(x), 5) for x in p], "quote": mittel, "anbieter": len(anbieter),
+            "stand": stand.astimezone(BERLIN).isoformat(timespec="minutes"), "quelle": quelle}
+
+
+def lies_quoten(ereignisse, jetzt):
+    aus = {}
+    for e in ereignisse:
+        heim, gast = verein_aus_quoten(e["home_team"]), verein_aus_quoten(e["away_team"])
+        if _zeit(e["commence_time"]) <= jetzt:
+            continue
+        liste, staende = [], []
+        for b in e["bookmakers"]:
+            for m in b["markets"]:
+                stand = _zeit(m.get("last_update") or b["last_update"])
+                if b["key"] in BOERSEN or m["key"] != "h2h" or jetzt - stand > FRISCH:
+                    continue
+                preis = {o["name"]: float(o["price"]) for o in m["outcomes"]}
+                q = tuple(preis.get(n) for n in (e["home_team"], "Draw", e["away_team"]))
+                if all(x and x > 1 for x in q):
+                    liste.append(q); staende.append(stand)
+        w = _markt(liste, min(staende), "The Odds API") if staende else None
+        if w:
+            aus[heim, gast] = w
+    return aus
+
+
+def lies_ersatzquoten(zeilen, stand, jetzt):
+    if jetzt - stand > FRISCH:
+        return {}
+    aus = {}
+    for z in zeilen:
+        if z.get("Div") in LIGEN.values():
+            w = _markt(_quoten(z, False), stand, "Football-Data.co.uk")
+            if w:
+                aus[_aus_fd(z["HomeTeam"]), _aus_fd(z["AwayTeam"])] = w
+    return aus
+
+
+def lies_spielplan(ol, liga):
+    aus = []
+    for m in ol:
+        end = [r for r in m["matchResults"] if r["resultTypeID"] == 2]
+        fertig = bool(m["matchIsFinished"])
+        aus.append({"id": m["matchID"], "liga": liga, "spieltag": m["group"]["groupOrderID"], "anstoss": anstosszeit(m).isoformat(),
+                    "heim": _aus_ol(m["team1"]["teamName"]), "gast": _aus_ol(m["team2"]["teamName"]), "beendet": fertig,
+                    "ergebnis": [end[0]["pointsTeam1"], end[0]["pointsTeam2"]] if fertig and end else None})
+    return aus
+
+
+class Quellen:
+    def __init__(self, schluessel=None):
+        self._schluessel = schluessel or os.environ.get("ODDS_API_KEY") or None
+        self.hat_schluessel = bool(self._schluessel)
+
+    def _hole(self, url, name, kopf=None, versuche=3):
+        for n in range(versuche):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; private-statistikseite)", **(kopf or {})}), timeout=30) as r:
+                    return r.read(), r.headers
+            except urllib.error.HTTPError as f:
+                if f.code < 500 or n == versuche - 1:
+                    raise QuellenFehler(f"{name}: HTTP {f.code}") from None
+            except (urllib.error.URLError, TimeoutError, ConnectionError) as f:
+                if n == versuche - 1:
+                    raise QuellenFehler(f"{name}: keine Verbindung") from None
+            time.sleep(3 * (n + 1))
+
+    def _json(self, *a, **k):
+        roh, kopf = self._hole(*a, **k)
+        try:
+            return json.loads(roh), kopf
+        except ValueError:
+            raise QuellenFehler(f"{a[1]}: unlesbare Antwort") from None
+
+    def openligadb(self, liga, jahr):
+        d, _ = self._json(f"https://api.openligadb.de/getmatchdata/{liga}/{jahr}", "OpenLigaDB")
+        if not d:
+            raise QuellenFehler(f"OpenLigaDB: kein Spielplan für {liga} {jahr}")
+        return d
+
+    def football_data(self, liga, jahr):
+        s = f"{jahr % 100:02d}{(jahr + 1) % 100:02d}"
+        roh, _ = self._hole(f"https://football-data.co.uk/mmz4281/{s}/{LIGEN[liga]}.csv", "Football-Data.co.uk")
+        z = list(csv.DictReader(io.StringIO(roh.decode("utf-8-sig", "replace"))))
+        if z and "HomeTeam" not in z[0]:
+            raise QuellenFehler("Football-Data.co.uk: unerwartetes Format")
+        return [x for x in z if x["HomeTeam"]]
+
+    def quoten(self, liga, jetzt):
+        if not self.hat_schluessel:
+            raise QuellenFehler("The Odds API: kein Schlüssel hinterlegt")
+        d, kopf = self._json(f"https://api.the-odds-api.com/v4/sports/{SPORT[liga]}/odds?regions=eu&markets=h2h&oddsFormat=decimal",
+                             "The Odds API", {"x-api-key": self._schluessel})
+        rest = kopf.get("x-requests-remaining")
+        return lies_quoten(d, jetzt), int(float(rest)) if rest else None
+
+    def ersatzquoten(self, jetzt):
+        roh, kopf = self._hole("https://football-data.co.uk/fixtures.csv", "Football-Data.co.uk (kommende Spiele)")
+        if not kopf.get("Last-Modified"):
+            raise QuellenFehler("Football-Data.co.uk (kommende Spiele): Alter unbekannt")
+        return lies_ersatzquoten(csv.DictReader(io.StringIO(roh.decode("utf-8-sig", "replace"))), email.utils.parsedate_to_datetime(kopf["Last-Modified"]), jetzt)

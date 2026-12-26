@@ -1,0 +1,98 @@
+@font-face { font-family: Archivo; src: url(schrift/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root {
+  --grund: #eef2f5; --flaeche: #fff; --tinte: #14202b; --leise: #526170; --linie: #d3dce3;
+  --heim: #1c64c8; --remis: #7f8b97; --gast: #c65a00; --hinweis: #fff4d6; --hinweis-rand: #d9b44a;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --grund: #0f171e; --flaeche: #17212b; --tinte: #e9eff4; --leise: #a3b0bc; --linie: #2c3a47;
+    --heim: #4f93e6; --remis: #8793a0; --gast: #dd7a2c; --hinweis: #33290f; --hinweis-rand: #8a6d1d; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--grund); color: var(--tinte); font: 400 1rem/1.5 Archivo, system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--heim); outline-offset: 2px; border-radius: 4px; }
+.rahmen { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+.leise { color: var(--leise); }
+
+/* Kopf */
+.kopf { display: flex; flex-wrap: wrap; gap: .25rem 2rem; align-items: baseline; justify-content: space-between; padding: 1.5rem 0 1rem; }
+.kopf h1 { margin: 0; font-size: 1.25rem; font-weight: 700; font-stretch: 112%; letter-spacing: -.01em; }
+.kopf nav { display: flex; gap: 1.25rem; }
+.kopf nav a { padding: .6rem 0; }
+.kopf nav a[aria-current] { font-weight: 650; text-decoration: none; }
+.leiste { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+.filter { display: flex; gap: .25rem; margin: 0; padding: 0; border: 0; }
+.filter button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--linie); background: var(--flaeche); color: inherit; font: inherit; cursor: pointer; }
+.filter button:first-of-type { border-radius: 8px 0 0 8px; } .filter button:last-of-type { border-radius: 0 8px 8px 0; }
+.filter button[aria-pressed=true] { background: var(--tinte); border-color: var(--tinte); color: var(--flaeche); font-weight: 600; }
+.stand { margin: 0; font-size: .9rem; color: var(--leise); }
+.hinweis { margin: 0 0 1.5rem; padding: .75rem 1rem; background: var(--hinweis); border-left: 4px solid var(--hinweis-rand); max-width: 72ch; }
+
+/* Abschnitte und Spieltage */
+.abschnitt { margin: 0 0 3rem; }
+.abschnitt > h2 { margin: 0; font-size: 1.75rem; line-height: 1.15; font-weight: 750; font-stretch: 118%; letter-spacing: -.015em; }
+.abschnitt > p { margin: .4rem 0 1.25rem; max-width: 62ch; color: var(--leise); }
+.tag { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0 2rem; border-top: 2px solid var(--tinte); padding: 1rem 0 2rem; }
+.tag > h3 { position: sticky; top: 1rem; align-self: start; margin: .9rem 0 0; font-size: 1.05rem; line-height: 1.25; font-weight: 700; }
+.tag > h3 span { display: block; font-weight: 400; color: var(--leise); }
+.spiele { margin: 0; padding: 0; list-style: none; }
+.spiel + .spiel { border-top: 1px solid var(--linie); }
+
+/* Ein Spiel: der Balken ist das Feld */
+.zeile { display: block; width: 100%; padding: .9rem 0 1rem; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.paarung { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1rem; align-items: baseline; font-size: 1.15rem; font-weight: 650; }
+.paarung > :last-child { text-align: right; }
+.paarung .zeit { font-size: .9rem; font-weight: 400; color: var(--leise); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.werte { position: relative; display: flex; justify-content: space-between; margin: .15rem 0 .3rem; font-size: 1.5rem; line-height: 1.3; font-weight: 500; font-stretch: 88%; font-variant-numeric: tabular-nums; }
+.werte .mitte { position: absolute; transform: translateX(-50%); color: var(--leise); }
+.balken { display: flex; gap: 2px; height: 16px; }
+.balken i { display: block; min-width: 2px; border-radius: 4px; }
+.balken i:nth-child(1) { background: var(--heim); } .balken i:nth-child(2) { background: var(--remis); } .balken i:nth-child(3) { background: var(--gast); }
+.ungefaehr .balken { height: 6px; } .ungefaehr .werte { font-size: 1.25rem; }
+.zeile:hover .balken { filter: brightness(1.08); }
+.fuss { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1.5rem; margin-top: .55rem; font-size: .875rem; color: var(--leise); }
+.stufe { display: inline-flex; align-items: center; gap: .45rem; }
+.stufe b { display: inline-flex; gap: 2px; } .stufe b i { width: 5px; height: 11px; border-radius: 1px; border: 1px solid var(--leise); } .stufe b i.an { background: var(--leise); }
+.oeffnen { text-decoration: underline; text-underline-offset: .2em; }
+.endwert { color: var(--tinte); font-weight: 600; }
+
+/* Aufgeklappt */
+.details { padding: .5rem 0 2rem; }
+.details h4 { margin: 2rem 0 .5rem; font-size: 1.05rem; font-weight: 700; }
+.details h4:first-child { margin-top: .5rem; }
+.details p, .details ul { max-width: 68ch; margin: 0 0 .75rem; } .details ul { padding-left: 1.2rem; } .details li + li { margin-top: .3rem; }
+.zwei { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; margin-top: 1.25rem; }
+.graph { position: relative; background: var(--flaeche); border-radius: 10px; padding: 1rem 1rem .75rem; }
+.graph svg { display: block; width: 100%; height: auto; touch-action: pan-y; cursor: crosshair; }
+.legende { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: .1rem 1.75rem; align-items: end; margin: 0 0 .75rem; font-size: .9rem; }
+.legende div { display: grid; } .legende dt { display: flex; align-items: center; gap: .45rem; color: var(--leise); } .legende dt::before { content: ""; width: 16px; height: 3px; border-radius: 2px; background: var(--f); }
+.legende dd { margin: 0; font-size: 1.2rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ablesung { margin: 0 0 .5rem !important; font-size: .9rem; min-height: 1.5em; }
+.gitter { stroke: var(--linie); stroke-width: 1; } .achse { fill: var(--leise); font-size: 12px; font-variant-numeric: tabular-nums; }
+.faden { stroke: var(--leise); stroke-width: 1; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums; }
+th, td { padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--linie); text-align: right; font-weight: 400; vertical-align: top; }
+th:first-child, td:first-child { text-align: left; } th:last-child, td:last-child { padding-right: 0; }
+thead th { color: var(--leise); font-size: .875rem; } tbody th { font-weight: 500; } tr.haupt > * { font-weight: 700; }
+.rollen { overflow-x: auto; } .graph .rollen { max-height: 20rem; overflow-y: auto; }
+.form { display: inline-flex; gap: 3px; } .form span { width: 1.45em; text-align: center; border: 1px solid var(--linie); border-radius: 3px; font-size: .85em; }
+summary { cursor: pointer; padding: .6rem 0; font-size: .9rem; }
+.seitenfuss { border-top: 1px solid var(--linie); padding-top: 1.25rem; font-size: .9rem; color: var(--leise); } .seitenfuss p { max-width: 72ch; margin: 0 0 .6rem; }
+
+/* Info-Seite */
+.text { max-width: 44rem; } .text h2 { margin: 2.75rem 0 .6rem; font-size: 1.45rem; line-height: 1.2; font-weight: 750; font-stretch: 114%; } .text h2:first-child { margin-top: 1rem; }
+.text p, .text ol, .text ul { margin: 0 0 .9rem; } .text .rollen { margin-bottom: .9rem; } .text h3 { margin: 1.75rem 0 .4rem; font-size: 1.05rem; } .text ol, .text ul { padding-left: 1.3rem; } .text li + li { margin-top: .4rem; }
+
+@media (max-width: 46rem) {
+  .rahmen { padding: 0 1rem 3rem; }
+  .tag { display: block; padding-top: .25rem; } .tag > h3 { position: static; margin: .75rem 0 .25rem; } .tag > h3 span { display: inline; }
+  .abschnitt > h2 { font-size: 1.5rem; }
+  .paarung { font-size: 1.05rem; gap: .5rem; }
+  .zwei { grid-template-columns: minmax(0, 1fr); }
+  .legende { gap: .1rem 1rem; } .graph { margin: 0 -.5rem; padding: .9rem .75rem .5rem; }
+  th, td { padding-right: .5rem; }
+  .filter { width: 100%; } .filter button { flex: 1; padding: 0 .25rem; }
+}
+@media (forced-colors: active) { .balken i { forced-color-adjust: none; } }
