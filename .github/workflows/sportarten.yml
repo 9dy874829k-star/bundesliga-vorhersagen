@@ -1,0 +1,30 @@
+name: Sportarten prüfen
+# Zeigt, welche Ligen The Odds API gerade anbietet. Diese beiden Abfragen kosten keine Credits.
+on: workflow_dispatch
+permissions: {}
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          def hole(pfad):
+              r = urllib.request.urlopen(urllib.request.Request("https://api.the-odds-api.com/v4/sports" + pfad, headers={"x-api-key": os.environ["ODDS_API_KEY"]}), timeout=30)
+              return json.load(r), r.headers.get("x-requests-remaining"), r.headers.get("x-requests-last")
+          alle, rest, kosten = hole("/?all=true")
+          print("Rest", rest, "Kosten", kosten, "Anzahl", len(alle))
+          print("GRUPPEN", sorted({s["group"] for s in alle}))
+          for s in alle:
+              if any(k in (s["key"] + s["title"]).lower() for k in ("nba", "nfl", "mma", "ufc", "epl", "la_liga", "champs_league", "formula", "f1", "motor", "racing")):
+                  print("SPORT", s["key"], "|", s["title"], "| aktiv", s["active"], "| Sieger", s["has_outrights"])
+          for k in ("basketball_nba", "americanfootball_nfl", "mma_mixed_martial_arts", "soccer_epl", "soccer_spain_la_liga", "soccer_uefa_champs_league"):
+              try:
+                  e, rest, kosten = hole(f"/{k}/events")
+                  print("TERMINE", k, len(e), "Kosten", kosten, "Rest", rest)
+                  for x in e[:40]: print("  ", x["commence_time"], x["home_team"], "|", x["away_team"])
+              except Exception as f: print("TERMINE", k, f)
+          PY
