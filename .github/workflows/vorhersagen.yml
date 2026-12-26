@@ -24,6 +24,18 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main                # nach einer Wartezeit den neuesten Stand nehmen
+      - name: Einträge prüfen (zeigt nie Werte)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          V_SEITE: ${{ vars.SEITE != '' && 'vorhanden' || (secrets.SEITE != '' && 'als Secret statt als Variable angelegt' || 'fehlt') }}
+          S_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && 'vorhanden' || 'fehlt' }}
+          S_KONTO: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' && 'vorhanden' || (vars.CLOUDFLARE_ACCOUNT_ID != '' && 'als Variable statt als Secret angelegt' || 'fehlt') }}
+          S_QUOTEN: ${{ secrets.ODDS_API_KEY != '' && 'vorhanden' || 'fehlt' }}
+        run: |
+          echo "Variable SEITE: $V_SEITE"
+          echo "Secret CLOUDFLARE_API_TOKEN: $S_TOKEN"
+          echo "Secret CLOUDFLARE_ACCOUNT_ID: $S_KONTO"
+          echo "Secret ODDS_API_KEY: $S_QUOTEN"
       - name: Ist etwas fällig?
         id: pruefung
         run: python3 -m betrieb.faellig | tee -a "$GITHUB_OUTPUT"
