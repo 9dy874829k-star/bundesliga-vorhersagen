@@ -6933,16 +6933,16 @@
 ],
 "quellen": {
 "openligadb": {
-"stand": "2026-12-27T00:39+01:00",
+"stand": "2026-12-27T00:40+01:00",
 "fehler": null
 },
 "football_data": {
-"stand": "2026-12-27T00:39+01:00",
+"stand": "2026-12-27T00:40+01:00",
 "fehler": null
 },
 "quoten": {
-"stand": null,
-"fehler": "The Odds API: kein Schlüssel hinterlegt"
+"stand": "2026-12-27T00:40+01:00",
+"fehler": null
 },
 "ersatz": {
 "stand": "2026-12-27T00:04+01:00",
@@ -6952,10 +6952,10 @@
 },
 "letzte": {
 "stuendlich": {
-"bl2": "2026-12-27T00:39+01:00",
-"bl1": "2026-12-27T00:39+01:00"
+"bl2": "2026-12-27T00:40+01:00",
+"bl1": "2026-12-27T00:40+01:00"
 },
-"taeglich": "2026-12-27T00:39+01:00"
+"taeglich": "2026-12-27T00:40+01:00"
 },
 "final": {},
 "modell": {
@@ -7286,20 +7286,77 @@
 },
 "teams": {
 "bl1": {
-"SC Paderborn 07": {
+"SV Werder Bremen": {
 "spiele": 14,
-"tore": 1.36,
-"gegentore": 1.71,
-"tore_heim": 2.14,
+"tore": 1.79,
+"gegentore": 1.79,
+"tore_heim": 2.43,
 "gegentore_heim": 1.57,
-"tore_ausw": 0.57,
-"gegentore_ausw": 1.86,
-"xg": 1.44,
-"xg_gegen": 2.01,
-"ecken": -2.14,
+"tore_ausw": 1.14,
+"gegentore_ausw": 2.0,
+"xg": 1.5,
+"xg_gegen": 1.75,
+"ecken": -2.5,
+"form": [
+"S",
+"U",
+"N",
+"N",
+"N"
+]
+},
+"SC Freiburg": {
+"spiele": 14,
+"tore": 2.14,
+"gegentore": 1.07,
+"tore_heim": 2.38,
+"gegentore_heim": 1.12,
+"tore_ausw": 1.83,
+"gegentore_ausw": 1.0,
+"xg": 1.79,
+"xg_gegen": 1.19,
+"ecken": 0.21,
+"form": [
+"S",
+"U",
+"U",
+"S",
+"S"
+]
+},
+"Eintracht Frankfurt": {
+"spiele": 14,
+"tore": 1.64,
+"gegentore": 2.07,
+"tore_heim": 1.67,
+"gegentore_heim": 1.33,
+"tore_ausw": 1.62,
+"gegentore_ausw": 2.62,
+"xg": 1.79,
+"xg_gegen": 1.86,
+"ecken": 1.93,
+"form": [
+"S",
+"U",
+"S",
+"U",
+"N"
+]
+},
+"1. FC Union Berlin": {
+"spiele": 14,
+"tore": 0.86,
+"gegentore": 2.64,
+"tore_heim": 1.12,
+"gegentore_heim": 2.38,
+"tore_ausw": 0.5,
+"gegentore_ausw": 3.0,
+"xg": 0.99,
+"xg_gegen": 2.37,
+"ecken": -2.5,
 "form": [
 "N",
-"S",
+"N",
 "N",
 "N",
 "N"
@@ -7324,44 +7381,6 @@
 "U"
 ]
 },
-"1. FC Köln": {
-"spiele": 14,
-"tore": 1.57,
-"gegentore": 1.43,
-"tore_heim": 2.29,
-"gegentore_heim": 1.0,
-"tore_ausw": 0.86,
-"gegentore_ausw": 1.86,
-"xg": 1.81,
-"xg_gegen": 1.64,
-"ecken": -2.21,
-"form": [
-"U",
-"S",
-"N",
-"S",
-"U"
-]
-},
-"Borussia Mönchengladbach": {
-"spiele": 14,
-"tore": 1.36,
-"gegentore": 2.57,
-"tore_heim": 1.5,
-"gegentore_heim": 2.17,
-"tore_ausw": 1.25,
-"gegentore_ausw": 2.88,
-"xg": 1.6,
-"xg_gegen": 2.21,
-"ecken": -1.86,
-"form": [
-"N",
-"U",
-"N",
-"U",
-"N"
-]
-},
 "Hamburger SV": {
 "spiele": 14,
 "tore": 1.0,
@@ -7381,6 +7400,63 @@
 "U"
 ]
 },
+"RB Leipzig": {
+"spiele": 14,
+"tore": 2.71,
+"gegentore": 1.64,
+"tore_heim": 3.71,
+"gegentore_heim": 0.71,
+"tore_ausw": 1.71,
+"gegentore_ausw": 2.57,
+"xg": 2.77,
+"xg_gegen": 1.7,
+"ecken": 0.79,
+"form": [
+"S",
+"U",
+"N",
+"N",
+"S"
+]
+},
+"SV 07 Elversberg": {
+"spiele": 14,
+"tore": 1.93,
+"gegentore": 2.0,
+"tore_heim": 2.57,
+"gegentore_heim": 1.71,
+"tore_ausw": 1.29,
+"gegentore_ausw": 2.29,
+"xg": 1.81,
+"xg_gegen": 1.94,
+"ecken": -1.21,
+"form": [
+"N",
+"N",
+"S",
+"S",
+"U"
+]
+},
+"Borussia Dortmund": {
+"spiele": 14,
+"tore": 1.64,
+"gegentore": 0.93,
+"tore_heim": 2.14,
+"gegentore_heim": 1.0,
+"tore_ausw": 1.14,
+"gegentore_ausw": 0.86,
+"xg": 1.46,
+"xg_gegen": 1.66,
+"ecken": 0.5,
+"form": [
+"S",
+"N",
+"S",
+"S",
+"N"
+]
+},
 "FC Schalke 04": {
 "spiele": 14,
 "tore": 0.79,
@@ -7396,6 +7472,25 @@
 "U",
 "N",
 "N",
+"S",
+"S"
+]
+},
+"Bayer 04 Leverkusen": {
+"spiele": 14,
+"tore": 2.57,
+"gegentore": 1.43,
+"tore_heim": 3.0,
+"gegentore_heim": 1.0,
+"tore_ausw": 2.14,
+"gegentore_ausw": 1.86,
+"xg": 2.39,
+"xg_gegen": 1.46,
+"ecken": 4.21,
+"form": [
+"S",
+"S",
+"S",
 "S",
 "S"
 ]
@@ -7419,117 +7514,41 @@
 "S"
 ]
 },
-"SV 07 Elversberg": {
+"Borussia Mönchengladbach": {
 "spiele": 14,
-"tore": 1.93,
-"gegentore": 2.0,
-"tore_heim": 2.57,
-"gegentore_heim": 1.71,
-"tore_ausw": 1.29,
-"gegentore_ausw": 2.29,
-"xg": 1.81,
-"xg_gegen": 1.94,
-"ecken": -1.21,
+"tore": 1.36,
+"gegentore": 2.57,
+"tore_heim": 1.5,
+"gegentore_heim": 2.17,
+"tore_ausw": 1.25,
+"gegentore_ausw": 2.88,
+"xg": 1.6,
+"xg_gegen": 2.21,
+"ecken": -1.86,
 "form": [
 "N",
-"N",
-"S",
-"S",
-"U"
-]
-},
-"RB Leipzig": {
-"spiele": 14,
-"tore": 2.71,
-"gegentore": 1.64,
-"tore_heim": 3.71,
-"gegentore_heim": 0.71,
-"tore_ausw": 1.71,
-"gegentore_ausw": 2.57,
-"xg": 2.77,
-"xg_gegen": 1.7,
-"ecken": 0.79,
-"form": [
-"S",
 "U",
 "N",
-"N",
-"S"
+"U",
+"N"
 ]
 },
-"Borussia Dortmund": {
+"SC Paderborn 07": {
 "spiele": 14,
-"tore": 1.64,
-"gegentore": 0.93,
+"tore": 1.36,
+"gegentore": 1.71,
 "tore_heim": 2.14,
-"gegentore_heim": 1.0,
-"tore_ausw": 1.14,
-"gegentore_ausw": 0.86,
-"xg": 1.46,
-"xg_gegen": 1.66,
-"ecken": 0.5,
-"form": [
-"S",
-"N",
-"S",
-"S",
-"N"
-]
-},
-"SC Freiburg": {
-"spiele": 14,
-"tore": 2.14,
-"gegentore": 1.07,
-"tore_heim": 2.38,
-"gegentore_heim": 1.12,
-"tore_ausw": 1.83,
-"gegentore_ausw": 1.0,
-"xg": 1.79,
-"xg_gegen": 1.19,
-"ecken": 0.21,
-"form": [
-"S",
-"U",
-"U",
-"S",
-"S"
-]
-},
-"1. FC Union Berlin": {
-"spiele": 14,
-"tore": 0.86,
-"gegentore": 2.64,
-"tore_heim": 1.12,
-"gegentore_heim": 2.38,
-"tore_ausw": 0.5,
-"gegentore_ausw": 3.0,
-"xg": 0.99,
-"xg_gegen": 2.37,
-"ecken": -2.5,
+"gegentore_heim": 1.57,
+"tore_ausw": 0.57,
+"gegentore_ausw": 1.86,
+"xg": 1.44,
+"xg_gegen": 2.01,
+"ecken": -2.14,
 "form": [
 "N",
-"N",
-"N",
-"N",
-"N"
-]
-},
-"VfB Stuttgart": {
-"spiele": 14,
-"tore": 1.57,
-"gegentore": 1.79,
-"tore_heim": 1.83,
-"gegentore_heim": 1.33,
-"tore_ausw": 1.38,
-"gegentore_ausw": 2.12,
-"xg": 2.01,
-"xg_gegen": 2.18,
-"ecken": 0.43,
-"form": [
-"U",
-"U",
-"N",
 "S",
+"N",
+"N",
 "N"
 ]
 },
@@ -7552,41 +7571,22 @@
 "S"
 ]
 },
-"SV Werder Bremen": {
+"VfB Stuttgart": {
 "spiele": 14,
-"tore": 1.79,
+"tore": 1.57,
 "gegentore": 1.79,
-"tore_heim": 2.43,
-"gegentore_heim": 1.57,
-"tore_ausw": 1.14,
-"gegentore_ausw": 2.0,
-"xg": 1.5,
-"xg_gegen": 1.75,
-"ecken": -2.5,
-"form": [
-"S",
-"U",
-"N",
-"N",
-"N"
-]
-},
-"Eintracht Frankfurt": {
-"spiele": 14,
-"tore": 1.64,
-"gegentore": 2.07,
-"tore_heim": 1.67,
+"tore_heim": 1.83,
 "gegentore_heim": 1.33,
-"tore_ausw": 1.62,
-"gegentore_ausw": 2.62,
-"xg": 1.79,
-"xg_gegen": 1.86,
-"ecken": 1.93,
+"tore_ausw": 1.38,
+"gegentore_ausw": 2.12,
+"xg": 2.01,
+"xg_gegen": 2.18,
+"ecken": 0.43,
 "form": [
-"S",
 "U",
-"S",
 "U",
+"N",
+"S",
 "N"
 ]
 },
@@ -7609,27 +7609,122 @@
 "S"
 ]
 },
-"Bayer 04 Leverkusen": {
+"1. FC Köln": {
 "spiele": 14,
-"tore": 2.57,
+"tore": 1.57,
 "gegentore": 1.43,
-"tore_heim": 3.0,
+"tore_heim": 2.29,
 "gegentore_heim": 1.0,
-"tore_ausw": 2.14,
+"tore_ausw": 0.86,
 "gegentore_ausw": 1.86,
-"xg": 2.39,
-"xg_gegen": 1.46,
-"ecken": 4.21,
+"xg": 1.81,
+"xg_gegen": 1.64,
+"ecken": -2.21,
 "form": [
+"U",
 "S",
+"N",
 "S",
-"S",
-"S",
-"S"
+"U"
 ]
 }
 },
 "bl2": {
+"1. FC Nürnberg": {
+"spiele": 16,
+"tore": 2.0,
+"gegentore": 1.5,
+"tore_heim": 2.11,
+"gegentore_heim": 1.56,
+"tore_ausw": 1.86,
+"gegentore_ausw": 1.43,
+"xg": 1.6,
+"xg_gegen": 1.73,
+"ecken": 1.88,
+"form": [
+"N",
+"N",
+"N",
+"U",
+"U"
+]
+},
+"Dynamo Dresden": {
+"spiele": 16,
+"tore": 1.62,
+"gegentore": 1.62,
+"tore_heim": 1.86,
+"gegentore_heim": 0.71,
+"tore_ausw": 1.44,
+"gegentore_ausw": 2.33,
+"xg": 1.6,
+"xg_gegen": 1.64,
+"ecken": 0.31,
+"form": [
+"U",
+"S",
+"U",
+"S",
+"S"
+]
+},
+"VfL Bochum": {
+"spiele": 16,
+"tore": 1.38,
+"gegentore": 1.31,
+"tore_heim": 1.44,
+"gegentore_heim": 1.33,
+"tore_ausw": 1.29,
+"gegentore_ausw": 1.29,
+"xg": 1.48,
+"xg_gegen": 1.46,
+"ecken": 0.0,
+"form": [
+"N",
+"S",
+"S",
+"S",
+"N"
+]
+},
+"FC St. Pauli": {
+"spiele": 16,
+"tore": 1.19,
+"gegentore": 1.44,
+"tore_heim": 1.38,
+"gegentore_heim": 1.38,
+"tore_ausw": 1.0,
+"gegentore_ausw": 1.5,
+"xg": 1.66,
+"xg_gegen": 1.32,
+"ecken": 1.62,
+"form": [
+"S",
+"N",
+"S",
+"U",
+"N"
+]
+},
+"Energie Cottbus": {
+"spiele": 16,
+"tore": 1.38,
+"gegentore": 1.88,
+"tore_heim": 1.5,
+"gegentore_heim": 1.75,
+"tore_ausw": 1.25,
+"gegentore_ausw": 2.0,
+"xg": 1.51,
+"xg_gegen": 2.17,
+"ecken": -1.06,
+"form": [
+"N",
+"N",
+"S",
+"N",
+"S"
+]
+},
 "Eintracht Braunschweig": {
 "spiele": 16,
 "tore": 1.56,
@@ -7649,42 +7744,99 @@
 "N"
 ]
 },
-"1. FC Heidenheim 1846": {
+"DSC Arminia Bielefeld": {
 "spiele": 16,
-"tore": 1.81,
-"gegentore": 2.0,
-"tore_heim": 2.38,
-"gegentore_heim": 1.5,
-"tore_ausw": 1.25,
-"gegentore_ausw": 2.5,
-"xg": 1.81,
-"xg_gegen": 1.38,
-"ecken": -0.25,
+"tore": 1.38,
+"gegentore": 1.31,
+"tore_heim": 1.88,
+"gegentore_heim": 1.25,
+"tore_ausw": 0.88,
+"gegentore_ausw": 1.38,
+"xg": 1.19,
+"xg_gegen": 1.24,
+"ecken": 0.69,
 "form": [
 "N",
+"U",
+"U",
+"U",
+"U"
+]
+},
+"SV Darmstadt 98": {
+"spiele": 16,
+"tore": 1.0,
+"gegentore": 1.56,
+"tore_heim": 1.56,
+"gegentore_heim": 0.78,
+"tore_ausw": 0.29,
+"gegentore_ausw": 2.57,
+"xg": 1.08,
+"xg_gegen": 1.5,
+"ecken": -3.19,
+"form": [
 "S",
 "N",
-"N",
+"S",
+"U",
 "S"
 ]
 },
-"Karlsruher SC": {
+"VfL Wolfsburg": {
 "spiele": 16,
-"tore": 1.25,
-"gegentore": 2.31,
-"tore_heim": 1.44,
-"gegentore_heim": 1.78,
-"tore_ausw": 1.0,
-"gegentore_ausw": 3.0,
-"xg": 1.28,
-"xg_gegen": 1.91,
-"ecken": 0.75,
+"tore": 2.06,
+"gegentore": 1.31,
+"tore_heim": 2.25,
+"gegentore_heim": 1.25,
+"tore_ausw": 1.88,
+"gegentore_ausw": 1.38,
+"xg": 1.87,
+"xg_gegen": 1.42,
+"ecken": 0.38,
+"form": [
+"S",
+"U",
+"N",
+"S",
+"U"
+]
+},
+"VfL Osnabrück": {
+"spiele": 16,
+"tore": 1.06,
+"gegentore": 1.44,
+"tore_heim": 1.0,
+"gegentore_heim": 1.25,
+"tore_ausw": 1.12,
+"gegentore_ausw": 1.62,
+"xg": 1.49,
+"xg_gegen": 1.59,
+"ecken": -1.44,
 "form": [
 "U",
 "N",
 "N",
-"N",
-"N"
+"U",
+"U"
+]
+},
+"Hertha BSC": {
+"spiele": 16,
+"tore": 2.56,
+"gegentore": 0.88,
+"tore_heim": 2.29,
+"gegentore_heim": 0.71,
+"tore_ausw": 2.78,
+"gegentore_ausw": 1.0,
+"xg": 2.15,
+"xg_gegen": 1.16,
+"ecken": 1.56,
+"form": [
+"S",
+"S",
+"U",
+"U",
+"S"
 ]
 },
 "1. FC Kaiserslautern": {
@@ -7725,98 +7877,22 @@
 "N"
 ]
 },
-"Energie Cottbus": {
+"Hannover 96": {
 "spiele": 16,
-"tore": 1.38,
-"gegentore": 1.88,
-"tore_heim": 1.5,
-"gegentore_heim": 1.75,
-"tore_ausw": 1.25,
+"tore": 1.31,
+"gegentore": 1.69,
+"tore_heim": 1.88,
+"gegentore_heim": 1.38,
+"tore_ausw": 0.75,
 "gegentore_ausw": 2.0,
-"xg": 1.51,
-"xg_gegen": 2.17,
-"ecken": -1.06,
-"form": [
-"N",
-"N",
-"S",
-"N",
-"S"
-]
-},
-"Hertha BSC": {
-"spiele": 16,
-"tore": 2.56,
-"gegentore": 0.88,
-"tore_heim": 2.29,
-"gegentore_heim": 0.71,
-"tore_ausw": 2.78,
-"gegentore_ausw": 1.0,
-"xg": 2.15,
-"xg_gegen": 1.16,
-"ecken": 1.56,
+"xg": 1.59,
+"xg_gegen": 1.54,
+"ecken": -0.81,
 "form": [
 "S",
 "S",
 "U",
-"U",
-"S"
-]
-},
-"VfL Wolfsburg": {
-"spiele": 16,
-"tore": 2.06,
-"gegentore": 1.31,
-"tore_heim": 2.25,
-"gegentore_heim": 1.25,
-"tore_ausw": 1.88,
-"gegentore_ausw": 1.38,
-"xg": 1.87,
-"xg_gegen": 1.42,
-"ecken": 0.38,
-"form": [
-"S",
-"U",
 "N",
-"S",
-"U"
-]
-},
-"SV Darmstadt 98": {
-"spiele": 16,
-"tore": 1.0,
-"gegentore": 1.56,
-"tore_heim": 1.56,
-"gegentore_heim": 0.78,
-"tore_ausw": 0.29,
-"gegentore_ausw": 2.57,
-"xg": 1.08,
-"xg_gegen": 1.5,
-"ecken": -3.19,
-"form": [
-"S",
-"N",
-"S",
-"U",
-"S"
-]
-},
-"1. FC Magdeburg": {
-"spiele": 16,
-"tore": 2.25,
-"gegentore": 1.19,
-"tore_heim": 2.75,
-"gegentore_heim": 1.25,
-"tore_ausw": 1.75,
-"gegentore_ausw": 1.12,
-"xg": 1.43,
-"xg_gegen": 1.31,
-"ecken": -0.12,
-"form": [
-"S",
-"S",
-"S",
-"U",
 "S"
 ]
 },
@@ -7839,158 +7915,477 @@
 "N"
 ]
 },
-"Hannover 96": {
+"1. FC Magdeburg": {
 "spiele": 16,
-"tore": 1.31,
-"gegentore": 1.69,
-"tore_heim": 1.88,
-"gegentore_heim": 1.38,
-"tore_ausw": 0.75,
-"gegentore_ausw": 2.0,
-"xg": 1.59,
-"xg_gegen": 1.54,
-"ecken": -0.81,
+"tore": 2.25,
+"gegentore": 1.19,
+"tore_heim": 2.75,
+"gegentore_heim": 1.25,
+"tore_ausw": 1.75,
+"gegentore_ausw": 1.12,
+"xg": 1.43,
+"xg_gegen": 1.31,
+"ecken": -0.12,
 "form": [
 "S",
 "S",
+"S",
 "U",
-"N",
 "S"
 ]
 },
-"DSC Arminia Bielefeld": {
+"Karlsruher SC": {
 "spiele": 16,
-"tore": 1.38,
-"gegentore": 1.31,
-"tore_heim": 1.88,
-"gegentore_heim": 1.25,
-"tore_ausw": 0.88,
-"gegentore_ausw": 1.38,
-"xg": 1.19,
-"xg_gegen": 1.24,
-"ecken": 0.69,
-"form": [
-"N",
-"U",
-"U",
-"U",
-"U"
-]
-},
-"FC St. Pauli": {
-"spiele": 16,
-"tore": 1.19,
-"gegentore": 1.44,
-"tore_heim": 1.38,
-"gegentore_heim": 1.38,
-"tore_ausw": 1.0,
-"gegentore_ausw": 1.5,
-"xg": 1.66,
-"xg_gegen": 1.32,
-"ecken": 1.62,
-"form": [
-"S",
-"N",
-"S",
-"U",
-"N"
-]
-},
-"VfL Bochum": {
-"spiele": 16,
-"tore": 1.38,
-"gegentore": 1.31,
+"tore": 1.25,
+"gegentore": 2.31,
 "tore_heim": 1.44,
-"gegentore_heim": 1.33,
-"tore_ausw": 1.29,
-"gegentore_ausw": 1.29,
-"xg": 1.48,
-"xg_gegen": 1.46,
-"ecken": 0.0,
+"gegentore_heim": 1.78,
+"tore_ausw": 1.0,
+"gegentore_ausw": 3.0,
+"xg": 1.28,
+"xg_gegen": 1.91,
+"ecken": 0.75,
 "form": [
+"U",
 "N",
-"S",
-"S",
-"S",
+"N",
+"N",
 "N"
 ]
 },
-"VfL Osnabrück": {
+"1. FC Heidenheim 1846": {
 "spiele": 16,
-"tore": 1.06,
-"gegentore": 1.44,
-"tore_heim": 1.0,
-"gegentore_heim": 1.25,
-"tore_ausw": 1.12,
-"gegentore_ausw": 1.62,
-"xg": 1.49,
-"xg_gegen": 1.59,
-"ecken": -1.44,
+"tore": 1.81,
+"gegentore": 2.0,
+"tore_heim": 2.38,
+"gegentore_heim": 1.5,
+"tore_ausw": 1.25,
+"gegentore_ausw": 2.5,
+"xg": 1.81,
+"xg_gegen": 1.38,
+"ecken": -0.25,
 "form": [
-"U",
+"N",
+"S",
 "N",
 "N",
-"U",
-"U"
-]
-},
-"Dynamo Dresden": {
-"spiele": 16,
-"tore": 1.62,
-"gegentore": 1.62,
-"tore_heim": 1.86,
-"gegentore_heim": 0.71,
-"tore_ausw": 1.44,
-"gegentore_ausw": 2.33,
-"xg": 1.6,
-"xg_gegen": 1.64,
-"ecken": 0.31,
-"form": [
-"U",
-"S",
-"U",
-"S",
 "S"
 ]
-},
-"1. FC Nürnberg": {
-"spiele": 16,
-"tore": 2.0,
-"gegentore": 1.5,
-"tore_heim": 2.11,
-"gegentore_heim": 1.56,
-"tore_ausw": 1.86,
-"gegentore_ausw": 1.43,
-"xg": 1.6,
-"xg_gegen": 1.73,
-"ecken": 1.88,
-"form": [
-"N",
-"N",
-"N",
-"U",
-"U"
-]
 }
 }
 },
-"markt": {},
+"markt": {
+"83282": {
+"p": [
+0.5872,
+0.21268,
+0.20012
+],
+"quote": [
+1.62,
+4.27,
+4.6
+],
+"anbieter": 18,
+"stand": "2026-12-27T00:39+01:00",
+"quelle": "The Odds API"
+},
+"83288": {
+"p": [
+0.31114,
+0.26633,
+0.42252
+],
+"quote": [
+2.97,
+3.5,
+2.21
+],
+"anbieter": 18,
+"stand": "2026-12-27T00:39+01:00",
+"quelle": "The Odds API"
+},
+"83283": {
+"p": [
+0.52461,
+0.20799,
+0.26741
+],
+"quote": [
+1.81,
+4.37,
+3.41
+],
+"anbieter": 18,
+"stand": "2026-12-27T00:39+01:00",
+"quelle": "The Odds API"
+},
+"83285": {
+"p": [
+0.60742,
+0.20496,
+0.18762
+],
+"quote": [
+1.56,
+4.41,
+4.77
+],
+"anbieter": 18,
+"stand": "2026-12-27T00:39+01:00",
+"quelle": "The Odds API"
+},
+"83284": {
+"p": [
+0.58968,
+0.20039,
+0.20993
+],
+"quote": [
+1.63,
+4.48,
+4.25
+],
+"anbieter": 18,
+"stand": "2026-12-27T00:39+01:00",
+"quelle": "The Odds API"
+},
+"83290": {
+"p": [
+0.16566,
+0.18233,
+0.65201
+],
+"quote": [
+5.23,
+4.97,
+1.47
+],
+"anbieter": 18,
+"stand": "2026-12-27T00:39+01:00",
+"quelle": "The Odds API"
+},
+"83286": {
+"p": [
+0.11663,
+0.14714,
+0.73623
+],
+"quote": [
+7.32,
+5.93,
+1.31
+],
+"anbieter": 18,
+"stand": "2026-12-27T00:39+01:00",
+"quelle": "The Odds API"
+},
+"83289": {
+"p": [
+0.61435,
+0.20791,
+0.17774
+],
+"quote": [
+1.55,
+4.4,
+4.98
+],
+"anbieter": 18,
+"stand": "2026-12-27T00:39+01:00",
+"quelle": "The Odds API"
+},
+"83287": {
+"p": [
+0.1537,
+0.18462,
+0.66168
+],
+"quote": [
+5.68,
+4.89,
+1.45
+],
+"anbieter": 18,
+"stand": "2026-12-27T00:39+01:00",
+"quelle": "The Odds API"
+},
+"83292": {
+"p": [
+0.57322,
+0.18975,
+0.23704
+],
+"quote": [
+1.65,
+4.61,
+3.8
+],
+"anbieter": 12,
+"stand": "2026-12-27T00:39+01:00",
+"quelle": "The Odds API"
+},
+"83297": {
+"p": [
+0.281,
+0.23432,
+0.48467
+],
+"quote": [
+3.24,
+3.83,
+1.95
+],
+"anbieter": 12,
+"stand": "2026-12-27T00:39+01:00",
+"quelle": "The Odds API"
+},
+"83294": {
+"p": [
+0.56535,
+0.2108,
+0.22385
+],
+"quote": [
+1.67,
+4.27,
+3.99
+],
+"anbieter": 12,
+"stand": "2026-12-27T00:39+01:00",
+"quelle": "The Odds API"
+},
+"83295": {
+"p": [
+0.38304,
+0.24325,
+0.37371
+],
+"quote": [
+2.43,
+3.7,
+2.48
+],
+"anbieter": 12,
+"stand": "2026-12-27T00:39+01:00",
+"quelle": "The Odds API"
+},
+"83299": {
+"p": [
+0.38132,
+0.23445,
+0.38423
+],
+"quote": [
+2.43,
+3.83,
+2.42
+],
+"anbieter": 12,
+"stand": "2026-12-27T00:39+01:00",
+"quelle": "The Odds API"
+},
+"83291": {
+"p": [
+0.58305,
+0.19136,
+0.22559
+],
+"quote": [
+1.62,
+4.62,
+4.02
+],
+"anbieter": 12,
+"stand": "2026-12-27T00:39+01:00",
+"quelle": "The Odds API"
+},
+"83293": {
+"p": [
+0.67291,
+0.19493,
+0.13216
+],
+"quote": [
+1.41,
+4.61,
+6.54
+],
+"anbieter": 12,
+"stand": "2026-12-27T00:39+01:00",
+"quelle": "The Odds API"
+},
+"83296": {
+"p": [
+0.40279,
+0.25239,
+0.34482
+],
+"quote": [
+2.31,
+3.6,
+2.7
+],
+"anbieter": 12,
+"stand": "2026-12-27T00:39+01:00",
+"quelle": "The Odds API"
+},
+"83298": {
+"p": [
+0.38832,
+0.25532,
+0.35636
+],
+"quote": [
+2.43,
+3.57,
+2.56
+],
+"anbieter": 12,
+"stand": "2026-12-27T00:39+01:00",
+"quelle": "The Odds API"
+},
+"83774": {
+"p": [
+0.45823,
+0.25796,
+0.28382
+],
+"quote": [
+2.03,
+3.38,
+3.12
+],
+"anbieter": 10,
+"stand": "2026-12-27T00:38+01:00",
+"quelle": "The Odds API"
+},
+"83777": {
+"p": [
+0.46577,
+0.24673,
+0.28751
+],
+"quote": [
+1.97,
+3.52,
+3.11
+],
+"anbieter": 10,
+"stand": "2026-12-27T00:38+01:00",
+"quelle": "The Odds API"
+},
+"83775": {
+"p": [
+0.52823,
+0.22377,
+0.248
+],
+"quote": [
+1.75,
+3.89,
+3.52
+],
+"anbieter": 10,
+"stand": "2026-12-27T00:38+01:00",
+"quelle": "The Odds API"
+},
+"83776": {
+"p": [
+0.29393,
+0.25426,
+0.45182
+],
+"quote": [
+3.01,
+3.46,
+2.04
+],
+"anbieter": 10,
+"stand": "2026-12-27T00:38+01:00",
+"quelle": "The Odds API"
+},
+"83773": {
+"p": [
+0.40796,
+0.25546,
+0.33658
+],
+"quote": [
+2.24,
+3.44,
+2.69
+],
+"anbieter": 10,
+"stand": "2026-12-27T00:38+01:00",
+"quelle": "The Odds API"
+},
+"83771": {
+"p": [
+0.64479,
+0.18381,
+0.17141
+],
+"quote": [
+1.45,
+4.63,
+4.93
+],
+"anbieter": 10,
+"stand": "2026-12-27T00:38+01:00",
+"quelle": "The Odds API"
+},
+"83770": {
+"p": [
+0.62234,
+0.20234,
+0.17532
+],
+"quote": [
+1.5,
+4.31,
+4.8
+],
+"anbieter": 10,
+"stand": "2026-12-27T00:38+01:00",
+"quelle": "The Odds API"
+},
+"83778": {
+"p": [
+0.43921,
+0.25766,
+0.30312
+],
+"quote": [
+2.1,
+3.42,
+2.93
+],
+"anbieter": 10,
+"stand": "2026-12-27T00:38+01:00",
+"quelle": "The Odds API"
+}
+},
 "letzter": {
 "83282": {
 "id": 83282,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-08T20:30:00+01:00",
 "p": [
-0.4413,
-0.25409,
-0.3046
+0.5872,
+0.21268,
+0.20012
 ],
 "modell": [
 0.4413,
 0.25409,
 0.3046
 ],
-"markt": null,
+"markt": [
+0.5872,
+0.21268,
+0.20012
+],
 "lam": [
 1.74,
 1.42
@@ -7998,31 +8393,34 @@
 "final": false,
 "stufe": "niedrig",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±8 Punkte."
+"Eigenes Modell und Markt liegen bis zu 15 Punkte auseinander. Datenprüfung ohne Befund."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:39+01:00"
 }
 },
 "83283": {
 "id": 83283,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-09T15:30:00+01:00",
 "p": [
-0.41767,
-0.22232,
-0.36002
+0.5246,
+0.20799,
+0.26741
 ],
 "modell": [
 0.41767,
 0.22232,
 0.36002
 ],
-"markt": null,
+"markt": [
+0.52461,
+0.20799,
+0.26741
+],
 "lam": [
 2.06,
 1.91
@@ -8030,126 +8428,139 @@
 "final": false,
 "stufe": "niedrig",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±8 Punkte."
+"Eigenes Modell und Markt liegen bis zu 11 Punkte auseinander. Datenprüfung ohne Befund."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:39+01:00"
 }
 },
 "83284": {
 "id": 83284,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-09T15:30:00+01:00",
 "p": [
-0.58045,
-0.20931,
-0.21024
+0.58968,
+0.20039,
+0.20993
 ],
 "modell": [
 0.58045,
 0.20931,
 0.21024
 ],
-"markt": null,
+"markt": [
+0.58968,
+0.20039,
+0.20993
+],
 "lam": [
 2.34,
 1.38
 ],
 "final": false,
-"stufe": "niedrig",
+"stufe": "hoch",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±8 Punkte."
+"Eigenes Modell und Markt liegen nah beieinander, die Daten sind vollständig."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:39+01:00"
 }
 },
 "83285": {
 "id": 83285,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-09T15:30:00+01:00",
 "p": [
-0.68293,
-0.18446,
-0.1326
+0.60742,
+0.20496,
+0.18762
 ],
 "modell": [
 0.68293,
 0.18446,
 0.1326
 ],
-"markt": null,
+"markt": [
+0.60742,
+0.20496,
+0.18762
+],
 "lam": [
 2.52,
 1.06
 ],
 "final": false,
-"stufe": "niedrig",
+"stufe": "mittel",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±7 Punkte."
+"Eigenes Modell und Markt liegen bis zu 8 Punkte auseinander."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:39+01:00"
 }
 },
 "83288": {
 "id": 83288,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-09T15:30:00+01:00",
 "p": [
-0.32912,
-0.26464,
-0.40624
+0.31114,
+0.26633,
+0.42252
 ],
 "modell": [
 0.32912,
 0.26464,
 0.40624
 ],
-"markt": null,
+"markt": [
+0.31114,
+0.26633,
+0.42252
+],
 "lam": [
 1.41,
 1.58
 ],
 "final": false,
-"stufe": "mittel",
+"stufe": "hoch",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor."
+"Eigenes Modell und Markt liegen nah beieinander, die Daten sind vollständig."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:39+01:00"
 }
 },
 "83290": {
 "id": 83290,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-09T15:30:00+01:00",
 "p": [
-0.23807,
-0.21097,
-0.55096
+0.16566,
+0.18233,
+0.65201
 ],
 "modell": [
 0.23807,
 0.21097,
 0.55096
 ],
-"markt": null,
+"markt": [
+0.16566,
+0.18233,
+0.65201
+],
 "lam": [
 1.52,
 2.34
@@ -8157,159 +8568,174 @@
 "final": false,
 "stufe": "niedrig",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±10 Punkte."
+"Eigenes Modell und Markt liegen bis zu 10 Punkte auseinander. Datenprüfung ohne Befund."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:39+01:00"
 }
 },
 "83286": {
 "id": 83286,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-09T18:30:00+01:00",
 "p": [
-0.1232,
-0.16329,
-0.71351
+0.11663,
+0.14714,
+0.73623
 ],
 "modell": [
 0.1232,
 0.16329,
 0.71351
 ],
-"markt": null,
+"markt": [
+0.11663,
+0.14714,
+0.73623
+],
 "lam": [
 1.17,
 2.84
 ],
 "final": false,
-"stufe": "niedrig",
+"stufe": "hoch",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±8 Punkte."
+"Eigenes Modell und Markt liegen nah beieinander, die Daten sind vollständig."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:39+01:00"
 }
 },
 "83289": {
 "id": 83289,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-10T15:30:00+01:00",
 "p": [
-0.59492,
-0.21927,
-0.18581
+0.61435,
+0.20791,
+0.17774
 ],
 "modell": [
 0.59492,
 0.21927,
 0.18581
 ],
-"markt": null,
+"markt": [
+0.61435,
+0.20791,
+0.17774
+],
 "lam": [
 2.17,
 1.16
 ],
 "final": false,
-"stufe": "niedrig",
+"stufe": "hoch",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±8 Punkte."
+"Eigenes Modell und Markt liegen nah beieinander, die Daten sind vollständig."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:39+01:00"
 }
 },
 "83287": {
 "id": 83287,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-10T17:30:00+01:00",
 "p": [
-0.18428,
-0.21362,
-0.6021
+0.1537,
+0.18462,
+0.66168
 ],
 "modell": [
 0.18428,
 0.21362,
 0.6021
 ],
-"markt": null,
+"markt": [
+0.1537,
+0.18462,
+0.66168
+],
 "lam": [
 1.19,
 2.24
 ],
 "final": false,
-"stufe": "niedrig",
+"stufe": "mittel",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±7 Punkte."
+"Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:39+01:00"
 }
 },
 "83292": {
 "id": 83292,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-12T18:30:00+01:00",
 "p": [
-0.63243,
-0.17967,
-0.18791
+0.57321,
+0.18975,
+0.23704
 ],
 "modell": [
 0.63243,
 0.17967,
 0.18791
 ],
-"markt": null,
+"markt": [
+0.57322,
+0.18975,
+0.23704
+],
 "lam": [
 2.8,
 1.54
 ],
 "final": false,
-"stufe": "niedrig",
+"stufe": "mittel",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±9 Punkte."
+"Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:39+01:00"
 }
 },
 "83294": {
 "id": 83294,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-12T20:30:00+01:00",
 "p": [
-0.66745,
-0.17442,
-0.15813
+0.56535,
+0.2108,
+0.22385
 ],
 "modell": [
 0.66745,
 0.17442,
 0.15813
 ],
-"markt": null,
+"markt": [
+0.56535,
+0.2108,
+0.22385
+],
 "lam": [
 2.8,
 1.37
@@ -8317,63 +8743,69 @@
 "final": false,
 "stufe": "niedrig",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±9 Punkte."
+"Eigenes Modell und Markt liegen bis zu 10 Punkte auseinander. Datenprüfung ohne Befund."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:39+01:00"
 }
 },
 "83295": {
 "id": 83295,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-12T20:30:00+01:00",
 "p": [
-0.42244,
-0.24134,
-0.33622
+0.38304,
+0.24325,
+0.37371
 ],
 "modell": [
 0.42244,
 0.24134,
 0.33622
 ],
-"markt": null,
+"markt": [
+0.38304,
+0.24325,
+0.37371
+],
 "lam": [
 1.84,
 1.63
 ],
 "final": false,
-"stufe": "niedrig",
+"stufe": "hoch",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±7 Punkte."
+"Eigenes Modell und Markt liegen nah beieinander, die Daten sind vollständig."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:39+01:00"
 }
 },
 "83297": {
 "id": 83297,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-12T20:30:00+01:00",
 "p": [
-0.38499,
-0.26643,
-0.34858
+0.281,
+0.23432,
+0.48467
 ],
 "modell": [
 0.38499,
 0.26643,
 0.34858
 ],
-"markt": null,
+"markt": [
+0.281,
+0.23432,
+0.48467
+],
 "lam": [
 1.53,
 1.45
@@ -8381,243 +8813,263 @@
 "final": false,
 "stufe": "niedrig",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±6 Punkte."
+"Eigenes Modell und Markt liegen bis zu 14 Punkte auseinander. Datenprüfung ohne Befund."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:39+01:00"
 }
 },
 "83299": {
 "id": 83299,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-13T18:30:00+01:00",
 "p": [
-0.37543,
-0.23575,
-0.38882
+0.38132,
+0.23445,
+0.38423
 ],
 "modell": [
 0.37543,
 0.23575,
 0.38882
 ],
-"markt": null,
+"markt": [
+0.38132,
+0.23445,
+0.38423
+],
 "lam": [
 1.8,
 1.83
 ],
 "final": false,
-"stufe": "niedrig",
+"stufe": "hoch",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±8 Punkte."
+"Eigenes Modell und Markt liegen nah beieinander, die Daten sind vollständig."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:39+01:00"
 }
 },
 "83291": {
 "id": 83291,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-13T20:30:00+01:00",
 "p": [
-0.52642,
-0.21823,
-0.25535
+0.58305,
+0.19136,
+0.22559
 ],
 "modell": [
 0.52642,
 0.21823,
 0.25535
 ],
-"markt": null,
+"markt": [
+0.58305,
+0.19136,
+0.22559
+],
 "lam": [
 2.23,
 1.54
 ],
 "final": false,
-"stufe": "niedrig",
+"stufe": "mittel",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±11 Punkte."
+"Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:39+01:00"
 }
 },
 "83293": {
 "id": 83293,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-13T20:30:00+01:00",
 "p": [
-0.58963,
-0.23132,
-0.17905
+0.67291,
+0.19493,
+0.13216
 ],
 "modell": [
 0.58963,
 0.23132,
 0.17905
 ],
-"markt": null,
+"markt": [
+0.67291,
+0.19493,
+0.13216
+],
 "lam": [
 2.01,
 1.04
 ],
 "final": false,
-"stufe": "niedrig",
+"stufe": "mittel",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±5 Punkte."
+"Eigenes Modell und Markt liegen bis zu 8 Punkte auseinander."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:39+01:00"
 }
 },
 "83296": {
 "id": 83296,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-13T20:30:00+01:00",
 "p": [
-0.33644,
-0.25535,
-0.4082
+0.40279,
+0.25239,
+0.34482
 ],
 "modell": [
 0.33644,
 0.25535,
 0.4082
 ],
-"markt": null,
+"markt": [
+0.40279,
+0.25239,
+0.34482
+],
 "lam": [
 1.5,
 1.67
 ],
 "final": false,
-"stufe": "niedrig",
+"stufe": "mittel",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±9 Punkte."
+"Eigenes Modell und Markt liegen bis zu 7 Punkte auseinander."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:39+01:00"
 }
 },
 "83298": {
 "id": 83298,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-14T20:30:00+01:00",
 "p": [
-0.34775,
-0.26188,
-0.39037
+0.38832,
+0.25532,
+0.35636
 ],
 "modell": [
 0.34775,
 0.26188,
 0.39037
 ],
-"markt": null,
+"markt": [
+0.38832,
+0.25532,
+0.35636
+],
 "lam": [
 1.48,
 1.58
 ],
 "final": false,
-"stufe": "niedrig",
+"stufe": "hoch",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±7 Punkte."
+"Eigenes Modell und Markt liegen nah beieinander, die Daten sind vollständig."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:39+01:00"
 }
 },
 "83774": {
 "id": 83774,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-15T18:30:00+01:00",
 "p": [
-0.48261,
-0.26801,
-0.24937
+0.45823,
+0.25796,
+0.28382
 ],
 "modell": [
 0.48261,
 0.26801,
 0.24937
 ],
-"markt": null,
+"markt": [
+0.45823,
+0.25796,
+0.28382
+],
 "lam": [
 1.64,
 1.13
 ],
 "final": false,
-"stufe": "niedrig",
+"stufe": "hoch",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±6 Punkte."
+"Eigenes Modell und Markt liegen nah beieinander, die Daten sind vollständig."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:38+01:00"
 }
 },
 "83777": {
 "id": 83777,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-15T18:30:00+01:00",
 "p": [
-0.47333,
-0.25885,
-0.26781
+0.46577,
+0.24673,
+0.28751
 ],
 "modell": [
 0.47333,
 0.25885,
 0.26781
 ],
-"markt": null,
+"markt": [
+0.46577,
+0.24673,
+0.28751
+],
 "lam": [
 1.72,
 1.25
 ],
 "final": false,
-"stufe": "niedrig",
+"stufe": "hoch",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±6 Punkte."
+"Eigenes Modell und Markt liegen nah beieinander, die Daten sind vollständig."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:38+01:00"
 }
 },
 "83301": {
 "id": 83301,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-15T20:30:00+01:00",
 "p": [
 0.43594,
@@ -8642,110 +9094,119 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
 "quoten": null
 }
 },
 "83773": {
 "id": 83773,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-16T13:00:00+01:00",
 "p": [
-0.44711,
-0.2677,
-0.2852
+0.40796,
+0.25546,
+0.33658
 ],
 "modell": [
 0.44711,
 0.2677,
 0.2852
 ],
-"markt": null,
+"markt": [
+0.40796,
+0.25546,
+0.33658
+],
 "lam": [
 1.62,
 1.25
 ],
 "final": false,
-"stufe": "niedrig",
+"stufe": "mittel",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±7 Punkte."
+"Eigenes Modell und Markt liegen bis zu 5 Punkte auseinander."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:38+01:00"
 }
 },
 "83775": {
 "id": 83775,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-16T13:00:00+01:00",
 "p": [
-0.4858,
-0.24926,
-0.26495
+0.52823,
+0.22377,
+0.248
 ],
 "modell": [
 0.4858,
 0.24926,
 0.26495
 ],
-"markt": null,
+"markt": [
+0.52823,
+0.22377,
+0.248
+],
 "lam": [
 1.83,
 1.31
 ],
 "final": false,
-"stufe": "niedrig",
+"stufe": "hoch",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±7 Punkte."
+"Eigenes Modell und Markt liegen nah beieinander, die Daten sind vollständig."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:38+01:00"
 }
 },
 "83776": {
 "id": 83776,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-16T13:00:00+01:00",
 "p": [
-0.35223,
-0.2706,
-0.37717
+0.29393,
+0.25426,
+0.45182
 ],
 "modell": [
 0.35223,
 0.2706,
 0.37717
 ],
-"markt": null,
+"markt": [
+0.29393,
+0.25426,
+0.45182
+],
 "lam": [
 1.42,
 1.48
 ],
 "final": false,
-"stufe": "niedrig",
+"stufe": "mittel",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±6 Punkte."
+"Eigenes Modell und Markt liegen bis zu 7 Punkte auseinander."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:38+01:00"
 }
 },
 "83300": {
 "id": 83300,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-16T15:30:00+01:00",
 "p": [
 0.37898,
@@ -8770,14 +9231,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
 "quoten": null
 }
 },
 "83302": {
 "id": 83302,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-16T15:30:00+01:00",
 "p": [
 0.4084,
@@ -8802,14 +9263,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
 "quoten": null
 }
 },
 "83305": {
 "id": 83305,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-16T15:30:00+01:00",
 "p": [
 0.56278,
@@ -8834,14 +9295,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
 "quoten": null
 }
 },
 "83306": {
 "id": 83306,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-16T15:30:00+01:00",
 "p": [
 0.3298,
@@ -8866,14 +9327,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
 "quoten": null
 }
 },
 "83308": {
 "id": 83308,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-16T15:30:00+01:00",
 "p": [
 0.38789,
@@ -8898,14 +9359,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
 "quoten": null
 }
 },
 "83304": {
 "id": 83304,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-16T18:30:00+01:00",
 "p": [
 0.25001,
@@ -8930,78 +9391,84 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
 "quoten": null
 }
 },
 "83771": {
 "id": 83771,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-16T20:30:00+01:00",
 "p": [
-0.60291,
-0.2121,
-0.18499
+0.64478,
+0.18381,
+0.17141
 ],
 "modell": [
 0.60291,
 0.2121,
 0.18499
 ],
-"markt": null,
+"markt": [
+0.64479,
+0.18381,
+0.17141
+],
 "lam": [
 2.26,
 1.21
 ],
 "final": false,
-"stufe": "niedrig",
+"stufe": "hoch",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±6 Punkte."
+"Eigenes Modell und Markt liegen nah beieinander, die Daten sind vollständig."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:38+01:00"
 }
 },
 "83770": {
 "id": 83770,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-17T13:30:00+01:00",
 "p": [
-0.5505,
-0.23474,
-0.21476
+0.62234,
+0.20234,
+0.17532
 ],
 "modell": [
 0.5505,
 0.23474,
 0.21476
 ],
-"markt": null,
+"markt": [
+0.62234,
+0.20234,
+0.17532
+],
 "lam": [
 2.0,
 1.2
 ],
 "final": false,
-"stufe": "niedrig",
+"stufe": "mittel",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±8 Punkte."
+"Eigenes Modell und Markt liegen bis zu 7 Punkte auseinander."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:38+01:00"
 }
 },
 "83772": {
 "id": 83772,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-17T13:30:00+01:00",
 "p": [
 0.40156,
@@ -9026,46 +9493,49 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
 "quoten": null
 }
 },
 "83778": {
 "id": 83778,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-17T13:30:00+01:00",
 "p": [
-0.5124,
-0.26532,
-0.22228
+0.43921,
+0.25766,
+0.30312
 ],
 "modell": [
 0.5124,
 0.26532,
 0.22228
 ],
-"markt": null,
+"markt": [
+0.43921,
+0.25766,
+0.30312
+],
 "lam": [
 1.68,
 1.04
 ],
 "final": false,
-"stufe": "niedrig",
+"stufe": "mittel",
 "stufe_gruende": [
-"Ohne Marktvergleich: Es liegen keine aktuellen Quoten von mindestens drei Anbietern vor.",
-"Bei 500 Neuberechnungen mit zufällig gezogenen Spielen schwanken die Prozente um etwa ±6 Punkte."
+"Eigenes Modell und Markt liegen bis zu 8 Punkte auseinander."
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
-"quoten": null
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
+"quoten": "2026-12-27T00:38+01:00"
 }
 },
 "83307": {
 "id": 83307,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-17T15:30:00+01:00",
 "p": [
 0.41952,
@@ -9090,14 +9560,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
 "quoten": null
 }
 },
 "83303": {
 "id": 83303,
-"zeit": "2026-12-27T00:39+01:00",
+"zeit": "2026-12-27T00:40+01:00",
 "anstoss": "2027-01-17T17:30:00+01:00",
 "p": [
 0.83909,
@@ -9122,12 +9592,16 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T00:39+01:00",
-"statistik": "2026-12-27T00:39+01:00",
+"spielplan": "2026-12-27T00:40+01:00",
+"statistik": "2026-12-27T00:40+01:00",
 "quoten": null
 }
 }
 },
 "auswertung": [],
-"meldungen": []
+"meldungen": [],
+"credits": {
+"rest": 498,
+"stand": "2026-12-26T23:40+00:00"
+}
 }
