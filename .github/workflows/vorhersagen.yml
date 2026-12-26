@@ -7,7 +7,7 @@ on:
       timezone: "Europe/Berlin"
   push:
     branches: [main]
-    paths: ["site/**", "ausfaelle.json"]
+    paths: ["ausfaelle.json"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,8 +22,6 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
-    outputs:
-      neu: ${{ steps.lauf.outputs.geaendert == 'true' || github.event_name != 'schedule' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -50,21 +48,4 @@ jobs:
           git commit --quiet -m "Vorhersagen $(TZ=Europe/Berlin date '+%d.%m.%Y %H:%M')"
           git pull --quiet --rebase origin main
           git push --quiet origin HEAD:main
-      - uses: actions/upload-pages-artifact@v5
-        if: steps.lauf.outputs.geaendert == 'true' || github.event_name != 'schedule'
-        with:
-          path: site
-  website:
-    needs: lauf
-    if: needs.lauf.outputs.neu == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.seite.outputs.page_url }}
-    steps:
-      - id: seite
-        uses: actions/deploy-pages@v5
+      # GitHub Pages (Source: Deploy from a branch, main) veröffentlicht jeden neuen Stand von selbst.

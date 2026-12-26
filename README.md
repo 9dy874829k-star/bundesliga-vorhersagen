@@ -5,7 +5,7 @@ Wahrscheinlichkeiten für Heimsieg, Unentschieden und Auswärtssieg in der 1. un
 ## Einrichten
 
 1. *Settings, General, Danger Zone, Change visibility*: Repository öffentlich stellen. Solange es privat ist, laufen keine Vorhersagen.
-2. *Settings, Pages, Source*: „GitHub Actions“ wählen.
+2. *Settings, Pages, Source*: „Deploy from a branch“, Branch `main`, Ordner `/ (root)`. Die Startseite leitet nach `site/` weiter.
 3. *Settings, Secrets and variables, Actions*: Secret `ODDS_API_KEY` anlegen (kostenlos bei the-odds-api.com). Schlüssel nie in eine Datei schreiben.
 4. *Actions, Vorhersagen aktualisieren, Run workflow* einmal starten.
 
