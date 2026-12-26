@@ -1,53 +1,42 @@
 name: Vorhersagen aktualisieren
 on:
   schedule:
-    - cron: "47 17 * * *"          # Tageslauf
-      timezone: "Europe/Berlin"
-    - cron: "12 18 * * *"          # zweiter Versuch, falls der erste fehlt
-      timezone: "Europe/Berlin"
-    - cron: "7 10-20 * * *"        # stündlich an Spieltagen
-      timezone: "Europe/Berlin"
-    - cron: "2-57/5 10-20 * * *"   # Endwerte, Prüfung alle 5 Minuten
+    # Alle 10 Minuten von 10:07 bis 20:57 Uhr. lauf.py entscheidet, was fällig ist:
+    # Tageslauf ab 17:47, stündlich an Spieltagen, Endwert ab 35 Minuten vor Anpfiff.
+    - cron: "7-57/10 10-20 * * *"
       timezone: "Europe/Berlin"
   push:
     branches: [main]
-    paths: ["site/**", "ausfaelle.json", ".github/workflows/vorhersagen.yml"]
+    paths: ["site/**", "ausfaelle.json"]
   workflow_dispatch:
-    inputs:
-      alles:
-        description: "Kompletten Tageslauf sofort ausführen"
-        type: boolean
-        default: true
 permissions:
   contents: write
-  pages: write
-  id-token: write
 concurrency:                       # nie zwei Läufe gleichzeitig
   group: vorhersagen
   cancel-in-progress: false
 jobs:
   lauf:
-    # Privat: keine Website im kostenlosen Tarif, und die Läufe würden das Freikontingent verbrauchen.
-    if: ${{ !github.event.repository.private }}
-    runs-on: ubuntu-latest
+    # SEITE (Settings, Secrets and variables, Actions, Variables) schaltet die automatischen Läufe ein.
+    if: ${{ vars.SEITE != '' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-slim           # kleinste Maschine, schont das Freikontingent privater Repositories
     timeout-minutes: 10
-    environment:
-      name: github-pages
     steps:
       - uses: actions/checkout@v7
         with:
           ref: main                # nach einer Wartezeit den neuesten Stand nehmen
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.13"
-          cache: pip
-      - run: pip install --quiet -r requirements.txt
+      - name: Ist etwas fällig?
+        id: pruefung
+        run: python3 -m betrieb.faellig | tee -a "$GITHUB_OUTPUT"
       - name: Fälliges berechnen
         id: lauf
+        if: steps.pruefung.outputs.faellig == 'true' || github.event_name == 'workflow_dispatch'
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          ALLES: ${{ (github.event_name == 'workflow_dispatch' && inputs.alles) && '--alles' || '' }}
-        run: python3 lauf.py $ALLES
+          ALLES: ${{ github.event_name == 'workflow_dispatch' && '--alles' || '' }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/umgebung"
+          "$RUNNER_TEMP/umgebung/bin/pip" install --quiet -r requirements.txt
+          "$RUNNER_TEMP/umgebung/bin/python" lauf.py $ALLES
       - name: Ergebnis sichern
         if: steps.lauf.outputs.geaendert == 'true'
         run: |
@@ -57,11 +46,10 @@ jobs:
           git commit --quiet -m "Vorhersagen $(TZ=Europe/Berlin date '+%d.%m.%Y %H:%M')"
           git pull --quiet --rebase origin main
           git push --quiet origin HEAD:main
-      - uses: actions/configure-pages@v6
-        if: steps.lauf.outputs.geaendert == 'true' || github.event_name == 'push'
-      - uses: actions/upload-pages-artifact@v5
-        if: steps.lauf.outputs.geaendert == 'true' || github.event_name == 'push'
-        with:
-          path: site
-      - uses: actions/deploy-pages@v5
-        if: steps.lauf.outputs.geaendert == 'true' || github.event_name == 'push'
+      - name: Hinter der Anmeldung veröffentlichen
+        if: vars.SEITE != '' && (steps.lauf.outputs.geaendert == 'true' || github.event_name == 'push')
+        env:
+          SEITE: ${{ vars.SEITE }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python3 -m betrieb.veroeffentlichen
