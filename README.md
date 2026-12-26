@@ -1,22 +1,16 @@
 # Bundesliga-Vorhersagen
 
-Wahrscheinlichkeiten für Heimsieg, Unentschieden und Auswärtssieg in der 1. und 2. Bundesliga. Python berechnet, GitHub Actions startet, Cloudflare zeigt an.
+Wahrscheinlichkeiten für Heimsieg, Unentschieden und Auswärtssieg in der 1. und 2. Bundesliga. Python berechnet, GitHub Actions startet, GitHub Pages zeigt an.
 
 ## Einrichten
 
-Das Repository bleibt privat. Die Website liegt bei Cloudflare hinter einer Anmeldung per E-Mail-Code.
+1. *Settings, General, Danger Zone, Change visibility*: Repository öffentlich stellen. Solange es privat ist, laufen keine Vorhersagen.
+2. *Settings, Pages, Source*: „GitHub Actions“ wählen.
+3. *Settings, Secrets and variables, Actions*: Secret `ODDS_API_KEY` anlegen (kostenlos bei the-odds-api.com). Schlüssel nie in eine Datei schreiben.
+4. *Actions, Vorhersagen aktualisieren, Run workflow* einmal starten.
 
-1. Kostenloses Konto bei cloudflare.com anlegen, Zero Trust im Tarif „Free“ einschalten.
-2. **Vor der ersten Veröffentlichung:** *Workers & Pages, Protect all Workers, Enable Access*, „All traffic“ wählen und nur die erlaubten E-Mail-Adressen eintragen.
-3. *Account API Tokens*: Token mit der Vorlage „Edit Cloudflare Workers“ erstellen.
-4. GitHub, *Settings, Secrets and variables, Actions, Secrets*: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` und `ODDS_API_KEY` (kostenlos bei the-odds-api.com). Schlüssel nie in eine Datei schreiben.
-5. Gleiche Stelle, *Variables*: `SEITE` mit `bundesliga.DEIN-KONTO.workers.dev`. Das schaltet die automatischen Läufe ein.
-6. *Actions, Vorhersagen aktualisieren, Run workflow* einmal starten.
-
-Vor und nach jedem Hochladen prüft der Lauf, ob die Adresse ohne Anmeldung gesperrt ist. Ist sie offen, geht nur eine leere Seite online und der Lauf wird rot.
+Die Website ist öffentlich. `noindex` hält nur Suchmaschinen fern.
 Scheitert ein Lauf, bleibt die letzte Version online. Der Grund steht unter *Actions* im roten Schritt.
-
-Kosten: Die Läufe verbrauchen rund 5 der 12 US-Dollar, die GitHub im kostenlosen Tarif monatlich für private Repositories enthält (geschätzt). Ohne hinterlegte Zahlungsart stoppt GitHub danach, statt zu berechnen.
 
 ## Ausfälle eintragen (`ausfaelle.json`)
 

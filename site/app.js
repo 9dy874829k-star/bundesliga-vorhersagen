@@ -177,7 +177,7 @@ async function laden() {
     if (!daten || neu.stand !== daten.stand) { daten = neu; verlauf.clear(); }
     zeichnen();
   } catch {
-    document.getElementById("stand").textContent = daten ? "Aktualisierung fehlgeschlagen. Angezeigt wird der Stand " + wann(new Date(daten.stand)) + ". Vielleicht ist deine Anmeldung abgelaufen, dann lade die Seite neu." : "Die Vorhersagen konnten nicht geladen werden. In fünf Minuten folgt ein neuer Versuch.";
+    document.getElementById("stand").textContent = daten ? "Aktualisierung fehlgeschlagen. Angezeigt wird der Stand " + wann(new Date(daten.stand)) + "." : "Die Vorhersagen konnten nicht geladen werden. In fünf Minuten folgt ein neuer Versuch.";
   }
 }
 document.querySelector(".filter").addEventListener("click", (e) => {

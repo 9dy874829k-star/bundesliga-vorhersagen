@@ -1,41 +1,33 @@
 name: Vorhersagen aktualisieren
 on:
   schedule:
-    # Alle 10 Minuten von 10:07 bis 20:57 Uhr. lauf.py entscheidet, was fällig ist:
+    # Alle 5 Minuten von 10:02 bis 20:57 Uhr. Die Vorprüfung entscheidet, ob etwas fällig ist:
     # Tageslauf ab 17:47, stündlich an Spieltagen, Endwert ab 35 Minuten vor Anpfiff.
-    - cron: "7-57/10 10-20 * * *"
+    - cron: "2-57/5 10-20 * * *"
       timezone: "Europe/Berlin"
   push:
     branches: [main]
     paths: ["site/**", "ausfaelle.json"]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:                       # nie zwei Läufe gleichzeitig
   group: vorhersagen
   cancel-in-progress: false
 jobs:
   lauf:
-    # SEITE (Settings, Secrets and variables, Actions, Variables) schaltet die automatischen Läufe ein.
-    if: ${{ vars.SEITE != '' || github.event_name == 'workflow_dispatch' }}
-    runs-on: ubuntu-slim           # kleinste Maschine, schont das Freikontingent privater Repositories
+    # Privat: keine Website im kostenlosen Tarif, und die Läufe würden das Freikontingent verbrauchen.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      neu: ${{ steps.lauf.outputs.geaendert == 'true' || github.event_name != 'schedule' }}
     steps:
       - uses: actions/checkout@v7
         with:
           ref: main                # nach einer Wartezeit den neuesten Stand nehmen
-      - name: Einträge prüfen (zeigt nie Werte)
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          V_SEITE: ${{ vars.SEITE != '' && 'vorhanden' || (secrets.SEITE != '' && 'als Secret statt als Variable angelegt' || 'fehlt') }}
-          S_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && 'vorhanden' || 'fehlt' }}
-          S_KONTO: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' && 'vorhanden' || (vars.CLOUDFLARE_ACCOUNT_ID != '' && 'als Variable statt als Secret angelegt' || 'fehlt') }}
-          S_QUOTEN: ${{ secrets.ODDS_API_KEY != '' && 'vorhanden' || 'fehlt' }}
-        run: |
-          echo "Variable SEITE: $V_SEITE"
-          echo "Secret CLOUDFLARE_API_TOKEN: $S_TOKEN"
-          echo "Secret CLOUDFLARE_ACCOUNT_ID: $S_KONTO"
-          echo "Secret ODDS_API_KEY: $S_QUOTEN"
       - name: Ist etwas fällig?
         id: pruefung
         run: python3 -m betrieb.faellig | tee -a "$GITHUB_OUTPUT"
@@ -58,10 +50,21 @@ jobs:
           git commit --quiet -m "Vorhersagen $(TZ=Europe/Berlin date '+%d.%m.%Y %H:%M')"
           git pull --quiet --rebase origin main
           git push --quiet origin HEAD:main
-      - name: Hinter der Anmeldung veröffentlichen
-        if: vars.SEITE != '' && (steps.lauf.outputs.geaendert == 'true' || github.event_name == 'push')
-        env:
-          SEITE: ${{ vars.SEITE }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: python3 -m betrieb.veroeffentlichen
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.lauf.outputs.geaendert == 'true' || github.event_name != 'schedule'
+        with:
+          path: site
+  website:
+    needs: lauf
+    if: needs.lauf.outputs.neu == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.seite.outputs.page_url }}
+    steps:
+      - id: seite
+        uses: actions/deploy-pages@v5
