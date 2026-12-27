@@ -1,7 +1,7 @@
 {
 "epl": {
-"letzte": "2026-12-27T01:00+01:00",
-"abruf": "2026-12-27T01:00+01:00",
+"letzte": "2026-12-27T02:09+01:00",
+"abruf": "2026-12-27T02:09+01:00",
 "termine": [
 {
 "id": "epl-35e5fdddd988",
@@ -91,12 +91,12 @@
 "letzter": {
 "epl-35e5fdddd988": {
 "id": "epl-35e5fdddd988",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-27T15:00+01:00",
 "p": [
-0.199,
-0.2199,
-0.5811
+0.19899,
+0.21992,
+0.58109
 ],
 "modell": [
 0.26838,
@@ -104,9 +104,9 @@
 0.47232
 ],
 "markt": [
-0.199,
-0.2199,
-0.5811
+0.19899,
+0.21992,
+0.58109
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
@@ -168,18 +168,18 @@
 1.65
 ],
 "anbieter": 23,
-"stand": "2026-12-27T00:57+01:00",
+"stand": "2026-12-27T02:06+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-5b74cd66d034": {
 "id": "epl-5b74cd66d034",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-27T17:30+01:00",
 "p": [
-0.47041,
-0.25234,
-0.27725
+0.47056,
+0.25237,
+0.27707
 ],
 "modell": [
 0.4513,
@@ -187,9 +187,9 @@
 0.29679
 ],
 "markt": [
-0.47041,
-0.25234,
-0.27725
+0.47056,
+0.25237,
+0.27707
 ],
 "stufe": "hoch",
 "stufe_gruende": [
@@ -247,22 +247,22 @@
 "quoten": {
 "quote": [
 2.04,
-3.72,
+3.71,
 3.35
 ],
 "anbieter": 23,
-"stand": "2026-12-27T00:57+01:00",
+"stand": "2026-12-27T02:06+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-66cb0f1b125a": {
 "id": "epl-66cb0f1b125a",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-27T20:00+01:00",
 "p": [
-0.11202,
-0.18502,
-0.70295
+0.11207,
+0.1851,
+0.70283
 ],
 "modell": [
 0.15516,
@@ -270,9 +270,9 @@
 0.63295
 ],
 "markt": [
-0.11202,
-0.18502,
-0.70295
+0.11207,
+0.1851,
+0.70283
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -329,18 +329,18 @@
 ],
 "quoten": {
 "quote": [
-7.74,
-4.98,
+7.71,
+4.97,
 1.38
 ],
 "anbieter": 23,
-"stand": "2026-12-27T00:57+01:00",
+"stand": "2026-12-27T02:06+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-11f8dde7b594": {
 "id": "epl-11f8dde7b594",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-29T20:30+01:00",
 "p": [
 0.20195,
@@ -417,18 +417,18 @@
 1.78
 ],
 "anbieter": 22,
-"stand": "2026-12-27T00:57+01:00",
+"stand": "2026-12-27T02:06+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-7b8e9fbe2e01": {
 "id": "epl-7b8e9fbe2e01",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-29T20:30+01:00",
 "p": [
-0.34318,
-0.27458,
-0.38223
+0.34324,
+0.27463,
+0.38213
 ],
 "modell": [
 0.40991,
@@ -436,9 +436,9 @@
 0.30094
 ],
 "markt": [
-0.34318,
-0.27458,
-0.38223
+0.34324,
+0.27463,
+0.38213
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -495,18 +495,18 @@
 ],
 "quoten": {
 "quote": [
-2.74,
+2.73,
 3.4,
 2.46
 ],
 "anbieter": 22,
-"stand": "2026-12-27T00:57+01:00",
+"stand": "2026-12-27T02:06+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-bcbe960e6a5b": {
 "id": "epl-bcbe960e6a5b",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-29T21:15+01:00",
 "p": [
 0.19367,
@@ -583,13 +583,13 @@
 1.65
 ],
 "anbieter": 22,
-"stand": "2026-12-27T00:57+01:00",
+"stand": "2026-12-27T02:06+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-59173e89b34c": {
 "id": "epl-59173e89b34c",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-30T20:30+01:00",
 "p": [
 0.24376,
@@ -666,13 +666,13 @@
 1.82
 ],
 "anbieter": 21,
-"stand": "2026-12-27T00:57+01:00",
+"stand": "2026-12-27T02:06+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-614e16c3fea8": {
 "id": "epl-614e16c3fea8",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-30T20:30+01:00",
 "p": [
 0.25851,
@@ -749,13 +749,13 @@
 1.92
 ],
 "anbieter": 21,
-"stand": "2026-12-27T00:57+01:00",
+"stand": "2026-12-27T02:06+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-7173e037440d": {
 "id": "epl-7173e037440d",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-30T20:30+01:00",
 "p": [
 0.44853,
@@ -832,13 +832,13 @@
 3.24
 ],
 "anbieter": 21,
-"stand": "2026-12-27T00:57+01:00",
+"stand": "2026-12-27T02:06+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-dd26c58d8d16": {
 "id": "epl-dd26c58d8d16",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-30T20:30+01:00",
 "p": [
 0.1447,
@@ -915,13 +915,13 @@
 1.48
 ],
 "anbieter": 21,
-"stand": "2026-12-27T00:57+01:00",
+"stand": "2026-12-27T02:06+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-f75d58e41afc": {
 "id": "epl-f75d58e41afc",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-30T20:30+01:00",
 "p": [
 0.59577,
@@ -998,18 +998,18 @@
 5.02
 ],
 "anbieter": 21,
-"stand": "2026-12-27T00:57+01:00",
+"stand": "2026-12-27T02:06+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-3a22512dccf1": {
 "id": "epl-3a22512dccf1",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-30T21:15+01:00",
 "p": [
-0.35867,
-0.24014,
-0.40119
+0.3589,
+0.23905,
+0.40206
 ],
 "modell": [
 0.32224,
@@ -1017,9 +1017,9 @@
 0.40666
 ],
 "markt": [
-0.35867,
-0.24014,
-0.40119
+0.3589,
+0.23905,
+0.40206
 ],
 "stufe": "hoch",
 "stufe_gruende": [
@@ -1076,18 +1076,18 @@
 ],
 "quoten": {
 "quote": [
-2.59,
+2.61,
 3.84,
-2.36
+2.34
 ],
 "anbieter": 21,
-"stand": "2026-12-27T00:57+01:00",
+"stand": "2026-12-27T02:06+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-9c2249676e25": {
 "id": "epl-9c2249676e25",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-30T21:15+01:00",
 "p": [
 0.20426,
@@ -1164,18 +1164,18 @@
 1.66
 ],
 "anbieter": 21,
-"stand": "2026-12-27T00:57+01:00",
+"stand": "2026-12-27T02:06+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-ffc65ae8ead9": {
 "id": "epl-ffc65ae8ead9",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2027-01-02T16:00+01:00",
 "p": [
-0.47059,
-0.28003,
-0.24939
+0.46986,
+0.2805,
+0.24963
 ],
 "modell": [
 0.40807,
@@ -1183,16 +1183,16 @@
 0.30033
 ],
 "markt": [
-0.47059,
-0.28003,
-0.24939
+0.46986,
+0.2805,
+0.24963
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 10 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 11 Anbietern, ohne deren Marge.",
 "Sunderland erspielt 1,4 xG pro Spiel, Hull 1,1.",
 "Sunderland lässt 1,6 xG pro Spiel zu, Hull 1,5."
 ],
@@ -1243,11 +1243,11 @@
 "quoten": {
 "quote": [
 1.99,
-3.25,
-3.63
+3.26,
+3.65
 ],
-"anbieter": 10,
-"stand": "2026-12-27T00:58+01:00",
+"anbieter": 11,
+"stand": "2026-12-27T02:08+01:00",
 "quelle": "The Odds API"
 }
 }
@@ -1312,14 +1312,15 @@
 },
 "auswertung": [],
 "fehler": null,
-"statistik": "2026-12-27T01:00+01:00",
+"statistik": "2026-12-27T02:09+01:00",
 "credits": {
-"rest": 495,
-"stand": "2026-12-27T00:00+00:00"
-}
+"rest": 485,
+"stand": "2026-12-27T01:09+00:00"
+},
+"spaeter": null
 },
 "laliga": {
-"letzte": "2026-12-27T01:00+01:00",
+"letzte": "2026-12-27T02:09+01:00",
 "abruf": "2026-12-27T01:00+01:00",
 "termine": [
 {
@@ -3189,29 +3190,31 @@
 },
 "auswertung": [],
 "fehler": null,
-"statistik": "2026-12-27T01:00+01:00",
+"statistik": "2026-12-27T02:09+01:00",
 "credits": {
 "rest": 494,
 "stand": "2026-12-27T00:00+00:00"
-}
+},
+"spaeter": null
 },
 "ucl": {
-"letzte": "2026-12-27T01:00+01:00",
+"letzte": "2026-12-27T02:09+01:00",
 "abruf": null,
 "termine": [],
 "letzter": {},
 "paare": {},
 "auswertung": [],
 "fehler": null,
-"statistik": null
+"statistik": null,
+"spaeter": "2027-01-19T18:45+01:00"
 },
 "nfl": {
-"letzte": "2026-12-27T01:00+01:00",
-"abruf": "2026-12-27T01:00+01:00",
+"letzte": "2026-12-27T02:09+01:00",
+"abruf": "2026-12-27T02:09+01:00",
 "termine": [
 {
 "id": "nfl-cf5cefa5556b",
-"anstoss": "2026-12-27T02:00+01:00",
+"anstoss": "2026-12-27T02:10+01:00",
 "heim": "Minnesota Vikings",
 "gast": "Washington Commanders"
 },
@@ -3363,19 +3366,19 @@
 "letzter": {
 "nfl-cf5cefa5556b": {
 "id": "nfl-cf5cefa5556b",
-"zeit": "2026-12-27T01:00+01:00",
-"anstoss": "2026-12-27T02:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
+"anstoss": "2026-12-27T02:10+01:00",
 "p": [
-0.74871,
-0.25129
+0.75426,
+0.24574
 ],
 "modell": [
 0.70823,
 0.29177
 ],
 "markt": [
-0.74871,
-0.25129
+0.75426,
+0.24574
 ],
 "stufe": "hoch",
 "stufe_gruende": [
@@ -3423,29 +3426,29 @@
 ],
 "quoten": {
 "quote": [
-1.29,
-3.61
+1.28,
+3.68
 ],
 "anbieter": 19,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T01:59+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-0f23afce92c2": {
 "id": "nfl-0f23afce92c2",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-27T19:00+01:00",
 "p": [
-0.59791,
-0.40209
+0.59597,
+0.40403
 ],
 "modell": [
 0.54968,
 0.45032
 ],
 "markt": [
-0.59791,
-0.40209
+0.59597,
+0.40403
 ],
 "stufe": "hoch",
 "stufe_gruende": [
@@ -3493,29 +3496,29 @@
 ],
 "quoten": {
 "quote": [
-1.6,
-2.34
+1.61,
+2.33
 ],
 "anbieter": 19,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-669a7b568c2a": {
 "id": "nfl-669a7b568c2a",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-27T19:00+01:00",
 "p": [
-0.56494,
-0.43506
+0.5637,
+0.4363
 ],
 "modell": [
 0.35423,
 0.64577
 ],
 "markt": [
-0.56494,
-0.43506
+0.5637,
+0.4363
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
@@ -3563,17 +3566,17 @@
 ],
 "quoten": {
 "quote": [
-1.69,
-2.17
+1.72,
+2.13
 ],
 "anbieter": 19,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-74cb0e112d06": {
 "id": "nfl-74cb0e112d06",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-27T19:00+01:00",
 "p": [
 0.41539,
@@ -3637,13 +3640,13 @@
 1.64
 ],
 "anbieter": 19,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-8fd00347b6d7": {
 "id": "nfl-8fd00347b6d7",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-27T19:00+01:00",
 "p": [
 0.71412,
@@ -3707,13 +3710,13 @@
 3.19
 ],
 "anbieter": 19,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-bd13d00f06ad": {
 "id": "nfl-bd13d00f06ad",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-27T19:00+01:00",
 "p": [
 0.38763,
@@ -3777,13 +3780,13 @@
 1.57
 ],
 "anbieter": 19,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-fe2eb511d4c2": {
 "id": "nfl-fe2eb511d4c2",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-27T19:00+01:00",
 "p": [
 0.33135,
@@ -3847,13 +3850,13 @@
 1.44
 ],
 "anbieter": 19,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-29425f5c6882": {
 "id": "nfl-29425f5c6882",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-27T22:05+01:00",
 "p": [
 0.59391,
@@ -3917,25 +3920,25 @@
 2.31
 ],
 "anbieter": 19,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-fc7cce3ae7c7": {
 "id": "nfl-fc7cce3ae7c7",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-27T22:25+01:00",
 "p": [
-0.40877,
-0.59123
+0.40883,
+0.59117
 ],
 "modell": [
 0.47708,
 0.52292
 ],
 "markt": [
-0.40877,
-0.59123
+0.40883,
+0.59117
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -3987,25 +3990,25 @@
 1.63
 ],
 "anbieter": 19,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-b1c4ec04c339": {
 "id": "nfl-b1c4ec04c339",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-28T02:20+01:00",
 "p": [
-0.34854,
-0.65146
+0.34625,
+0.65375
 ],
 "modell": [
 0.28799,
 0.71201
 ],
 "markt": [
-0.34854,
-0.65146
+0.34625,
+0.65375
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -4053,17 +4056,17 @@
 ],
 "quoten": {
 "quote": [
-2.67,
+2.68,
 1.48
 ],
 "anbieter": 19,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-ca92c191ebf7": {
 "id": "nfl-ca92c191ebf7",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-29T02:15+01:00",
 "p": [
 0.70871,
@@ -4124,35 +4127,35 @@
 "quoten": {
 "quote": [
 1.36,
-3.16
+3.17
 ],
 "anbieter": 19,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-c96a3e9e4056": {
 "id": "nfl-c96a3e9e4056",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2027-01-02T22:30+01:00",
 "p": [
-0.79321,
-0.20679
+0.79872,
+0.20128
 ],
 "modell": [
 0.80256,
 0.19744
 ],
 "markt": [
-0.79321,
-0.20679
+0.79872,
+0.20128
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 12 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 7 Anbietern, ohne deren Marge.",
 "Jaguars: 10 Siege, 4 Niederlagen in dieser Saison, im Schnitt +10,2 Punkte pro Spiel.",
 "Commanders: 6 Siege, 7 Niederlagen, 1 Unentschieden in dieser Saison, im Schnitt -1,4 Punkte pro Spiel."
 ],
@@ -4193,17 +4196,17 @@
 ],
 "quoten": {
 "quote": [
-1.22,
-4.25
+1.21,
+4.35
 ],
-"anbieter": 12,
-"stand": "2026-12-27T00:59+01:00",
+"anbieter": 7,
+"stand": "2026-12-27T01:59+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-67d842cb7330": {
 "id": "nfl-67d842cb7330",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2027-01-03T02:00+01:00",
 "p": [
 0.20783,
@@ -4267,13 +4270,13 @@
 1.22
 ],
 "anbieter": 12,
-"stand": "2026-12-27T00:59+01:00",
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-419106b9bcc9": {
 "id": "nfl-419106b9bcc9",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2027-01-03T19:00+01:00",
 "p": [
 0.37985,
@@ -4337,32 +4340,32 @@
 1.51
 ],
 "anbieter": 13,
-"stand": "2026-12-27T00:59+01:00",
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-b009f04b4f61": {
 "id": "nfl-b009f04b4f61",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2027-01-03T19:00+01:00",
 "p": [
-0.36084,
-0.63916
+0.35974,
+0.64026
 ],
 "modell": [
 0.35399,
 0.64601
 ],
 "markt": [
-0.36084,
-0.63916
+0.35974,
+0.64026
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 10 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 12 Anbietern, ohne deren Marge.",
 "Panthers: 8 Siege, 6 Niederlagen in dieser Saison, im Schnitt +2,3 Punkte pro Spiel.",
 "Seahawks: 10 Siege, 5 Niederlagen in dieser Saison, im Schnitt +7,6 Punkte pro Spiel."
 ],
@@ -4403,17 +4406,17 @@
 ],
 "quoten": {
 "quote": [
-2.5,
+2.52,
 1.49
 ],
-"anbieter": 10,
-"stand": "2026-12-27T00:59+01:00",
+"anbieter": 12,
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-bfe51fa0034c": {
 "id": "nfl-bfe51fa0034c",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2027-01-03T19:00+01:00",
 "p": [
 0.35678,
@@ -4432,7 +4435,7 @@
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 12 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 7 Anbietern, ohne deren Marge.",
 "Jets: 5 Siege, 9 Niederlagen in dieser Saison, im Schnitt -1,9 Punkte pro Spiel.",
 "Vikings: 10 Siege, 4 Niederlagen in dieser Saison, im Schnitt +3,6 Punkte pro Spiel."
 ],
@@ -4473,36 +4476,36 @@
 ],
 "quoten": {
 "quote": [
-2.6,
+2.61,
 1.49
 ],
-"anbieter": 12,
-"stand": "2026-12-27T00:59+01:00",
+"anbieter": 7,
+"stand": "2026-12-27T01:59+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-c8945d476449": {
 "id": "nfl-c8945d476449",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2027-01-03T19:00+01:00",
 "p": [
-0.56092,
-0.43908
+0.56102,
+0.43898
 ],
 "modell": [
 0.5488,
 0.4512
 ],
 "markt": [
-0.56092,
-0.43908
+0.56102,
+0.43898
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 11 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 12 Anbietern, ohne deren Marge.",
 "Cowboys: 5 Siege, 9 Niederlagen in dieser Saison, im Schnitt -0,6 Punkte pro Spiel.",
 "Giants: 8 Siege, 5 Niederlagen, 1 Unentschieden in dieser Saison, im Schnitt -1,0 Punkte pro Spiel."
 ],
@@ -4546,14 +4549,14 @@
 1.7,
 2.14
 ],
-"anbieter": 11,
-"stand": "2026-12-27T00:59+01:00",
+"anbieter": 12,
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-d0ffa5ed13cb": {
 "id": "nfl-d0ffa5ed13cb",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2027-01-03T19:00+01:00",
 "p": [
 0.44515,
@@ -4617,13 +4620,13 @@
 1.72
 ],
 "anbieter": 11,
-"stand": "2026-12-27T00:59+01:00",
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-d9a186d988a3": {
 "id": "nfl-d9a186d988a3",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2027-01-03T19:00+01:00",
 "p": [
 0.08343,
@@ -4687,13 +4690,13 @@
 1.05
 ],
 "anbieter": 13,
-"stand": "2026-12-27T00:59+01:00",
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-e5dd9cc3fd54": {
 "id": "nfl-e5dd9cc3fd54",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2027-01-03T19:00+01:00",
 "p": [
 0.52793,
@@ -4757,32 +4760,32 @@
 1.99
 ],
 "anbieter": 12,
-"stand": "2026-12-27T00:59+01:00",
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-08abdb683fcb": {
 "id": "nfl-08abdb683fcb",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2027-01-03T22:05+01:00",
 "p": [
-0.39481,
-0.60519
+0.39363,
+0.60637
 ],
 "modell": [
 0.46603,
 0.53397
 ],
 "markt": [
-0.39481,
-0.60519
+0.39363,
+0.60637
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 7 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 9 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 11 Anbietern, ohne deren Marge.",
 "Cardinals: 4 Siege, 10 Niederlagen in dieser Saison, im Schnitt -11,6 Punkte pro Spiel.",
 "Raiders: 5 Siege, 9 Niederlagen in dieser Saison, im Schnitt -5,2 Punkte pro Spiel."
 ],
@@ -4823,17 +4826,17 @@
 ],
 "quoten": {
 "quote": [
-2.36,
+2.37,
 1.57
 ],
-"anbieter": 9,
-"stand": "2026-12-27T00:59+01:00",
+"anbieter": 11,
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-e7820b1226ed": {
 "id": "nfl-e7820b1226ed",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2027-01-03T22:05+01:00",
 "p": [
 0.9243,
@@ -4897,13 +4900,13 @@
 9.2
 ],
 "anbieter": 10,
-"stand": "2026-12-27T00:59+01:00",
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-12089441cea5": {
 "id": "nfl-12089441cea5",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2027-01-03T22:25+01:00",
 "p": [
 0.63331,
@@ -4967,13 +4970,13 @@
 2.49
 ],
 "anbieter": 10,
-"stand": "2026-12-27T00:59+01:00",
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-f62dba1e2310": {
 "id": "nfl-f62dba1e2310",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2027-01-04T02:20+01:00",
 "p": [
 0.39777,
@@ -5037,13 +5040,13 @@
 1.57
 ],
 "anbieter": 9,
-"stand": "2026-12-27T00:59+01:00",
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-37bc346543da": {
 "id": "nfl-37bc346543da",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2027-01-05T02:15+01:00",
 "p": [
 0.66625,
@@ -5107,7 +5110,7 @@
 2.68
 ],
 "anbieter": 8,
-"stand": "2026-12-27T00:59+01:00",
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 }
@@ -5216,22 +5219,17 @@
 },
 "auswertung": [],
 "fehler": null,
-"statistik": "2026-12-27T01:00+01:00",
+"statistik": "2026-12-27T02:09+01:00",
 "credits": {
-"rest": 493,
-"stand": "2026-12-27T00:00+00:00"
-}
+"rest": 484,
+"stand": "2026-12-27T01:09+00:00"
+},
+"spaeter": null
 },
 "nba": {
-"letzte": "2026-12-27T01:00+01:00",
-"abruf": "2026-12-27T01:00+01:00",
+"letzte": "2026-12-27T02:09+01:00",
+"abruf": "2026-12-27T02:09+01:00",
 "termine": [
-{
-"id": "nba-a6fc2e76df6f",
-"anstoss": "2026-12-27T01:15+01:00",
-"heim": "Orlando Magic",
-"gast": "Toronto Raptors"
-},
 {
 "id": "nba-3301eda55963",
 "anstoss": "2026-12-27T02:10+01:00",
@@ -5240,7 +5238,7 @@
 },
 {
 "id": "nba-c93e7c4124de",
-"anstoss": "2026-12-27T02:10+01:00",
+"anstoss": "2026-12-27T02:12+01:00",
 "heim": "Dallas Mavericks",
 "gast": "Phoenix Suns"
 },
@@ -5255,6 +5253,24 @@
 "anstoss": "2026-12-27T21:40+01:00",
 "heim": "Houston Rockets",
 "gast": "Oklahoma City Thunder"
+},
+{
+"id": "nba-0bc6f06ce733",
+"anstoss": "2026-12-28T00:10+01:00",
+"heim": "New York Knicks",
+"gast": "Brooklyn Nets"
+},
+{
+"id": "nba-6096ed1bf262",
+"anstoss": "2026-12-28T00:10+01:00",
+"heim": "Miami Heat",
+"gast": "Charlotte Hornets"
+},
+{
+"id": "nba-c5c7e9950338",
+"anstoss": "2026-12-28T00:10+01:00",
+"heim": "Cleveland Cavaliers",
+"gast": "Washington Wizards"
 }
 ],
 "letzter": {
@@ -5292,80 +5308,80 @@
 },
 "nba-3301eda55963": {
 "id": "nba-3301eda55963",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-27T02:10+01:00",
 "p": [
-0.37557,
-0.62443
+0.3716,
+0.6284
 ],
 "modell": null,
 "markt": [
-0.37557,
-0.62443
+0.3716,
+0.6284
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 22 Anbietern, ohne deren Marge."
 ],
 "lam": null,
 "teams": null,
 "quoten": {
 "quote": [
-2.51,
-1.54
+2.52,
+1.52
 ],
-"anbieter": 23,
-"stand": "2026-12-27T00:58+01:00",
+"anbieter": 22,
+"stand": "2026-12-27T01:59+01:00",
 "quelle": "The Odds API"
 }
 },
 "nba-c93e7c4124de": {
 "id": "nba-c93e7c4124de",
-"zeit": "2026-12-27T01:00+01:00",
-"anstoss": "2026-12-27T02:10+01:00",
+"zeit": "2026-12-27T02:09+01:00",
+"anstoss": "2026-12-27T02:12+01:00",
 "p": [
-0.56899,
-0.43101
+0.57084,
+0.42916
 ],
 "modell": null,
 "markt": [
-0.56899,
-0.43101
+0.57084,
+0.42916
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 22 Anbietern, ohne deren Marge."
 ],
 "lam": null,
 "teams": null,
 "quoten": {
 "quote": [
-1.68,
-2.2
+1.67,
+2.19
 ],
-"anbieter": 23,
-"stand": "2026-12-27T00:58+01:00",
+"anbieter": 22,
+"stand": "2026-12-27T01:59+01:00",
 "quelle": "The Odds API"
 }
 },
 "nba-ab2c8ee57af0": {
 "id": "nba-ab2c8ee57af0",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-27T04:40+01:00",
 "p": [
-0.23204,
-0.76796
+0.23191,
+0.76809
 ],
 "modell": null,
 "markt": [
-0.23204,
-0.76796
+0.23191,
+0.76809
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -5378,17 +5394,17 @@
 "teams": null,
 "quoten": {
 "quote": [
-3.89,
+3.93,
 1.26
 ],
 "anbieter": 23,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:07+01:00",
 "quelle": "The Odds API"
 }
 },
 "nba-1d08c42d1c7e": {
 "id": "nba-1d08c42d1c7e",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:09+01:00",
 "anstoss": "2026-12-27T21:40+01:00",
 "p": [
 0.88312,
@@ -5411,10 +5427,106 @@
 "quoten": {
 "quote": [
 1.09,
-6.72
+6.82
 ],
 "anbieter": 17,
-"stand": "2026-12-27T00:59+01:00",
+"stand": "2026-12-27T02:09+01:00",
+"quelle": "The Odds API"
+}
+},
+"nba-0bc6f06ce733": {
+"id": "nba-0bc6f06ce733",
+"zeit": "2026-12-27T02:09+01:00",
+"anstoss": "2026-12-28T00:10+01:00",
+"p": [
+0.80556,
+0.19444
+],
+"modell": null,
+"markt": [
+0.80556,
+0.19444
+],
+"stufe": "mittel",
+"stufe_gruende": [
+"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 11 Anbietern, ohne deren Marge."
+],
+"lam": null,
+"teams": null,
+"quoten": {
+"quote": [
+1.2,
+4.41
+],
+"anbieter": 11,
+"stand": "2026-12-27T01:55+01:00",
+"quelle": "The Odds API"
+}
+},
+"nba-6096ed1bf262": {
+"id": "nba-6096ed1bf262",
+"zeit": "2026-12-27T02:09+01:00",
+"anstoss": "2026-12-28T00:10+01:00",
+"p": [
+0.79079,
+0.20921
+],
+"modell": null,
+"markt": [
+0.79079,
+0.20921
+],
+"stufe": "mittel",
+"stufe_gruende": [
+"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 12 Anbietern, ohne deren Marge."
+],
+"lam": null,
+"teams": null,
+"quoten": {
+"quote": [
+1.21,
+4.18
+],
+"anbieter": 12,
+"stand": "2026-12-27T02:09+01:00",
+"quelle": "The Odds API"
+}
+},
+"nba-c5c7e9950338": {
+"id": "nba-c5c7e9950338",
+"zeit": "2026-12-27T02:09+01:00",
+"anstoss": "2026-12-28T00:10+01:00",
+"p": [
+0.82144,
+0.17856
+],
+"modell": null,
+"markt": [
+0.82144,
+0.17856
+],
+"stufe": "mittel",
+"stufe_gruende": [
+"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 16 Anbietern, ohne deren Marge."
+],
+"lam": null,
+"teams": null,
+"quoten": {
+"quote": [
+1.16,
+4.81
+],
+"anbieter": 16,
+"stand": "2026-12-27T02:09+01:00",
 "quelle": "The Odds API"
 }
 }
@@ -5439,25 +5551,584 @@
 "nba-1d08c42d1c7e": [
 "Houston Rockets",
 "Oklahoma City Thunder"
+],
+"nba-0bc6f06ce733": [
+"New York Knicks",
+"Brooklyn Nets"
+],
+"nba-6096ed1bf262": [
+"Miami Heat",
+"Charlotte Hornets"
+],
+"nba-c5c7e9950338": [
+"Cleveland Cavaliers",
+"Washington Wizards"
 ]
 },
 "auswertung": [],
 "fehler": null,
 "statistik": null,
 "credits": {
-"rest": 492,
-"stand": "2026-12-27T00:00+00:00"
-}
+"rest": 483,
+"stand": "2026-12-27T01:09+00:00"
+},
+"spaeter": null
 },
 "ufc": {
-"letzte": "2026-12-27T01:00+01:00",
+"letzte": "2026-12-27T02:09+01:00",
 "abruf": "2026-12-27T01:00+01:00",
 "termine": [
 {
-"id": "ufc-086f668a953e",
+"id": "ufc-53c17ad98533",
+"heim": "Yair Rodríguez",
+"gast": "Steve Garcia",
 "anstoss": "2027-01-16T23:00+01:00",
-"heim": "Yair Rodriguez",
-"gast": "Steve Garcia Jr."
+"uhrzeit": true,
+"quote": [
+"ufc-086f668a953e",
+false
+]
+},
+{
+"id": "ufc-3b8fab53297c",
+"heim": "Daniel Rodriguez",
+"gast": "Roberto Soldić",
+"anstoss": "2027-01-17T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-fae631cdd232",
+"heim": "Chidi Njokuani",
+"gast": "Ignacio Bahamondes",
+"anstoss": "2027-01-17T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-c407b9052a36",
+"heim": "Geoff Neal",
+"gast": "Chris Curtis",
+"anstoss": "2027-01-17T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-d8fbfd5c51d9",
+"heim": "Carlos Diego Ferreira",
+"gast": "MarQuel Mederos",
+"anstoss": "2027-01-17T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-187fb81c38c9",
+"heim": "Magomed Zaynukov",
+"gast": "Piero Guaylupo",
+"anstoss": "2027-01-17T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-db9240999d69",
+"heim": "Sean Brady",
+"gast": "Gabriel Bonfim",
+"anstoss": "2027-01-24T02:00+01:00",
+"uhrzeit": true,
+"quote": [
+"ufc-b08c09e34551",
+true
+]
+},
+{
+"id": "ufc-4c93aa484e73",
+"heim": "Pat Sabatini",
+"gast": "Vinicius Oliveira",
+"anstoss": "2027-01-24T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-a0441faed076",
+"heim": "Neil Magny",
+"gast": "Daniil Donchenko",
+"anstoss": "2027-01-24T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-22b834e78232",
+"heim": "Azamat Bekoev",
+"gast": "Eric McConico",
+"anstoss": "2027-01-24T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-fb6a14dd2085",
+"heim": "Yadier del Valle",
+"gast": "Ezra Elliott",
+"anstoss": "2027-01-24T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-f67296e62f33",
+"heim": "Damian Piwowarczyk",
+"gast": "Felipe Franco",
+"anstoss": "2027-01-24T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-42a49f282e61",
+"heim": "Trent Miller",
+"gast": "Nick Klein",
+"anstoss": "2027-01-24T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-722062c33da0",
+"heim": "Ramon Taveras",
+"gast": "Roman Puga",
+"anstoss": "2027-01-24T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-7edd2542c4ce",
+"heim": "Jamall Emmers",
+"gast": "Ramiro Jiménez",
+"anstoss": "2027-01-24T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-d8000ae0660d",
+"heim": "Anna Melisano",
+"gast": "Marina Spasić",
+"anstoss": "2027-01-24T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-8fbbb8dc5516",
+"heim": "Smilla Sundell",
+"gast": "Melissa Mullins",
+"anstoss": "2027-01-24T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-0bbf17841c0d",
+"heim": "Tre'ston Vines",
+"gast": "Martin Kozák",
+"anstoss": "2027-01-24T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-017900e2f13a",
+"heim": "Joshua Van",
+"gast": "Manel Kape",
+"anstoss": "2027-01-31T06:00+01:00",
+"uhrzeit": true,
+"quote": [
+"ufc-ae2d8dbd5af0",
+false
+]
+},
+{
+"id": "ufc-65ff645f6d6b",
+"heim": "Carlos Prates",
+"gast": "Michael Morales",
+"anstoss": "2027-01-31T05:30+01:00",
+"uhrzeit": true,
+"quote": [
+"ufc-17bcd84de1b1",
+false
+]
+},
+{
+"id": "ufc-aaef5f0b7fca",
+"heim": "Lance Gibson Jr.",
+"gast": "Michael Johnson",
+"anstoss": "2027-01-31T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-77fd36beb375",
+"heim": "Tanner Boser",
+"gast": "José Montanha",
+"anstoss": "2027-01-31T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-208d09476519",
+"heim": "Marc-André Barriault",
+"gast": "Tresean Gore",
+"anstoss": "2027-01-31T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-3c6625525361",
+"heim": "Gable Steveson",
+"gast": "Terrance Chatman",
+"anstoss": "2027-01-31T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-f6e643af11f0",
+"heim": "Serhiy Sidey",
+"gast": "Louis Lee Scott",
+"anstoss": "2027-01-31T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-69e082498fbf",
+"heim": "Cameron Nelson",
+"gast": "Sean Clancy Jr.",
+"anstoss": "2027-01-31T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-943dc1320677",
+"heim": "Julien Leblanc",
+"gast": "Vlasto Čepo",
+"anstoss": "2027-01-31T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-1a6f98dd8acf",
+"heim": "RJ Harris",
+"gast": "Javad Mahjoub",
+"anstoss": "2027-01-31T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-8e01a1706924",
+"heim": "Alice Ardelean",
+"gast": "Delphine Benouaich",
+"anstoss": "2027-01-31T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-292b680b8fc3",
+"heim": "Quillan Salkilld",
+"gast": "Benoît Saint Denis",
+"anstoss": "2027-02-06T23:00+01:00",
+"uhrzeit": true,
+"quote": [
+"ufc-041f81fb9129",
+false
+]
+},
+{
+"id": "ufc-2ade642603c2",
+"heim": "Bogdan Guskov",
+"gast": "Robert Whittaker",
+"anstoss": "2027-02-06T21:00+01:00",
+"uhrzeit": true,
+"quote": [
+"ufc-f9372526439f",
+false
+]
+},
+{
+"id": "ufc-8a5884198f6f",
+"heim": "Modestas Bukauskas",
+"gast": "Jimmy Crute",
+"anstoss": "2027-02-08T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-8b48c16582d2",
+"heim": "Nina Nikolija Milošević",
+"gast": "Josiane Nunes",
+"anstoss": "2027-02-08T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-ffa5aee6393c",
+"heim": "Ben Johnston",
+"gast": "Preston LaGrange",
+"anstoss": "2027-02-08T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-8d97cadaf39e",
+"heim": "Jonathan Micallef",
+"gast": "Sam Patterson",
+"anstoss": "2027-02-08T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-fba3a3b25e0a",
+"heim": "Marwan Rahiki",
+"gast": "Yoo Joo-sang",
+"anstoss": "2027-02-08T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-48bf4c0abeb2",
+"heim": "Kaan Ofli",
+"gast": "Joanderson Brito",
+"anstoss": "2027-02-08T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-da20b122b4bc",
+"heim": "Joe Pyfer",
+"gast": "Bo Nickal",
+"anstoss": "2027-02-14T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-56206dd5d8c2",
+"heim": "Cody Garbrandt",
+"gast": "Carlos Vera",
+"anstoss": "2027-02-14T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-517a508758c4",
+"heim": "Manon Fiorot",
+"gast": "Wang Cong",
+"anstoss": "2027-02-14T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-b31d5354f760",
+"heim": "Jovan Leka",
+"gast": "Thomas Petersen",
+"anstoss": "2027-02-14T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-4f0b2a1f7dc6",
+"heim": "Taner Trembley",
+"gast": "Manolo Zecchini",
+"anstoss": "2027-02-14T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-961a24e046d4",
+"heim": "Mitch Raposo",
+"gast": "Alex Perez",
+"anstoss": "2027-02-14T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-63cae711568f",
+"heim": "Sean King III",
+"gast": "Ollie Schmid",
+"anstoss": "2027-02-14T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-7cdbffbf5f19",
+"heim": "Cezary Oleksiejczuk",
+"gast": "Ryan Loder",
+"anstoss": "2027-02-14T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-166b0060b3a4",
+"heim": "Miranda Maverick",
+"gast": "Eduarda Moura",
+"anstoss": "2027-02-14T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-1640a6caf658",
+"heim": "Michał Oleksiejczuk",
+"gast": "Vicente Luque",
+"anstoss": "2027-02-14T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-f89eee8a7948",
+"heim": "Sean Strickland",
+"gast": "Nassourdine Imavov",
+"anstoss": "2027-02-21T06:00+01:00",
+"uhrzeit": true,
+"quote": [
+"ufc-271c2f58a43e",
+false
+]
+},
+{
+"id": "ufc-9f6a0548703a",
+"heim": "Jorge Masvidal",
+"gast": "Mike Perry",
+"anstoss": "2027-02-21T05:30+01:00",
+"uhrzeit": true,
+"quote": [
+"ufc-65e56e150910",
+false
+]
+},
+{
+"id": "ufc-b9b35ee534f5",
+"heim": "Caio Borralho",
+"gast": "Gregory Rodrigues",
+"anstoss": "2027-02-21T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-f75046a92700",
+"heim": "Anthony Wint",
+"gast": "Allen Frye Jr.",
+"anstoss": "2027-02-21T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-8ff67f6f0aca",
+"heim": "Charles Jourdain",
+"gast": "Rob Font",
+"anstoss": "2027-02-21T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-7da4e30080b3",
+"heim": "Maycee Barber",
+"gast": "Carli Judice",
+"anstoss": "2027-02-21T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-14094acec2ae",
+"heim": "Ryan Gandra",
+"gast": "Brunno Ferreira",
+"anstoss": "2027-02-21T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-bed55a0b03a2",
+"heim": "Jéssica Andrade",
+"gast": "Valesca Machado",
+"anstoss": "2027-02-21T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-b81ec51d7c1e",
+"heim": "Luis Hernandez",
+"gast": "Mickey Gall",
+"anstoss": "2027-02-21T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-66f106567d0d",
+"heim": "Billy Quarantillo",
+"gast": "Adam Livingston",
+"anstoss": "2027-02-21T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-0110e4af53f4",
+"heim": "Mike Davis",
+"gast": "Richie Miranda",
+"anstoss": "2027-02-21T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-bf0c91b2b8dd",
+"heim": "Rafael Fiziev",
+"gast": "Esteban Ribovics",
+"anstoss": "2027-02-28T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-c768e628f711",
+"heim": "Bruce Whitehead",
+"gast": "Salhahuddin Everett",
+"anstoss": "2027-02-28T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-35f0690cbd0c",
+"heim": "Damien Anderson",
+"gast": "Ryan Kuse",
+"anstoss": "2027-02-28T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-59297f3bdf2d",
+"heim": "Alexia Thainara",
+"gast": "Loopy Godínez",
+"anstoss": "2027-02-28T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-72e6ac0cd18f",
+"heim": "Lucas Armand",
+"gast": "Adama Diop",
+"anstoss": "2027-02-28T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-d4b1c92579e9",
+"heim": "Kai Kamaka III",
+"gast": "Tom Pagliarulo",
+"anstoss": "2027-03-07T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-b71c038e4a46",
+"heim": "Amanda Ribas",
+"gast": "Jaqueline Amorim",
+"anstoss": "2027-03-07T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-488adc229da9",
+"heim": "Jonny Parsons",
+"gast": "Jaden Ortega",
+"anstoss": "2027-03-07T04:00+01:00",
+"uhrzeit": false,
+"quote": null
 }
 ],
 "letzter": {
@@ -5499,6 +6170,270 @@
 "ufc-086f668a953e": [
 "Yair Rodriguez",
 "Steve Garcia Jr."
+],
+"ufc-53c17ad98533": [
+"Yair Rodríguez",
+"Steve Garcia"
+],
+"ufc-3b8fab53297c": [
+"Daniel Rodriguez",
+"Roberto Soldić"
+],
+"ufc-fae631cdd232": [
+"Chidi Njokuani",
+"Ignacio Bahamondes"
+],
+"ufc-c407b9052a36": [
+"Geoff Neal",
+"Chris Curtis"
+],
+"ufc-d8fbfd5c51d9": [
+"Carlos Diego Ferreira",
+"MarQuel Mederos"
+],
+"ufc-187fb81c38c9": [
+"Magomed Zaynukov",
+"Piero Guaylupo"
+],
+"ufc-db9240999d69": [
+"Sean Brady",
+"Gabriel Bonfim"
+],
+"ufc-4c93aa484e73": [
+"Pat Sabatini",
+"Vinicius Oliveira"
+],
+"ufc-a0441faed076": [
+"Neil Magny",
+"Daniil Donchenko"
+],
+"ufc-22b834e78232": [
+"Azamat Bekoev",
+"Eric McConico"
+],
+"ufc-fb6a14dd2085": [
+"Yadier del Valle",
+"Ezra Elliott"
+],
+"ufc-f67296e62f33": [
+"Damian Piwowarczyk",
+"Felipe Franco"
+],
+"ufc-42a49f282e61": [
+"Trent Miller",
+"Nick Klein"
+],
+"ufc-722062c33da0": [
+"Ramon Taveras",
+"Roman Puga"
+],
+"ufc-7edd2542c4ce": [
+"Jamall Emmers",
+"Ramiro Jiménez"
+],
+"ufc-d8000ae0660d": [
+"Anna Melisano",
+"Marina Spasić"
+],
+"ufc-8fbbb8dc5516": [
+"Smilla Sundell",
+"Melissa Mullins"
+],
+"ufc-0bbf17841c0d": [
+"Tre'ston Vines",
+"Martin Kozák"
+],
+"ufc-017900e2f13a": [
+"Joshua Van",
+"Manel Kape"
+],
+"ufc-65ff645f6d6b": [
+"Carlos Prates",
+"Michael Morales"
+],
+"ufc-aaef5f0b7fca": [
+"Lance Gibson Jr.",
+"Michael Johnson"
+],
+"ufc-77fd36beb375": [
+"Tanner Boser",
+"José Montanha"
+],
+"ufc-208d09476519": [
+"Marc-André Barriault",
+"Tresean Gore"
+],
+"ufc-3c6625525361": [
+"Gable Steveson",
+"Terrance Chatman"
+],
+"ufc-f6e643af11f0": [
+"Serhiy Sidey",
+"Louis Lee Scott"
+],
+"ufc-69e082498fbf": [
+"Cameron Nelson",
+"Sean Clancy Jr."
+],
+"ufc-943dc1320677": [
+"Julien Leblanc",
+"Vlasto Čepo"
+],
+"ufc-1a6f98dd8acf": [
+"RJ Harris",
+"Javad Mahjoub"
+],
+"ufc-8e01a1706924": [
+"Alice Ardelean",
+"Delphine Benouaich"
+],
+"ufc-292b680b8fc3": [
+"Quillan Salkilld",
+"Benoît Saint Denis"
+],
+"ufc-2ade642603c2": [
+"Bogdan Guskov",
+"Robert Whittaker"
+],
+"ufc-8a5884198f6f": [
+"Modestas Bukauskas",
+"Jimmy Crute"
+],
+"ufc-8b48c16582d2": [
+"Nina Nikolija Milošević",
+"Josiane Nunes"
+],
+"ufc-ffa5aee6393c": [
+"Ben Johnston",
+"Preston LaGrange"
+],
+"ufc-8d97cadaf39e": [
+"Jonathan Micallef",
+"Sam Patterson"
+],
+"ufc-fba3a3b25e0a": [
+"Marwan Rahiki",
+"Yoo Joo-sang"
+],
+"ufc-48bf4c0abeb2": [
+"Kaan Ofli",
+"Joanderson Brito"
+],
+"ufc-da20b122b4bc": [
+"Joe Pyfer",
+"Bo Nickal"
+],
+"ufc-56206dd5d8c2": [
+"Cody Garbrandt",
+"Carlos Vera"
+],
+"ufc-517a508758c4": [
+"Manon Fiorot",
+"Wang Cong"
+],
+"ufc-b31d5354f760": [
+"Jovan Leka",
+"Thomas Petersen"
+],
+"ufc-4f0b2a1f7dc6": [
+"Taner Trembley",
+"Manolo Zecchini"
+],
+"ufc-961a24e046d4": [
+"Mitch Raposo",
+"Alex Perez"
+],
+"ufc-63cae711568f": [
+"Sean King III",
+"Ollie Schmid"
+],
+"ufc-7cdbffbf5f19": [
+"Cezary Oleksiejczuk",
+"Ryan Loder"
+],
+"ufc-166b0060b3a4": [
+"Miranda Maverick",
+"Eduarda Moura"
+],
+"ufc-1640a6caf658": [
+"Michał Oleksiejczuk",
+"Vicente Luque"
+],
+"ufc-f89eee8a7948": [
+"Sean Strickland",
+"Nassourdine Imavov"
+],
+"ufc-9f6a0548703a": [
+"Jorge Masvidal",
+"Mike Perry"
+],
+"ufc-b9b35ee534f5": [
+"Caio Borralho",
+"Gregory Rodrigues"
+],
+"ufc-f75046a92700": [
+"Anthony Wint",
+"Allen Frye Jr."
+],
+"ufc-8ff67f6f0aca": [
+"Charles Jourdain",
+"Rob Font"
+],
+"ufc-7da4e30080b3": [
+"Maycee Barber",
+"Carli Judice"
+],
+"ufc-14094acec2ae": [
+"Ryan Gandra",
+"Brunno Ferreira"
+],
+"ufc-bed55a0b03a2": [
+"Jéssica Andrade",
+"Valesca Machado"
+],
+"ufc-b81ec51d7c1e": [
+"Luis Hernandez",
+"Mickey Gall"
+],
+"ufc-66f106567d0d": [
+"Billy Quarantillo",
+"Adam Livingston"
+],
+"ufc-0110e4af53f4": [
+"Mike Davis",
+"Richie Miranda"
+],
+"ufc-bf0c91b2b8dd": [
+"Rafael Fiziev",
+"Esteban Ribovics"
+],
+"ufc-c768e628f711": [
+"Bruce Whitehead",
+"Salhahuddin Everett"
+],
+"ufc-35f0690cbd0c": [
+"Damien Anderson",
+"Ryan Kuse"
+],
+"ufc-59297f3bdf2d": [
+"Alexia Thainara",
+"Loopy Godínez"
+],
+"ufc-72e6ac0cd18f": [
+"Lucas Armand",
+"Adama Diop"
+],
+"ufc-d4b1c92579e9": [
+"Kai Kamaka III",
+"Tom Pagliarulo"
+],
+"ufc-b71c038e4a46": [
+"Amanda Ribas",
+"Jaqueline Amorim"
+],
+"ufc-488adc229da9": [
+"Jonny Parsons",
+"Jaden Ortega"
 ]
 },
 "auswertung": [],
@@ -5507,10 +6442,633 @@
 "credits": {
 "rest": 491,
 "stand": "2026-12-27T00:00+00:00"
+},
+"events": [
+{
+"name": "UFC Fight Night: Rodríguez vs. Garcia",
+"datum": "2027-01-16",
+"ort": "American Airlines Center, Dallas, Texas, USA",
+"karte": "main",
+"kaempfe": [
+{
+"a": "Yair Rodríguez",
+"b": "Steve Garcia",
+"gewicht": "Federgewicht",
+"titel": null,
+"haupt": true,
+"id": "ufc-53c17ad98533"
+},
+{
+"a": "Daniel Rodriguez",
+"b": "Roberto Soldić",
+"gewicht": "Weltergewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-3b8fab53297c"
+},
+{
+"a": "Chidi Njokuani",
+"b": "Ignacio Bahamondes",
+"gewicht": "Weltergewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-fae631cdd232"
+},
+{
+"a": "Geoff Neal",
+"b": "Chris Curtis",
+"gewicht": "Weltergewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-c407b9052a36"
+},
+{
+"a": "Carlos Diego Ferreira",
+"b": "MarQuel Mederos",
+"gewicht": "Leichtgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-d8fbfd5c51d9"
+},
+{
+"a": "Magomed Zaynukov",
+"b": "Piero Guaylupo",
+"gewicht": "Leichtgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-187fb81c38c9"
 }
+]
+},
+{
+"name": "UFC Fight Night: Brady vs. Bonfim",
+"datum": "2027-01-23",
+"ort": "Meta Apex, Las Vegas, Nevada, USA",
+"karte": "offen",
+"kaempfe": [
+{
+"a": "Sean Brady",
+"b": "Gabriel Bonfim",
+"gewicht": "Weltergewicht",
+"titel": null,
+"haupt": true,
+"id": "ufc-db9240999d69"
+},
+{
+"a": "Pat Sabatini",
+"b": "Vinicius Oliveira",
+"gewicht": "Federgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-4c93aa484e73"
+},
+{
+"a": "Neil Magny",
+"b": "Daniil Donchenko",
+"gewicht": "Weltergewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-a0441faed076"
+},
+{
+"a": "Azamat Bekoev",
+"b": "Eric McConico",
+"gewicht": "Mittelgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-22b834e78232"
+},
+{
+"a": "Yadier del Valle",
+"b": "Ezra Elliott",
+"gewicht": "Federgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-fb6a14dd2085"
+},
+{
+"a": "Damian Piwowarczyk",
+"b": "Felipe Franco",
+"gewicht": "Schwergewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-f67296e62f33"
+},
+{
+"a": "Trent Miller",
+"b": "Nick Klein",
+"gewicht": "Mittelgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-42a49f282e61"
+},
+{
+"a": "Ramon Taveras",
+"b": "Roman Puga",
+"gewicht": "Federgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-722062c33da0"
+},
+{
+"a": "Jamall Emmers",
+"b": "Ramiro Jiménez",
+"gewicht": "Federgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-7edd2542c4ce"
+},
+{
+"a": "Anna Melisano",
+"b": "Marina Spasić",
+"gewicht": "Strohgewicht der Frauen",
+"titel": null,
+"haupt": false,
+"id": "ufc-d8000ae0660d"
+},
+{
+"a": "Smilla Sundell",
+"b": "Melissa Mullins",
+"gewicht": "Bantamgewicht der Frauen",
+"titel": null,
+"haupt": false,
+"id": "ufc-8fbbb8dc5516"
+},
+{
+"a": "Tre'ston Vines",
+"b": "Martin Kozák",
+"gewicht": "Mittelgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-0bbf17841c0d"
+}
+]
+},
+{
+"name": "UFC 336: Van vs. Kape",
+"datum": "2027-01-30",
+"ort": "Scotiabank Arena, Toronto, Ontario, Kanada",
+"karte": "offen",
+"kaempfe": [
+{
+"a": "Joshua Van",
+"b": "Manel Kape",
+"gewicht": "Fliegengewicht",
+"titel": "Titelkampf",
+"haupt": true,
+"id": "ufc-017900e2f13a"
+},
+{
+"a": "Carlos Prates",
+"b": "Michael Morales",
+"gewicht": "Weltergewicht",
+"titel": "Interims-Titelkampf",
+"haupt": false,
+"id": "ufc-65ff645f6d6b"
+},
+{
+"a": "Lance Gibson Jr.",
+"b": "Michael Johnson",
+"gewicht": "Leichtgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-aaef5f0b7fca"
+},
+{
+"a": "Tanner Boser",
+"b": "José Montanha",
+"gewicht": "Schwergewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-77fd36beb375"
+},
+{
+"a": "Marc-André Barriault",
+"b": "Tresean Gore",
+"gewicht": "Mittelgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-208d09476519"
+},
+{
+"a": "Gable Steveson",
+"b": "Terrance Chatman",
+"gewicht": "Schwergewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-3c6625525361"
+},
+{
+"a": "Serhiy Sidey",
+"b": "Louis Lee Scott",
+"gewicht": "Bantamgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-f6e643af11f0"
+},
+{
+"a": "Cameron Nelson",
+"b": "Sean Clancy Jr.",
+"gewicht": "Weltergewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-69e082498fbf"
+},
+{
+"a": "Julien Leblanc",
+"b": "Vlasto Čepo",
+"gewicht": "Mittelgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-943dc1320677"
+},
+{
+"a": "RJ Harris",
+"b": "Javad Mahjoub",
+"gewicht": "Schwergewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-1a6f98dd8acf"
+},
+{
+"a": "Alice Ardelean",
+"b": "Delphine Benouaich",
+"gewicht": "Strohgewicht der Frauen",
+"titel": null,
+"haupt": false,
+"id": "ufc-8e01a1706924"
+}
+]
+},
+{
+"name": "UFC Fight Night: Salkilld vs. Saint Denis",
+"datum": "2027-02-07",
+"ort": "Afterpay Arena, Sydney, Australien",
+"karte": "main",
+"kaempfe": [
+{
+"a": "Quillan Salkilld",
+"b": "Benoît Saint Denis",
+"gewicht": "Leichtgewicht",
+"titel": null,
+"haupt": true,
+"id": "ufc-292b680b8fc3"
+},
+{
+"a": "Bogdan Guskov",
+"b": "Robert Whittaker",
+"gewicht": "Schwergewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-2ade642603c2"
+},
+{
+"a": "Modestas Bukauskas",
+"b": "Jimmy Crute",
+"gewicht": "Schwergewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-8a5884198f6f"
+},
+{
+"a": "Nina Nikolija Milošević",
+"b": "Josiane Nunes",
+"gewicht": "Bantamgewicht der Frauen",
+"titel": null,
+"haupt": false,
+"id": "ufc-8b48c16582d2"
+},
+{
+"a": "Ben Johnston",
+"b": "Preston LaGrange",
+"gewicht": "Mittelgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-ffa5aee6393c"
+},
+{
+"a": "Jonathan Micallef",
+"b": "Sam Patterson",
+"gewicht": "Weltergewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-8d97cadaf39e"
+},
+{
+"a": "Marwan Rahiki",
+"b": "Yoo Joo-sang",
+"gewicht": "Federgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-fba3a3b25e0a"
+},
+{
+"a": "Kaan Ofli",
+"b": "Joanderson Brito",
+"gewicht": "Federgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-48bf4c0abeb2"
+}
+]
+},
+{
+"name": "UFC Fight Night: Pyfer vs. Nickal",
+"datum": "2027-02-13",
+"ort": "Rocket Arena, Cleveland, Ohio, USA",
+"karte": "offen",
+"kaempfe": [
+{
+"a": "Joe Pyfer",
+"b": "Bo Nickal",
+"gewicht": "Mittelgewicht",
+"titel": null,
+"haupt": true,
+"id": "ufc-da20b122b4bc"
+},
+{
+"a": "Cody Garbrandt",
+"b": "Carlos Vera",
+"gewicht": "Bantamgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-56206dd5d8c2"
+},
+{
+"a": "Manon Fiorot",
+"b": "Wang Cong",
+"gewicht": "Fliegengewicht der Frauen",
+"titel": null,
+"haupt": false,
+"id": "ufc-517a508758c4"
+},
+{
+"a": "Jovan Leka",
+"b": "Thomas Petersen",
+"gewicht": "Schwergewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-b31d5354f760"
+},
+{
+"a": "Taner Trembley",
+"b": "Manolo Zecchini",
+"gewicht": "Federgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-4f0b2a1f7dc6"
+},
+{
+"a": "Mitch Raposo",
+"b": "Alex Perez",
+"gewicht": "Fliegengewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-961a24e046d4"
+},
+{
+"a": "Sean King III",
+"b": "Ollie Schmid",
+"gewicht": "Federgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-63cae711568f"
+},
+{
+"a": "Cezary Oleksiejczuk",
+"b": "Ryan Loder",
+"gewicht": "Mittelgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-7cdbffbf5f19"
+},
+{
+"a": "Miranda Maverick",
+"b": "Eduarda Moura",
+"gewicht": "Fliegengewicht der Frauen",
+"titel": null,
+"haupt": false,
+"id": "ufc-166b0060b3a4"
+},
+{
+"a": "Michał Oleksiejczuk",
+"b": "Vicente Luque",
+"gewicht": "Mittelgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-1640a6caf658"
+}
+]
+},
+{
+"name": "UFC 337: Strickland vs. Imavov 2",
+"datum": "2027-02-20",
+"ort": "Kia Center, Orlando, Florida, USA",
+"karte": "offen",
+"kaempfe": [
+{
+"a": "Sean Strickland",
+"b": "Nassourdine Imavov",
+"gewicht": "Mittelgewicht",
+"titel": "Titelkampf",
+"haupt": true,
+"id": "ufc-f89eee8a7948"
+},
+{
+"a": "Jorge Masvidal",
+"b": "Mike Perry",
+"gewicht": "Weltergewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-9f6a0548703a"
+},
+{
+"a": "Caio Borralho",
+"b": "Gregory Rodrigues",
+"gewicht": "Mittelgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-b9b35ee534f5"
+},
+{
+"a": "Anthony Wint",
+"b": "Allen Frye Jr.",
+"gewicht": "Schwergewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-f75046a92700"
+},
+{
+"a": "Charles Jourdain",
+"b": "Rob Font",
+"gewicht": "Bantamgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-8ff67f6f0aca"
+},
+{
+"a": "Maycee Barber",
+"b": "Carli Judice",
+"gewicht": "Fliegengewicht der Frauen",
+"titel": null,
+"haupt": false,
+"id": "ufc-7da4e30080b3"
+},
+{
+"a": "Ryan Gandra",
+"b": "Brunno Ferreira",
+"gewicht": "Mittelgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-14094acec2ae"
+},
+{
+"a": "Jéssica Andrade",
+"b": "Valesca Machado",
+"gewicht": "Strohgewicht der Frauen",
+"titel": null,
+"haupt": false,
+"id": "ufc-bed55a0b03a2"
+},
+{
+"a": "Luis Hernandez",
+"b": "Mickey Gall",
+"gewicht": "Mittelgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-b81ec51d7c1e"
+},
+{
+"a": "Billy Quarantillo",
+"b": "Adam Livingston",
+"gewicht": "Leichtgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-66f106567d0d"
+},
+{
+"a": "Mike Davis",
+"b": "Richie Miranda",
+"gewicht": "Leichtgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-0110e4af53f4"
+}
+]
+},
+{
+"name": "UFC Fight Night 300",
+"datum": "2027-02-27",
+"ort": "Meta Apex, Las Vegas, Nevada, USA",
+"karte": "offen",
+"kaempfe": [
+{
+"a": "Rafael Fiziev",
+"b": "Esteban Ribovics",
+"gewicht": "Leichtgewicht",
+"titel": null,
+"haupt": true,
+"id": "ufc-bf0c91b2b8dd"
+},
+{
+"a": "Bruce Whitehead",
+"b": "Salhahuddin Everett",
+"gewicht": "Weltergewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-c768e628f711"
+},
+{
+"a": "Damien Anderson",
+"b": "Ryan Kuse",
+"gewicht": "Federgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-35f0690cbd0c"
+},
+{
+"a": "Alexia Thainara",
+"b": "Loopy Godínez",
+"gewicht": "Strohgewicht der Frauen",
+"titel": null,
+"haupt": false,
+"id": "ufc-59297f3bdf2d"
+},
+{
+"a": "Lucas Armand",
+"b": "Adama Diop",
+"gewicht": "Schwergewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-72e6ac0cd18f"
+}
+]
+},
+{
+"name": "UFC Fight Night 301",
+"datum": "2027-03-06",
+"ort": "Meta Apex, Las Vegas, Nevada, USA",
+"karte": "offen",
+"kaempfe": [
+{
+"a": "Kai Kamaka III",
+"b": "Tom Pagliarulo",
+"gewicht": "Federgewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-d4b1c92579e9"
+},
+{
+"a": "Amanda Ribas",
+"b": "Jaqueline Amorim",
+"gewicht": "Strohgewicht der Frauen",
+"titel": null,
+"haupt": false,
+"id": "ufc-b71c038e4a46"
+},
+{
+"a": "Jonny Parsons",
+"b": "Jaden Ortega",
+"gewicht": "Weltergewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-488adc229da9"
+}
+]
+},
+{
+"name": "UFC 338",
+"datum": "2027-03-13",
+"ort": "Honda Center, Anaheim, California, USA",
+"karte": "keine",
+"kaempfe": []
+},
+{
+"name": "UFC Fight Night 302",
+"datum": "2027-03-20",
+"ort": "The O2 Arena, London, England",
+"karte": "keine",
+"kaempfe": []
+},
+{
+"name": "UFC Fight Night 303",
+"datum": "2027-03-28",
+"ort": "IG Arena, Nagoya, Japan",
+"karte": "keine",
+"kaempfe": []
+},
+{
+"name": "UFC Fight Night",
+"datum": null,
+"ort": "Almaty Arena, Almaty, Kasachstan",
+"karte": "keine",
+"kaempfe": []
+}
+],
+"spaeter": null
 },
 "f1": {
-"letzte": "2026-12-27T01:00+01:00",
+"letzte": "2026-12-27T02:09+01:00",
 "abruf": "2026-12-27T01:00+01:00",
 "termine": [],
 "letzter": {},
