@@ -48,3 +48,5 @@ Tests: `pip install -r requirements.txt pytest && python3 -m pytest`
 ## Quellen
 
 OpenLigaDB (ODbL), Football-Data.co.uk, The Odds API. Schrift: Archivo (SIL OFL).
+
+Nach jeder Änderung an `site/*.js` oder `site/stil.css`: `python3 versionen.py` aufrufen, sonst zeigen Browser zeitweise alte Dateien.
