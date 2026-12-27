@@ -1,0 +1,21 @@
+name: Spielstände prüfen
+on: {push: {branches: [probe-live]}}
+permissions: {contents: read}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - env: {K: "${{ secrets.ODDS_API_KEY }}"}
+        run: |
+          cat > p.py <<'P'
+          import json,os,urllib.request,urllib.error
+          for s in ["basketball_nba","americanfootball_nfl","mma_mixed_martial_arts","soccer_epl","soccer_efl_champ","soccer_spain_la_liga","soccer_spain_segunda_division","soccer_uefa_champs_league"]:
+              try:
+                  r=urllib.request.urlopen(urllib.request.Request(f"https://api.the-odds-api.com/v4/sports/{s}/scores",headers={"x-api-key":os.environ["K"]}),timeout=20); d=json.load(r)
+                  print("ZZ",s,len(d),"Rest",r.headers.get("x-requests-remaining"),"Kosten",r.headers.get("x-requests-last"))
+                  for e in d:
+                      if e.get("scores"): print("ZZ   ",e["commence_time"],e["home_team"],e["away_team"],e["scores"],e["completed"],e["last_update"])
+              except urllib.error.HTTPError as f: print("ZZ",s,f.code,f.read().decode()[:200])
+          P
+          python3 p.py; date
