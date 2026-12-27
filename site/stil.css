@@ -35,10 +35,11 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-color: rgb(255 
 .sportarten::-webkit-scrollbar { display: none; }
 .sportarten button, .filter button { flex: none; min-height: 2.75rem; padding: 0 1.05rem; border: 0; border-radius: 999px; background: none; color: #c3c8d2; font: inherit; font-size: .9375rem; letter-spacing: inherit; cursor: pointer; transition: color .2s, background-color .2s, box-shadow .2s; }
 .sportarten button:hover, .filter button:hover { color: var(--tinte); }
-.sportarten button { position: relative; }
+.sportarten button, .filter button { position: relative; }
+.sportarten button { display: inline-flex; align-items: center; gap: .5rem; padding: 0 1rem 0 .7rem; }
 .sportarten button[aria-pressed=true] { color: #fff; font-weight: 600; }
 /* Fett reserviert seinen Platz schon vorher, damit beim Wechsel nichts springt */
-.sportarten button span { display: grid; } .sportarten button span::after { content: attr(data-text); height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }
+[data-text] { display: grid; } [data-text]::after { content: attr(data-text); height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }
 .marke { position: absolute; left: 0; top: .35rem; bottom: .35rem; width: 0; border-radius: 999px; background: linear-gradient(180deg, rgb(255 255 255 / .27), rgb(255 255 255 / .13)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .38), inset 0 0 0 1px rgb(255 255 255 / .08), 0 4px 14px rgb(0 0 0 / .45); pointer-events: none; }
 .marke.gleitet { transition: transform .45s cubic-bezier(.3, 1.25, .4, 1), width .45s cubic-bezier(.3, 1.25, .4, 1); }
 .sportarten button:active, .filter button:active { box-shadow: var(--vertieft); }
@@ -48,7 +49,15 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-color: rgb(255 
 /* Umschalter wie auf dem iPhone: vertiefte Rinne, erhabene Auswahl */
 .filter { display: flex; gap: .15rem; margin: 0; padding: .25rem; border: 0; border-radius: 999px; background: rgb(0 0 0 / .28); box-shadow: var(--vertieft); }
 .filter[hidden] { display: none; }
-.filter button[aria-pressed=true] { background: linear-gradient(180deg, #3d4454, #2c3240); color: var(--tinte); font-weight: 600; box-shadow: var(--erhaben); }
+.filter { position: relative; }
+.filter button[aria-pressed=true] { color: var(--tinte); font-weight: 600; }
+.filter .marke { top: .25rem; bottom: .25rem; background: linear-gradient(180deg, #3d4454, #2c3240); box-shadow: var(--erhaben); }
+/* Logos liegen auf hellem Grund, sonst verschwinden dunkle auf der dunklen Seite */
+.logo { flex: none; display: inline-grid; place-items: center; width: 2rem; height: 2rem; padding: .25rem; border-radius: 50%; background: #f1f3f7; box-shadow: 0 2px 6px rgb(0 0 0 / .4), inset 0 -1px 2px rgb(0 0 0 / .14); }
+.logo img { display: block; width: 100%; height: 100%; object-fit: contain; min-width: 0; min-height: 0; }
+.logo.liga { width: 1.625rem; height: 1.625rem; padding: .15rem; border-radius: 7px; }
+.logo.nfl { padding: 0; border-radius: 9px; overflow: hidden; }
+.team { display: flex; align-items: center; gap: .6rem; min-width: 0; } .team:last-child { justify-content: flex-end; } .team .name { min-width: 0; }
 .stand { margin: 0; font-size: .875rem; color: var(--leise); }
 .hinweis { margin: 0 0 1.75rem; padding: 1rem 1.2rem; max-width: 72ch; border-radius: 18px; color: #f7e3b4; background: linear-gradient(160deg, rgb(255 196 64 / .17), rgb(255 196 64 / .07)); box-shadow: inset 0 1px 0 rgb(255 230 170 / .22), inset 0 0 0 1px rgb(255 205 90 / .14), 0 10px 24px -12px rgb(0 0 0 / .5); font-size: .9375rem; }
 
@@ -66,10 +75,10 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-color: rgb(255 
 
 /* Ein Spiel: der Balken liegt wie eine Lichtleiste in einer Rinne */
 .zeile { display: block; width: 100%; padding: 1.15rem 0 1.2rem; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
-.paarung { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1rem; align-items: baseline; font-size: 1.125rem; font-weight: 600; letter-spacing: -.017em; }
+.paarung { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1rem; align-items: center; font-size: 1.125rem; font-weight: 600; letter-spacing: -.017em; }
 .paarung > :last-child { text-align: right; }
 .paarung .zeit { font-size: .875rem; font-weight: 400; color: var(--leise); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.werte { position: relative; display: flex; justify-content: space-between; margin: .1rem 0 .4rem; font-size: 1.625rem; line-height: 1.3; font-weight: 600; letter-spacing: -.024em; font-variant-numeric: tabular-nums; }
+.werte { position: relative; display: flex; justify-content: space-between; margin: .3rem 0 .4rem; font-size: 1.625rem; line-height: 1.3; font-weight: 600; letter-spacing: -.024em; font-variant-numeric: tabular-nums; }
 .werte .mitte { position: absolute; left: clamp(6.8em, var(--x), 100% - 6.8em); white-space: nowrap; transform: translateX(-50%); color: var(--leise); font-weight: 500; }
 .balken { display: flex; gap: 2px; height: 20px; padding: 4px; border-radius: 999px; background: rgb(0 0 0 / .36); box-shadow: var(--vertieft); }
 .balken i { display: block; min-width: 3px; border-radius: 3px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), inset 0 -2px 3px rgb(0 0 0 / .22); }
@@ -126,7 +135,8 @@ summary { cursor: pointer; padding: .7rem 0; font-size: .875rem; }
 @media (max-width: 46rem) {
   .rahmen { padding: 0 1rem 3rem; }
   .kopf { padding: 1.25rem 0 1rem; } .kopf nav { margin-left: -.35rem; }
-  .sportarten { margin: 0 -.5rem 1.25rem; max-width: calc(100% + 1rem); } .sportarten button { padding: 0 .95rem; }
+  .sportarten { margin: 0 -.5rem 1.25rem; max-width: calc(100% + 1rem); } .sportarten button { padding: 0 .9rem 0 .6rem; }
+  .logo { width: 1.75rem; height: 1.75rem; } .team { gap: .45rem; }
   .tag { display: block; margin-bottom: 1.5rem; } .tag > h3 { position: static; margin: 0 0 .6rem .4rem; } .tag > h3 span { display: inline; }
   .abschnitt > h2 { font-size: 1.75rem; }
   .spiele, .feld { border-radius: 22px; } .spiel { padding: 0 1rem; } .spiel + .spiel::before { left: 1rem; right: 1rem; } .feld { padding: .4rem 1rem; }
@@ -139,7 +149,8 @@ summary { cursor: pointer; padding: .7rem 0; font-size: .875rem; }
   .filter { width: 100%; } .filter button { flex: 1; padding: 0 .2rem; font-size: .875rem; }
   .text { padding: 1rem 1.15rem 1.5rem; border-radius: 24px; } .text .rollen { padding: .2rem .8rem; }
 }
-@media (max-width: 23rem) { .werte { font-size: 1.1875rem; } .ungefaehr .werte { font-size: 1.0625rem; } .paarung { font-size: .9688rem; overflow-wrap: anywhere; } }
+@media (max-width: 34rem) { .team { flex-direction: column; align-items: flex-start; gap: .4rem; } .team:last-child { flex-direction: column-reverse; align-items: flex-end; justify-content: flex-start; } .logo:not(.liga) { width: 2.25rem; height: 2.25rem; } }
+@media (max-width: 23rem) { .werte { font-size: 1.1875rem; } .ungefaehr .werte { font-size: 1.0625rem; } .paarung { font-size: .875rem; gap: .3rem; overflow-wrap: anywhere; hyphens: auto; } .paarung .zeit { font-size: .75rem; } .filter button { font-size: .75rem; white-space: nowrap; } .oeffnen { padding: .3rem .6rem; } }
 @media (prefers-reduced-transparency: reduce) { .sportarten { background: #222836; -webkit-backdrop-filter: none; backdrop-filter: none; } .spiele, .feld, .text { background: var(--flaeche); } body::before { background: var(--grund); } }
 @media (prefers-contrast: more) { :root { --leise: #d0d4dd; --linie: rgb(255 255 255 / .35); } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -22,6 +22,12 @@ Premier League, La Liga, Champions League, NFL, NBA, UFC und Formel 1 laufen get
 - Formel 1: nur eigenes Modell, keine Quoten.
 - Test: `weitere_testen.py`, Ergebnis in `ergebnisse/weitere.json`. Für `rohdaten/`: `E0_*.csv` und `SP1_*.csv` von Football-Data.co.uk, `nfl.csv` von nflverse (games.csv), `f1db-*.csv` von f1db.
 
+## Logos
+
+Dateien liegen in `site/logos/<gruppe>/<name>.webp` (Gruppen `fussball`, `nfl`, `nba`, `liga`), der Name ist der angezeigte Kurzname klein, ohne Akzente und mit Bindestrichen (`Union Berlin` wird `union-berlin`). Fehlt eine Datei, steht dort nur der Name. Nach dem Hinzufügen oder Löschen `python3 versionen.py` aufrufen.
+
+Die Logos sind Marken Dritter. Eine Erlaubnis der Inhaber liegt nicht vor. Um Teamlogos zu entfernen, die Ordner `fussball`, `nfl` und `nba` löschen und `python3 versionen.py` aufrufen.
+
 ## Ausfälle eintragen (`ausfaelle.json`)
 
     [{"spieler": "Name", "team": "Borussia Dortmund", "grund": "Muskelverletzung", "quelle": "https://…",

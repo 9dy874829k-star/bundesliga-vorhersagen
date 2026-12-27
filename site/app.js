@@ -42,7 +42,7 @@ function zeile(s) {
   return el("li", { class: "spiel" + (paarweise ? " zweiwege" : "") + (v.art === "ungefähr" ? " ungefaehr" : ""), id: "spiel-" + s.id },
     el("button", { type: "button", class: "zeile", "aria-expanded": String(auf), "aria-controls": "details-" + s.id, onclick: () => umschalten(s.id),
       "aria-label": `${s.heim.name} gegen ${s.gast.name}, ${wann(d)}. ${ansage}. Sicherheit ${s.sicherheit.stufe}. ${stand}. Verlauf und Details` },
-      el("span", { class: "paarung" }, el("span", { title: s.heim.name }, s.heim.kurz), el("span", { class: "zeit" }, laeuft ? "läuft seit " + F.uhr.format(d) : F.uhr.format(d) + " Uhr"), el("span", { title: s.gast.name }, s.gast.kurz)),
+      el("span", { class: "paarung" }, el("span", { class: "team", title: s.heim.name }, mitLogo(s.heim)), el("span", { class: "zeit" }, laeuft ? "läuft seit " + F.uhr.format(d) : F.uhr.format(d) + " Uhr"), el("span", { class: "team", title: s.gast.name }, mitLogo(s.gast).reverse())),
       el("span", { class: "werte" }, el("span", {}, prozent(p[0], v.art)), !paarweise && el("span", { class: "mitte", style: `--x:${mitte}%`, title: "Unentschieden" }, prozent(p[1], v.art)), el("span", {}, prozent(p.at(-1), v.art))),
       el("span", { class: "balken" }, p.map((x, k) => el("i", { style: `flex:${x} 0 0;background:var(${ausgaenge(s)[k][1]})` }))),
       el("span", { class: "fuss" },
@@ -88,18 +88,29 @@ function formel1() {
   return teile;
 }
 
-// Die Markierung der Ligaleiste gleitet zur gewählten Liga
+// Logos: Datei site/logos/<gruppe>/<name>.webp, die Liste der vorhandenen steht in logos.js
+const dateiname = (n) => n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replaceAll("ß", "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function logo(name, gruppe = sport === "nfl" || sport === "nba" ? sport : sport === "f1" ? "f1" : "fussball") {
+  const datei = dateiname(name);
+  return LOGOS[gruppe]?.includes(datei) ? el("span", { class: `logo ${gruppe}` }, el("img", { src: `logos/${gruppe}/${datei}.webp`, alt: "", loading: "lazy", decoding: "async" })) : null;
+}
+const mitLogo = (t) => [sport !== "ufc" && logo(t.kurz), el("span", { class: "name" }, t.kurz)];
+
+// Die Markierungen der beiden Leisten gleiten zur Auswahl
 function markieren(gleiten = true) {
-  const m = document.getElementById("marke"), b = document.querySelector(`[data-sport="${sport}"]`);
-  m.classList.toggle("gleitet", gleiten);
-  m.style.width = b.offsetWidth + "px"; m.style.transform = `translateX(${b.offsetLeft}px)`;
+  for (const leiste of document.querySelectorAll(".sportarten, .filter")) {
+    const m = leiste.querySelector(".marke"), b = leiste.querySelector("[aria-pressed=true]");
+    m.classList.toggle("gleitet", gleiten && m.offsetWidth > 0);      // beim ersten Zeigen ohne Bewegung
+    m.style.width = b.offsetWidth + "px"; m.style.transform = `translateX(${b.offsetLeft}px)`;
+  }
 }
 
 function zeichnen() {
   const auswahl = document.querySelector(`[data-sport="${sport}"]`);
   for (const b of document.querySelectorAll("[data-sport]")) b.setAttribute("aria-pressed", String(b === auswahl));
-  markieren(document.getElementById("marke").offsetWidth > 0);
+  for (const b of document.querySelectorAll(".filter button")) b.setAttribute("aria-pressed", String(b.dataset.liga === liga));
   document.querySelector(".filter").hidden = sport !== "bundesliga";
+  markieren();
   if (!daten) return;
   const fokus = document.activeElement?.closest?.(".spiel")?.id, s = (daten.spiele || []).filter(sichtbar);
   const genau = s.filter((x) => x.vorhersage.art === "genau"), ungefaehr = s.filter((x) => x.vorhersage.art !== "genau");
@@ -118,7 +129,6 @@ function zeichnen() {
   }
   if (s.length && daten.ohne_werte) teile.push(el("p", { class: "leise" }, `Für ${daten.ohne_werte} weitere ${daten.ohne_werte === 1 ? "Begegnung" : "Begegnungen"} gibt es noch keine Quoten von mindestens drei Anbietern.`));
   document.getElementById("inhalt").replaceChildren(...teile);
-  for (const b of document.querySelectorAll(".filter button")) b.setAttribute("aria-pressed", String(b.dataset.liga === liga));
   if (offen) details(offen);
   if (fokus) document.querySelector(`#${fokus} .zeile`)?.focus({ preventScroll: true });
 }
@@ -247,7 +257,7 @@ document.getElementById("sportarten").addEventListener("click", (e) => {
   b.scrollIntoView({ block: "nearest", inline: "center" }); zeichnen(); laden();
 });
 let breite = innerWidth;
-new ResizeObserver(() => markieren(false)).observe(document.getElementById("sportarten").querySelector("button"));      // andere Schriftgröße oder nachgeladene Schrift
+{ const r = new ResizeObserver(() => markieren(false)); for (const l of document.querySelectorAll(".sportarten, .filter")) r.observe(l.querySelector("button")); }      // andere Schriftgröße oder nachgeladene Schrift
 addEventListener("resize", () => { markieren(false); if (innerWidth !== breite) { breite = innerWidth; if (offen) details(offen); } });
 zeichnen();
 document.querySelector(`[data-sport="${sport}"]`).scrollIntoView({ block: "nearest", inline: "center" });
