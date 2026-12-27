@@ -184,3 +184,11 @@ def test_turnierfinale_zaehlt_als_angekuendigter_kampf():
     s = {**SEITEN, "UFC Fight Night 301": SEITEN["UFC Fight Night 301"] + "== Announced bouts ==\n*[[Road to UFC Season 5]] Women's Strawweight final: Park Bo-hyun vs. Meng Bo\n"}
     k, = ufc.lies_events(TABELLE, s)[3]["kaempfe"]
     assert (k["a"], k["b"], k["gewicht"], k["haupt"]) == ("Park Bo-hyun", "Meng Bo", "Strohgewicht der Frauen", False)
+
+
+def test_neu_gelisteter_kampf_loest_einen_quotenabruf_aus_danach_wird_gespart():
+    z, _ = weitere.laufen({}, J, U(ODDS[1:]), ["ufc"], None, 0)
+    q = U(ODDS); z2, neu = weitere.laufen(z, J + dt.timedelta(hours=5), q, ["ufc"], None, 0)
+    assert ("quoten", "ufc") in q.abrufe and len(neu) == 3
+    q = U(ODDS); weitere.laufen(z2, J + dt.timedelta(hours=10), q, ["ufc"], None, 0)
+    assert ("quoten", "ufc") not in q.abrufe

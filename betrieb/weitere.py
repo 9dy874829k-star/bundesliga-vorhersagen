@@ -194,13 +194,16 @@ def _eine_liga(liga, z, jetzt, quellen, rest, offen):
         except (QuellenFehler, DatenFehler, KeyError, ValueError) as f:
             fehler.append(str(f) if isinstance(f, QuellenFehler) else f"Statistik: unerwartetes Format ({type(f).__name__})")
     q = {}
-    if quoten_noetig(liga, [t for t in z["termine"] if liga != "ufc" or t["quote"]], z["abruf"], jetzt):
+    gelistet = [t for t in z["termine"] if liga != "ufc" or t["quote"]]
+    # Neu gelistete UFC-Kämpfe gleich abfragen, sonst stünden sie bis zu drei Tage ohne Werte da.
+    neue = liga == "ufc" and {t["id"] for t in gelistet} - set(z.get("abgefragt", []))
+    if quoten_noetig(liga, gelistet, None if neue else z["abruf"], jetzt):
         if not credits_erlaubt(rest, offen):
             fehler.append("Quotenabruf ausgelassen, um das Monatskontingent für die Bundesliga zu schonen")
         else:
             try:
                 roh, neu = quellen.quoten_roh(liga); q = lies_quoten(liga, roh, jetzt); z["abruf"] = _iso(jetzt)
-                if liga == "ufc": q = ufc.quoten_zuordnen(z["termine"], q)
+                if liga == "ufc": q = ufc.quoten_zuordnen(z["termine"], q); z["abgefragt"] = [t["id"] for t in gelistet]
                 if neu is not None:
                     rest = neu; z["credits"] = {"rest": neu, "stand": jetzt.astimezone(dt.timezone.utc).isoformat(timespec="minutes")}
             except QuellenFehler as f:
