@@ -24,6 +24,7 @@ from .texte import de
 HIER = Path(__file__).parent.parent
 OSTKUESTE = ZoneInfo("America/New_York")
 TAGE = dt.timedelta(days=21)
+EIGENES_MODELL = {k for k, l in LIGEN.items() if l.get("fd")} | {"nfl"}
 
 
 def werte():
@@ -187,7 +188,7 @@ def _eine_liga(liga, z, jetzt, quellen, rest, offen):
         fehler.append(str(f)); z["termine"] = [t for t in z["termine"] if zeit(t["anstoss"]) > jetzt]
     z["paare"] |= {t["id"]: [t["heim"], t["gast"]] for t in z["termine"]}
     modell = {}
-    if liga in ("epl", "laliga", "nfl"):
+    if liga in EIGENES_MODELL:
         try:
             modell, ergebnis = _modell_nfl(z["termine"], quellen, jetzt) if liga == "nfl" else _modell_fussball(liga, z["termine"], quellen, jetzt)
             z["statistik"] = _iso(jetzt); _auswerten(liga, z, ergebnis, jetzt)
@@ -215,7 +216,7 @@ def _eine_liga(liga, z, jetzt, quellen, rest, offen):
         if (w or m) and not (alt and alt["markt"] and not w):
             p = _punkt(liga, t, w, m, jetzt); punkte.append(p); z["letzter"][t["id"]] = p
     z["paare"] = {k: v for k, v in z["paare"].items() if k in z["letzter"] or k in {t["id"] for t in z["termine"]}}
-    if liga not in ("epl", "laliga", "nfl"):
+    if liga not in EIGENES_MODELL:
         z["letzter"] = {k: p for k, p in z["letzter"].items() if zeit(p["anstoss"]) > jetzt - dt.timedelta(days=1)}
     z["fehler"] = "; ".join(dict.fromkeys(fehler)) or None
     return punkte, rest

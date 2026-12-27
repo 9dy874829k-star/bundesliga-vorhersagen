@@ -105,5 +105,57 @@
     }
    ]
   }
+ },
+ "elc": {
+  "start": {
+   "mu0": 0.1238,
+   "h0": 0.22002,
+   "haeufigkeit": [
+    0.43297,
+    0.26268,
+    0.30435
+   ]
+  },
+  "test": {
+   "saison": "2025/26",
+   "spiele": 552,
+   "logloss": {
+    "gleichverteilung": 1.0986,
+    "ligahaeufigkeit": 1.0822,
+    "modell": 1.0572,
+    "markt": 1.0403
+   },
+   "modell_minus_markt": [
+    0.0169,
+    0.0042,
+    0.03
+   ]
+  }
+ },
+ "laliga2": {
+  "start": {
+   "mu0": 0.00432,
+   "h0": 0.29787,
+   "haeufigkeit": [
+    0.45455,
+    0.29113,
+    0.25433
+   ]
+  },
+  "test": {
+   "saison": "2025/26",
+   "spiele": 459,
+   "logloss": {
+    "gleichverteilung": 1.0986,
+    "ligahaeufigkeit": 1.0802,
+    "modell": 1.0432,
+    "markt": 1.0262
+   },
+   "modell_minus_markt": [
+    0.017,
+    0.0027,
+    0.0319
+   ]
+  }
  }
 }

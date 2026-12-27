@@ -1,12 +1,15 @@
 """Weitere Ligen neben der Bundesliga. Ohne Zusatzpakete, damit die Vorprüfung schnell bleibt.
+fd: Kürzel der Ergebnisdatei bei Football-Data.co.uk, nur für Fußball mit eigenem Modell.
 slot: Uhrzeit des täglichen Laufs (Berlin). taeglich_ab: So viele Tage vor dem nächsten Termin werden Quoten täglich geholt, sonst alle 3 Tage."""
 import datetime as dt
 from zoneinfo import ZoneInfo
 
 BERLIN = ZoneInfo("Europe/Berlin")
 LIGEN = {
-    "epl": {"name": "Premier League", "sport": "soccer_epl", "slot": (11, 7), "taeglich_ab": 3, "remis": True},
-    "laliga": {"name": "La Liga", "sport": "soccer_spain_la_liga", "slot": (11, 7), "taeglich_ab": 3, "remis": True},
+    "epl": {"name": "Premier League", "fd": "E0", "sport": "soccer_epl", "slot": (11, 7), "taeglich_ab": 3, "remis": True},
+    "laliga": {"name": "La Liga", "fd": "SP1", "sport": "soccer_spain_la_liga", "slot": (11, 7), "taeglich_ab": 3, "remis": True},
+    "elc": {"name": "Championship", "fd": "E1", "sport": "soccer_efl_champ", "slot": (11, 7), "taeglich_ab": 1, "remis": True},
+    "laliga2": {"name": "La Liga 2", "fd": "SP2", "sport": "soccer_spain_segunda_division", "slot": (11, 7), "taeglich_ab": 1, "remis": True},
     "ucl": {"name": "Champions League", "sport": "soccer_uefa_champs_league", "slot": (16, 7), "taeglich_ab": 2, "remis": True},
     "nfl": {"name": "NFL", "sport": "americanfootball_nfl", "slot": (17, 47), "taeglich_ab": 3, "remis": False},
     "nba": {"name": "NBA", "sport": "basketball_nba", "slot": (17, 47), "taeglich_ab": 3, "remis": False},

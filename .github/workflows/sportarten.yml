@@ -8,14 +8,23 @@ jobs:
     timeout-minutes: 3
     steps:
       - env:
-          K: ${{ secrets.ODDS_API_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
-          cat > a.py <<'P'
+          python3 - <<'PY'
           import json, os, urllib.request
-          def h(p): return json.load(urllib.request.urlopen(urllib.request.Request("https://api.the-odds-api.com/v4/sports/" + p, headers={"x-api-key": os.environ["K"]}), timeout=30))
-          for s in h("?all=true"):
-              if any(k in s["key"] for k in ("efl_champ", "segunda", "england", "spain")): print("SPORT", s["key"], s["title"], s["active"])
-          for k in ("soccer_efl_champ", "soccer_spain_segunda_division"):
-              e = h(k + "/events"); print("NAMEN", k, len(e), json.dumps(sorted({x[t] for x in e for t in ("home_team", "away_team")}), ensure_ascii=False)); print("ZEIT", sorted(x["commence_time"] for x in e)[:3])
-          P
-          python3 a.py
+          def hole(pfad):
+              r = urllib.request.urlopen(urllib.request.Request("https://api.the-odds-api.com/v4/sports" + pfad, headers={"x-api-key": os.environ["ODDS_API_KEY"]}), timeout=30)
+              return json.load(r), r.headers.get("x-requests-remaining"), r.headers.get("x-requests-last")
+          alle, rest, kosten = hole("/?all=true")
+          print("Rest", rest, "Kosten", kosten, "Anzahl", len(alle))
+          print("GRUPPEN", sorted({s["group"] for s in alle}))
+          for s in alle:
+              if any(k in (s["key"] + s["title"]).lower() for k in ("nba", "nfl", "mma", "ufc", "epl", "la_liga", "champs_league", "formula", "f1", "motor", "racing")):
+                  print("SPORT", s["key"], "|", s["title"], "| aktiv", s["active"], "| Sieger", s["has_outrights"])
+          for k in ("basketball_nba", "americanfootball_nfl", "mma_mixed_martial_arts", "soccer_epl", "soccer_spain_la_liga", "soccer_uefa_champs_league"):
+              try:
+                  e, rest, kosten = hole(f"/{k}/events")
+                  print("TERMINE", k, len(e), "Kosten", kosten, "Rest", rest)
+                  for x in e[:40]: print("  ", x["commence_time"], x["home_team"], "|", x["away_team"])
+              except Exception as f: print("TERMINE", k, f)
+          PY

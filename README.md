@@ -14,19 +14,19 @@ Scheitert ein Lauf, bleibt die letzte Version online. Der Grund steht unter *Act
 
 ## Weitere Ligen
 
-Premier League, La Liga, Champions League, NFL, NBA, UFC und Formel 1 laufen getrennt von der Bundesliga (`betrieb/weitere.py`, Einstellungen in `betrieb/ligen.py`).
+Premier League, Championship, La Liga, La Liga 2, Champions League, NFL, NBA, UFC und Formel 1 laufen getrennt von der Bundesliga (`betrieb/weitere.py`, Einstellungen in `betrieb/ligen.py`).
 
 - Höchstens ein Quotenabruf je Liga und Tag, ohne nahe Termine nur alle drei Tage. Wird das Kontingent knapp, geht die Bundesliga vor.
 - Vor jeder neuen Saison: Aufsteiger in `betrieb/teams.py` ergänzen, sonst fehlt für sie das eigene Modell.
 - UFC (`betrieb/ufc.py`): Alle geplanten Veranstaltungen mit ihrer Main Card kommen aus der englischen Wikipedia (CC BY-SA 4.0, zwei Abrufe je Lauf), auch über 21 Tage hinaus. Steht die Main Card noch nicht fest, erscheinen die bisher angekündigten Kämpfe. The Odds API liefert nur die Prozente. Kämpfe, die auf keiner Karte stehen, werden nicht gezeigt.
 - Formel 1: nur eigenes Modell, keine Quoten.
-- Test: `weitere_testen.py`, Ergebnis in `ergebnisse/weitere.json`. Für `rohdaten/`: `E0_*.csv` und `SP1_*.csv` von Football-Data.co.uk, `nfl.csv` von nflverse (games.csv), `f1db-*.csv` von f1db.
+- Test: `weitere_testen.py`, Ergebnis in `ergebnisse/weitere.json`. Schon getestete Ligen werden nicht erneut getestet. Für `rohdaten/`: `E0_*.csv`, `E1_*.csv`, `SP1_*.csv` und `SP2_*.csv` von Football-Data.co.uk, `nfl.csv` von nflverse (games.csv), `f1db-*.csv` von f1db.
 
 ## Logos
 
-Dateien liegen in `site/logos/<gruppe>/<name>.webp` (Gruppen `fussball`, `nfl`, `nba`), der Name ist der angezeigte Kurzname klein, ohne Akzente und mit Bindestrichen (`Union Berlin` wird `union-berlin`). Fehlt eine Datei, steht dort nur der Name. Nach dem Hinzufügen oder Löschen `python3 versionen.py` aufrufen.
+Dateien liegen in `site/logos/<gruppe>/<name>.webp` (Gruppen `fussball`, `nfl`, `nba`, `f1`), der Name ist der angezeigte Kurzname klein, ohne Akzente und mit Bindestrichen (`Union Berlin` wird `union-berlin`). Fehlt eine Datei, steht dort nur der Name. Nach dem Hinzufügen oder Löschen `python3 versionen.py` aufrufen.
 
-Die Logos sind Marken Dritter. Eine Erlaubnis der Inhaber liegt nicht vor. Um Teamlogos zu entfernen, die Ordner `fussball`, `nfl` und `nba` löschen und `python3 versionen.py` aufrufen.
+Die Logos sind Marken Dritter. Eine Erlaubnis der Inhaber liegt nicht vor. Um Teamlogos zu entfernen, die Ordner `fussball`, `nfl`, `nba` und `f1` löschen und `python3 versionen.py` aufrufen.
 
 ## Ausfälle eintragen (`ausfaelle.json`)
 

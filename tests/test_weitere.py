@@ -34,7 +34,7 @@ def test_faellig_einmal_je_slot():
     assert set(ligen.faellig(J, {})) == set(ligen.LIGEN)
     z = {k: {"letzte": J.isoformat()} for k in ligen.LIGEN}
     assert ligen.faellig(J + dt.timedelta(hours=1), z) == []
-    assert set(ligen.faellig(J + dt.timedelta(hours=18), z)) == {"epl", "laliga"}
+    assert set(ligen.faellig(J + dt.timedelta(hours=18), z)) == {"epl", "laliga", "elc", "laliga2"}
 
 
 def test_quotenabruf_ist_sparsam():

@@ -159,7 +159,7 @@ class Quellen:
         return lies_events(liste, self._wikipedia(titel) if titel else {})
 
     def fussball(self, liga, jahr):
-        roh, _ = self._hole(f"https://football-data.co.uk/mmz4281/{jahr % 100:02d}{(jahr + 1) % 100:02d}/{ {'epl': 'E0', 'laliga': 'SP1'}[liga]}.csv", "Football-Data.co.uk")
+        roh, _ = self._hole(f"https://football-data.co.uk/mmz4281/{jahr % 100:02d}{(jahr + 1) % 100:02d}/{WEITERE[liga]['fd']}.csv", "Football-Data.co.uk")
         z = list(csv.DictReader(io.StringIO(roh.decode("utf-8-sig", "replace"))))
         if z and "HomeTeam" not in z[0]:
             raise QuellenFehler("Football-Data.co.uk: unerwartetes Format")

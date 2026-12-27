@@ -8,7 +8,6 @@ from modell.fussball import spiele_aus_fd
 from modell.markt import marktwahrscheinlichkeit, shin
 from modell.masse import differenz_intervall, kalibrierung, logloss
 from modell.prognose import prognose
-from modell.rueckblick import einmalig_schreiben
 from modell.tormodell import Parameter, ausgang
 
 HIER = Path(__file__).parent; ROH = HIER / "rohdaten"
@@ -66,6 +65,12 @@ def formel1():
     return {"test": {"saison": "2024 bis 2026", "spiele": len(ll), "logloss": {"gleichverteilung": r4(np.mean(gl)), "modell": r4(np.mean(ll))}, "favorit_gewann": round(float(np.mean(fav)), 3), "kalibrierung": kal}}
 
 
+ALLE = {"epl": lambda: fussball("E0"), "laliga": lambda: fussball("SP1"), "elc": lambda: fussball("E1"), "laliga2": lambda: fussball("SP2"), "nfl": football, "f1": formel1}
+
 if __name__ == "__main__":
-    e = {"epl": fussball("E0"), "laliga": fussball("SP1"), "nfl": football(), "f1": formel1()}
-    einmalig_schreiben(HIER / "ergebnisse/weitere.json", e); print(json.dumps(e, ensure_ascii=False, indent=1))
+    # Schon getestete Ligen bleiben, wie sie sind: Jede Testsaison wird nur einmal benutzt.
+    datei = HIER / "ergebnisse/weitere.json"; alt = json.loads(datei.read_text(encoding="utf-8")) if datei.exists() else {}
+    neu = {k: f() for k, f in ALLE.items() if k not in alt}
+    if neu:
+        datei.write_text(json.dumps(alt | neu, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps(neu, ensure_ascii=False, indent=1))
