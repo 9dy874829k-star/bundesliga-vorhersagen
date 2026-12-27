@@ -2,7 +2,7 @@
 Es zählt der letzte Stand vor Beginn. Er wird danach nie mehr geändert, und jedes Ereignis zählt genau einmal."""
 import copy, datetime as dt, json
 from zoneinfo import ZoneInfo
-from . import live, ufc
+from . import live
 from .fehler import QuellenFehler
 
 BERLIN = ZoneInfo("Europe/Berlin")
@@ -59,6 +59,7 @@ def nachfragen(z, quellen, jetzt, credits_frei):
             e = aus_staenden(live.lies(l, quellen.spielstaende(l)[0])); aus |= {i: e[i] for i in z["offen"] if i in e}
     kaempfe = [x for x in dran("ufc", 4, 14 * 24) if x.get("seite")]
     if kaempfe:
+        from . import ufc      # erst hier, denn die Vorprüfung läuft ohne Zusatzpakete
         versuche["ufc"] = jetzt.isoformat(timespec="minutes"); seiten = quellen.wikiseiten(sorted({x["seite"] for x in kaempfe}))
         for x in kaempfe:
             y = ufc.sieger(seiten.get(x["seite"], ""), *x["namen"])
