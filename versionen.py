@@ -11,7 +11,8 @@ def mit_version(html):
 
 
 def logoliste():
-    return "// Automatisch erzeugt von versionen.py\nconst LOGOS = " + json.dumps({d.name: sorted(f.stem for f in d.glob("*.webp")) for d in sorted((SITE / "logos").iterdir()) if d.is_dir()}, separators=(",", ":")) + ";\n"
+    return "// Automatisch erzeugt von versionen.py\nconst LOGOS = " + json.dumps({d.name: sorted(f.stem for f in d.glob("*.webp")) for d in sorted((SITE / "logos").iterdir()) if d.is_dir()}, separators=(",", ":")) + ";\n" \
+        + "const LOGO_STAND = " + json.dumps({d.name: hashlib.sha256(b"".join(f.read_bytes() for f in sorted(d.glob("*.webp")))).hexdigest()[:10] for d in sorted((SITE / "logos").iterdir()) if d.is_dir()}, separators=(",", ":")) + ";\n"
 
 
 if __name__ == "__main__":

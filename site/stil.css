@@ -28,6 +28,16 @@ body::after { bottom: 0; height: 5.5rem; background: linear-gradient(transparent
 .gerollt .rahmen::before, .weiter body::after { opacity: 1; }
 .rahmen:has(.filter:not([hidden])) { --oben: 9.75rem; } .rahmen:not(:has(.sportarten)) { --oben: 4rem; }
 
+/* iPhone: Safari zeigt Inhalt auch unter Uhr und Adressleiste, lässt Unschärfe dort aber nicht zu. Deshalb rollt hier body statt des Fensters:
+   Der Inhalt endet am Rand, und Unschärfe wie Farblicht laufen dort in die Grundfarbe aus, die Safari dahinter weiterführt. */
+@media (max-width: 46rem), (pointer: coarse) {
+  html { height: 100%; overflow: hidden; }
+  body { position: fixed; inset: 0; min-height: 0; overflow: hidden auto; }
+  body::before { background: linear-gradient(var(--grund), transparent 8rem, transparent calc(100% - 8rem), var(--grund)), radial-gradient(46rem 34rem at 6% -4%, rgb(28 128 72 / .42), transparent 70%), radial-gradient(40rem 32rem at 102% 22%, rgb(170 32 48 / .32), transparent 70%), radial-gradient(52rem 38rem at 34% 108%, rgb(70 78 104 / .36), transparent 70%), var(--grund); }
+  .rahmen::before { background: linear-gradient(var(--grund), rgb(12 15 22 / .6) 45%, transparent); }
+  body::after { background: linear-gradient(transparent, rgb(12 15 22 / .6) 55%, var(--grund)); }
+}
+
 /* Kopf */
 .kopf { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: center; justify-content: space-between; padding: 1.75rem 0 1.25rem; }
 .kopf h1 { margin: 0; font-size: 1.375rem; font-weight: 700; letter-spacing: -.022em; }
@@ -149,10 +159,10 @@ div.zeile { cursor: default; } .balken.leer { margin-top: .6rem; opacity: .55; }
   .sportarten { max-width: calc(100% - 16rem); margin-bottom: .75rem; }
   .rahmen:has(.sportarten) > .kopf { position: absolute; top: 1rem; right: 1.25rem; min-height: 3.45rem; padding: 0; flex-wrap: nowrap; }
   .spiel { padding: 0 1rem; }
-  .zeile { grid-template-columns: clamp(6rem, 11vw, 8.5rem) minmax(0, 1fr) clamp(6rem, 11vw, 8.5rem); gap: 1.1rem; } .zeile.ohnelogo { grid-template-columns: minmax(0, 1fr); padding: 0 .4rem; }
-  /* Logo mittig zum Balken und direkt daneben */
-  .zeile:not(.ohnelogo) .inhalt { padding: 1rem 0 2rem; } .zeile:not(.ohnelogo) .fuss { margin-top: .9rem; }
-  .logo { position: relative; top: .3rem; width: 100%; height: 8.75rem; } .logo img { object-position: right center; } .logo:last-child img { object-position: left center; }
+  .zeile { grid-template-columns: clamp(6rem, 11vw, 8.5rem) minmax(0, 1fr) clamp(6rem, 11vw, 8.5rem); gap: 1rem; } .zeile.ohnelogo { grid-template-columns: minmax(0, 1fr); padding: 0 .4rem; }
+  /* Logo mittig in der Fläche neben dem Balken */
+  .zeile:not(.ohnelogo) .inhalt { padding: .9rem 0 1.9rem; } .zeile:not(.ohnelogo) .fuss { margin-top: .9rem; }
+  .logo { width: 100%; height: 7.5rem; padding: 0 .4rem; }
   .tag { display: block; } .tag > h3 { position: static; margin: 0 0 .7rem .25rem; } .tag > h3 span { display: inline; margin-left: .5rem; }
 }
 @media (min-width: 90rem) { .sportarten { max-width: calc(100% - 29rem); } }

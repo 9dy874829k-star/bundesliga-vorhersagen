@@ -121,7 +121,7 @@ function formel1() {
 const dateiname = (n) => n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replaceAll("ß", "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 function logo(name, gruppe = sport === "nfl" || sport === "nba" ? sport : sport === "f1" ? "f1" : "fussball") {
   const datei = dateiname(name);
-  return LOGOS[gruppe]?.includes(datei) ? el("span", { class: `logo ${gruppe}` }, el("img", { src: `logos/${gruppe}/${datei}.webp`, alt: "" })) : null;
+  return LOGOS[gruppe]?.includes(datei) ? el("span", { class: `logo ${gruppe}` }, el("img", { src: `logos/${gruppe}/${datei}.webp?v=${LOGO_STAND[gruppe]}`, alt: "" })) : null;
 }
 
 // Die Markierungen der beiden Leisten gleiten zur Auswahl
@@ -167,7 +167,7 @@ function umschalten(nr) {
   adresse();
   const oben = document.getElementById("spiel-" + id).getBoundingClientRect().top;
   zeichnen();
-  scrollBy({ top: document.getElementById("spiel-" + id).getBoundingClientRect().top - oben, behavior: "instant" });
+  (getComputedStyle(document.body).overflowY === "auto" ? document.body : window).scrollBy({ top: document.getElementById("spiel-" + id).getBoundingClientRect().top - oben, behavior: "instant" });
 }
 
 /* ---------- Details ---------- */
