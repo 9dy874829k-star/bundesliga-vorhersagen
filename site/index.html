@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='11' width='15' height='10' rx='2' fill='%2334b564'/%3E%3Crect x='17' y='11' width='5' height='10' rx='2' fill='%238b93a1'/%3E%3Crect x='24' y='11' width='8' height='10' rx='2' fill='%23d92d3a'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0c0f16">
 <meta name="color-scheme" content="dark">
-<link rel="stylesheet" href="stil.css?v=e86ec1fb36">
+<link rel="stylesheet" href="stil.css?v=41cecbe7c9">
 </head>
 <body>
 <div class="rahmen">
@@ -23,9 +23,17 @@
   <button type="button" data-sport="bundesliga"><span data-text="Bundesliga">Bundesliga</span></button><button type="button" data-sport="epl"><span data-text="Premier League">Premier League</span></button><button type="button" data-sport="laliga"><span data-text="La Liga">La Liga</span></button><button type="button" data-sport="ucl"><span data-text="Champions League">Champions League</span></button><button type="button" data-sport="nfl"><span data-text="NFL">NFL</span></button><button type="button" data-sport="nba"><span data-text="NBA">NBA</span></button><button type="button" data-sport="ufc"><span data-text="UFC">UFC</span></button><button type="button" data-sport="f1"><span data-text="Formel 1">Formel 1</span></button>
 </nav>
 <div class="leiste">
-  <div class="filter" role="group" aria-label="Bundesliga auswählen">
+  <div class="filter" role="group" aria-label="Bundesliga auswählen" data-gruppe="bundesliga">
     <i class="marke" aria-hidden="true"></i>
     <button type="button" data-liga="" aria-pressed="true"><span data-text="Beide Ligen">Beide Ligen</span></button><button type="button" data-liga="bl1" aria-pressed="false"><span data-text="1. Bundesliga">1. Bundesliga</span></button><button type="button" data-liga="bl2" aria-pressed="false"><span data-text="2. Bundesliga">2. Bundesliga</span></button>
+  </div>
+  <div class="filter" role="group" aria-label="Englische Liga auswählen" data-gruppe="epl" hidden>
+    <i class="marke" aria-hidden="true"></i>
+    <button type="button" data-liga="" aria-pressed="true"><span data-text="Beide Ligen">Beide Ligen</span></button><button type="button" data-liga="epl1" aria-pressed="false"><span data-text="Premier League">Premier League</span></button><button type="button" data-liga="elc" aria-pressed="false"><span data-text="Championship">Championship</span></button>
+  </div>
+  <div class="filter" role="group" aria-label="Spanische Liga auswählen" data-gruppe="laliga" hidden>
+    <i class="marke" aria-hidden="true"></i>
+    <button type="button" data-liga="" aria-pressed="true"><span data-text="Beide Ligen">Beide Ligen</span></button><button type="button" data-liga="laliga1" aria-pressed="false"><span data-text="La Liga">La Liga</span></button><button type="button" data-liga="laliga2" aria-pressed="false"><span data-text="La Liga 2">La Liga 2</span></button>
   </div>
   <p class="stand" id="stand" role="status">Vorhersagen werden geladen.</p>
 </div>
@@ -37,8 +45,8 @@
   <p>Namen und Logos der Vereine sind Marken ihrer Inhaber und dienen hier nur zur Kennzeichnung. Diese Seite ist privat und steht in keiner Verbindung zu ihnen.</p>
 </footer>
 </div>
-<script src="logos.js?v=56b7841e58"></script>
-<script src="app.js?v=bbaef21118"></script>
+<script src="logos.js?v=360d1aa6d5"></script>
+<script src="app.js?v=d31b034ba4"></script>
 <script src="rollen.js?v=636f2e7f0f"></script>
 </body>
 </html>

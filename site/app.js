@@ -20,17 +20,29 @@ function el(name, eigenschaften, ...kinder) {
 }
 
 const SPORT = { bundesliga: "Bundesliga", epl: "Premier League", laliga: "La Liga", ucl: "Champions League", nfl: "NFL", nba: "NBA", ufc: "UFC", f1: "Formel 1" };
+// Zweite Leiste: Auswahl in der Adresse -> Liga. Ohne Auswahl sind beide Ligen zu sehen
+const LIGA = { bl1: ["bundesliga", "bl1"], bl2: ["bundesliga", "bl2"], epl1: ["epl", "epl"], elc: ["epl", "elc"], laliga1: ["laliga", "laliga"], laliga2: ["laliga", "laliga2"] };
+const NAME = { epl: "Premier League", elc: "Championship", laliga: "La Liga", laliga2: "La Liga 2" };
 const suche = new URLSearchParams(location.search).get("liga") || "";
-let sport = SPORT[suche] ? suche : "bundesliga", liga = /^bl[12]$/.test(suche) ? suche : "", offen = (location.hash.match(/^#spiel-([a-z0-9-]+)$/) || [])[1] || null;
+let sport = SPORT[suche] ? suche : LIGA[suche]?.[0] || "bundesliga", liga = LIGA[suche] ? suche : "", offen = (location.hash.match(/^#spiel-([a-z0-9-]+)$/) || [])[1] || null;
 let daten = null;
 const geladen = new Map(), verlauf = new Map();
+const dateien = (s) => s === "epl" ? ["epl", "elc"] : s === "laliga" ? ["laliga", "laliga2"] : [s];
+// Daten der Auswahl. Bei zwei Ligen werden die Spiele nach Anstoß gemischt
+function auswahl() {
+  const teile = dateien(sport).filter((d) => sport === "bundesliga" || !liga || LIGA[liga][1] === d).map((d) => geladen.get(d)).filter(Boolean);
+  if (teile.length < 2) return teile[0] || null;
+  const frueh = (k) => teile.map((t) => t[k]).filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
+  return { stand: frueh("stand"), spaeter: frueh("spaeter"), ohne_werte: teile.reduce((n, t) => n + (t.ohne_werte || 0), 0), fehler: teile.filter((t) => t.fehler).map((t) => `${t.name}: ${t.fehler}`).join("; "),
+    spiele: teile.flatMap((t) => t.spiele).sort((a, b) => Date.parse(a.anstoss) - Date.parse(b.anstoss)) };
+}
 const zwei = (s) => s.vorhersage.prozent.length === 2;
 const ausgaenge = (s) => zwei(s) ? [AUSGANG[0], AUSGANG[2]] : AUSGANG;
 const adresse = () => history.replaceState(null, "", location.pathname + (liga || sport !== "bundesliga" ? "?liga=" + (liga || sport) : "") + (offen ? "#spiel-" + offen : ""));
 
 /* ---------- Übersicht ---------- */
 function sichtbar(s) {
-  return (!liga || s.liga === liga) && Date.now() < Date.parse(s.anstoss) + 150 * MINUTE;
+  return (!liga || s.liga === LIGA[liga][1]) && Date.now() < Date.parse(s.anstoss) + 150 * MINUTE;
 }
 
 // kampf: nur bei UFC, Angaben aus der Kampfkarte
@@ -62,7 +74,7 @@ function abschnitt(titel, text, spiele) {
   for (const s of spiele) { const k = F.key.format(new Date(s.anstoss)); tage.set(k, [...(tage.get(k) || []), s]); }
   return el("section", { class: "abschnitt" }, el("h2", {}, titel), el("p", {}, text),
     [...tage.values()].map((t) => { const d = new Date(t[0].anstoss);
-      const st = sport !== "bundesliga" ? [] : [...new Set(t.map((s) => `${s.liga === "bl1" ? "1." : "2."} Liga, ${s.spieltag}. Spieltag`))].sort();
+      const st = sport !== "bundesliga" ? (dateien(sport).length > 1 && !liga ? dateien(sport).filter((l) => t.some((s) => s.liga === l)).map((l, i, a) => NAME[l] + (i < a.length - 1 ? "," : "")) : []) : [...new Set(t.map((s) => `${s.liga === "bl1" ? "1." : "2."} Liga, ${s.spieltag}. Spieltag`))].sort();
       return el("div", { class: "tag" }, el("h3", {}, `${F.wochentag.format(d)}, ${F.tag.format(d)} `, st.map((x) => el("span", {}, x + " "))), el("ul", { class: "spiele" }, t.map((s) => zeile(s)))); }));
 }
 
@@ -101,7 +113,7 @@ function ufc() {
 
 function rennen(titel, text, r) {
   return el("section", { class: "abschnitt" }, el("h2", {}, titel), el("p", {}, text),
-    el("ol", { class: "feld" }, r.fahrer.map((f) => el("li", { class: f.fahrer === r.sieger && "sieger" },
+    el("ol", { class: "feld" }, r.fahrer.map((f) => el("li", { class: f.fahrer === r.sieger && "sieger" }, logo(f.team) || el("span"),
       el("span", { class: "fahrer" }, el("b", {}, f.fahrer), el("span", {}, f.team + (f.fahrer === r.sieger ? ", hat gewonnen" : ""))),
       el("span", { class: "strich" }, el("i", { style: `width:${Math.max(.5, 100 * f.p)}%` })), el("span", { class: "wert" }, prozent(100 * f.p, "genau"))))));
 }
@@ -126,7 +138,7 @@ function logo(name, gruppe = sport === "nfl" || sport === "nba" ? sport : sport 
 
 // Die Markierungen der beiden Leisten gleiten zur Auswahl
 function markieren(gleiten = true) {
-  for (const leiste of document.querySelectorAll(".sportarten, .filter")) {
+  for (const leiste of document.querySelectorAll(".sportarten, .filter:not([hidden])")) {
     const m = leiste.querySelector(".marke"), b = leiste.querySelector("[aria-pressed=true]");
     m.classList.toggle("gleitet", gleiten && m.offsetWidth > 0);      // beim ersten Zeigen ohne Bewegung
     m.style.width = b.offsetWidth + "px"; m.style.transform = `translateX(${b.offsetLeft}px)`;
@@ -134,10 +146,9 @@ function markieren(gleiten = true) {
 }
 
 function zeichnen() {
-  const auswahl = document.querySelector(`[data-sport="${sport}"]`);
-  for (const b of document.querySelectorAll("[data-sport]")) b.setAttribute("aria-pressed", String(b === auswahl));
+  for (const b of document.querySelectorAll("[data-sport]")) b.setAttribute("aria-pressed", String(b.dataset.sport === sport));
   for (const b of document.querySelectorAll(".filter button")) b.setAttribute("aria-pressed", String(b.dataset.liga === liga));
-  document.querySelector(".filter").hidden = sport !== "bundesliga";
+  for (const f of document.querySelectorAll(".filter")) f.hidden = f.dataset.gruppe !== sport;
   markieren();
   if (!daten) return;
   const fokus = document.activeElement?.closest?.(".spiel")?.id, s = (daten.spiele || []).filter(sichtbar);
@@ -207,7 +218,7 @@ async function details(id) {
     s.ausfaelle && el("h4", {}, "Bekannte Ausfälle"),
     !s.ausfaelle ? el("p", { class: "leise", style: "margin-top:1.5rem" }, "Ausfälle werden für diese Liga nicht erfasst. In den Quoten sind bekannte Ausfälle in der Regel schon enthalten.") : s.ausfaelle.length ? el("ul", {}, s.ausfaelle.map((a) => el("li", {}, `${a.spieler} (${a.team}): ${a.grund}, gemeldet am ${F.key.format(new Date(a.datum))}` + (a.rueckkehr ? `, Rückkehr voraussichtlich ${F.key.format(new Date(a.rueckkehr))}` : "") + ". ", /^https:\/\//.test(a.quelle) && el("a", { href: a.quelle, rel: "noreferrer" }, "Quelle")))) : el("p", { class: "leise" }, "Keine Ausfälle eingetragen. Die Liste wird von Hand gepflegt und ist nicht vollständig.")].filter(Boolean));
   try {
-    if (!verlauf.has(id)) verlauf.set(id, (await hole(sport === "bundesliga" ? `daten/verlauf/${id}.json` : `daten/ligen/${sport}/${id}.json`)).punkte);
+    if (!verlauf.has(id)) verlauf.set(id, (await hole(sport === "bundesliga" ? `daten/verlauf/${id}.json` : `daten/ligen/${s.liga}/${id}.json`)).punkte);
     if (graph.isConnected) verlaufsgraph(graph, verlauf.get(id), s, namen);
   } catch { graph.replaceChildren(el("p", {}, "Der Verlauf konnte nicht geladen werden. In fünf Minuten folgt ein neuer Versuch.")); }
 }
@@ -264,23 +275,23 @@ async function hole(pfad) {
 async function laden() {
   const fuer = sport;
   try {
-    const neu = await hole(fuer === "bundesliga" ? "daten/spiele.json" : `daten/ligen/${fuer}.json`);
-    if (geladen.get(fuer)?.stand !== neu.stand) verlauf.clear();
-    geladen.set(fuer, neu);
+    const namen = dateien(fuer), neu = await Promise.allSettled(namen.map((d) => hole(d === "bundesliga" ? "daten/spiele.json" : `daten/ligen/${d}.json`)));
+    neu.forEach((n, i) => { if (n.status !== "fulfilled") return; if (geladen.get(namen[i])?.stand !== n.value.stand) verlauf.clear(); geladen.set(namen[i], n.value); });
     if (fuer !== sport) return;      // inzwischen wurde die Liga gewechselt
-    daten = neu; zeichnen();
+    daten = auswahl(); if (daten) zeichnen();
+    if (neu.some((n) => n.status !== "fulfilled")) throw new Error("unvollständig");
   } catch {
     if (fuer !== sport) return;
     document.getElementById("stand").textContent = daten ? "Aktualisierung fehlgeschlagen. Angezeigt wird der Stand " + wann(new Date(daten.stand)) + "." : "Die Vorhersagen konnten nicht geladen werden. In fünf Minuten folgt ein neuer Versuch.";
   }
 }
-document.querySelector(".filter").addEventListener("click", (e) => {
+for (const f of document.querySelectorAll(".filter")) f.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
-  liga = b.dataset.liga; adresse(); zeichnen();
+  liga = b.dataset.liga; daten = auswahl(); adresse(); zeichnen();
 });
 document.getElementById("sportarten").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b || b.dataset.sport === sport) return;
-  sport = b.dataset.sport; liga = ""; offen = null; daten = geladen.get(sport) || null; adresse();
+  sport = b.dataset.sport; liga = ""; offen = null; daten = auswahl(); adresse();
   if (!daten) { document.getElementById("inhalt").replaceChildren(); document.getElementById("stand").textContent = "Vorhersagen werden geladen."; }
   b.scrollIntoView({ block: "nearest", inline: "center" }); zeichnen(); laden();
 });
