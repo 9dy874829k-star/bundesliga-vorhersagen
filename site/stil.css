@@ -1,114 +1,141 @@
+/* Immer dunkel. Glas = Flächen, die über dem Farblicht schweben. Relief = vertiefte Rinnen und erhabene oder gedrückte Tasten. */
 @font-face { font-family: Archivo; src: url(schrift/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 :root {
-  --grund: #eef2f5; --flaeche: #fff; --tinte: #14202b; --leise: #526170; --linie: #d3dce3;
-  --heim: #1c64c8; --remis: #7f8b97; --gast: #c65a00; --hinweis: #fff4d6; --hinweis-rand: #d9b44a;
-  color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --grund: #0f171e; --flaeche: #17212b; --tinte: #e9eff4; --leise: #a3b0bc; --linie: #2c3a47;
-    --heim: #4f93e6; --remis: #8793a0; --gast: #dd7a2c; --hinweis: #33290f; --hinweis-rand: #8a6d1d; }
+  color-scheme: dark;
+  --grund: #0c0f16; --flaeche: #171b24; --tinte: #f5f5f7; --leise: #a9afbc; --linie: rgb(255 255 255 / .09);
+  --heim: #3b8eff; --remis: #8b93a1; --gast: #e8791a;
+  --glas: linear-gradient(160deg, rgb(255 255 255 / .1), rgb(255 255 255 / .04) 45%, rgb(255 255 255 / .055));
+  --kante: inset 0 1px 0 rgb(255 255 255 / .16), inset 0 0 0 1px rgb(255 255 255 / .07);
+  --schweben: 0 18px 40px -14px rgb(0 0 0 / .6), 0 2px 8px rgb(0 0 0 / .25);
+  --erhaben: -3px -3px 8px rgb(255 255 255 / .045), 4px 5px 12px rgb(0 0 0 / .5), inset 0 1px 0 rgb(255 255 255 / .13);
+  --vertieft: inset 2px 3px 6px rgb(0 0 0 / .6), inset -1px -1px 2px rgb(255 255 255 / .07);
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--grund); color: var(--tinte); font: 400 1rem/1.5 Archivo, system-ui, sans-serif; }
-a { color: inherit; text-underline-offset: .2em; }
-:focus-visible { outline: 3px solid var(--heim); outline-offset: 2px; border-radius: 4px; }
+html { -webkit-text-size-adjust: 100%; background: var(--grund); }
+body { margin: 0; min-height: 100vh; color: var(--tinte); font: 400 1.0625rem/1.47 -apple-system, BlinkMacSystemFont, Archivo, system-ui, sans-serif; letter-spacing: -.011em; -webkit-font-smoothing: antialiased; }
+/* Das Licht hinter dem Glas: Heimblau links, Gastorange rechts, wie in den Balken */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(46rem 34rem at 6% -4%, rgb(40 104 214 / .5), transparent 70%), radial-gradient(40rem 32rem at 102% 22%, rgb(196 92 20 / .32), transparent 70%), radial-gradient(52rem 38rem at 34% 108%, rgb(74 62 176 / .36), transparent 70%), var(--grund); }
+a { color: inherit; text-underline-offset: .2em; text-decoration-color: rgb(255 255 255 / .4); }
+:focus-visible { outline: 3px solid var(--heim); outline-offset: 3px; border-radius: 10px; }
 .rahmen { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
 .leise { color: var(--leise); }
 
 /* Kopf */
-.kopf { display: flex; flex-wrap: wrap; gap: .25rem 2rem; align-items: baseline; justify-content: space-between; padding: 1.5rem 0 1rem; }
-.kopf h1 { margin: 0; font-size: 1.25rem; font-weight: 700; font-stretch: 112%; letter-spacing: -.01em; }
-.kopf nav { display: flex; gap: 1.25rem; }
-.kopf nav a { padding: .6rem 0; }
-.kopf nav a[aria-current] { font-weight: 650; text-decoration: none; }
-/* Ligaleiste: feststehend oben, auf dem Handy seitlich verschiebbar */
-.sportarten { position: sticky; top: 0; z-index: 2; display: flex; gap: .25rem; overflow-x: auto; margin: 0 0 1.25rem; background: var(--grund); border-bottom: 1px solid var(--linie); scrollbar-width: thin; overscroll-behavior-x: contain; }
-.sportarten button { flex: none; min-height: 3rem; padding: 0 .85rem; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--leise); font: inherit; cursor: pointer; }
-.sportarten button:hover { color: var(--tinte); }
-.sportarten button[aria-pressed=true] { border-bottom-color: var(--heim); color: var(--tinte); font-weight: 650; }
-.sportarten button:focus-visible { outline-offset: -3px; }
+.kopf { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: center; justify-content: space-between; padding: 1.75rem 0 1.25rem; }
+.kopf h1 { margin: 0; font-size: 1.375rem; font-weight: 700; letter-spacing: -.022em; }
+.kopf nav { display: flex; gap: .35rem; }
+.kopf nav a { padding: .6rem .95rem; border-radius: 999px; color: var(--leise); text-decoration: none; font-size: .9375rem; }
+.kopf nav a:hover { color: var(--tinte); }
+.kopf nav a[aria-current] { color: var(--tinte); font-weight: 600; background: rgb(255 255 255 / .07); box-shadow: var(--erhaben); }
+
+/* Ligaleiste: schwebendes Glas mit einer erhabenen Taste, auf dem Handy seitlich verschiebbar */
+.sportarten { position: sticky; top: .75rem; z-index: 2; display: flex; gap: .2rem; overflow-x: auto; width: fit-content; max-width: 100%; margin: 0 0 1.5rem; padding: .35rem; border-radius: 999px;
+  background: rgb(34 40 54 / .62); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); box-shadow: var(--kante), var(--schweben); scrollbar-width: none; overscroll-behavior-x: contain; }
+.sportarten::-webkit-scrollbar { display: none; }
+.sportarten button, .filter button { flex: none; min-height: 2.75rem; padding: 0 1.05rem; border: 0; border-radius: 999px; background: none; color: #c3c8d2; font: inherit; font-size: .9375rem; letter-spacing: inherit; cursor: pointer; transition: color .2s, background-color .2s, box-shadow .2s; }
+.sportarten button:hover, .filter button:hover { color: var(--tinte); }
+.sportarten button[aria-pressed=true] { background: linear-gradient(180deg, #2b78e6, #1b60cc); color: #fff; font-weight: 600; text-shadow: 0 1px 1px rgb(0 0 0 / .3); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 4px 14px rgb(20 90 210 / .5), 0 1px 3px rgb(0 0 0 / .4); }
+.sportarten button:active, .filter button:active { box-shadow: var(--vertieft); }
+.sportarten button:focus-visible { outline-offset: -3px; border-radius: 999px; }
+.leiste { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+
+/* Umschalter wie auf dem iPhone: vertiefte Rinne, erhabene Auswahl */
+.filter { display: flex; gap: .15rem; margin: 0; padding: .25rem; border: 0; border-radius: 999px; background: rgb(0 0 0 / .28); box-shadow: var(--vertieft); }
 .filter[hidden] { display: none; }
-.leiste { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
-.filter { display: flex; gap: .25rem; margin: 0; padding: 0; border: 0; }
-.filter button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--linie); background: var(--flaeche); color: inherit; font: inherit; cursor: pointer; }
-.filter button:first-of-type { border-radius: 8px 0 0 8px; } .filter button:last-of-type { border-radius: 0 8px 8px 0; }
-.filter button[aria-pressed=true] { background: var(--tinte); border-color: var(--tinte); color: var(--flaeche); font-weight: 600; }
-.stand { margin: 0; font-size: .9rem; color: var(--leise); }
-.hinweis { margin: 0 0 1.5rem; padding: .75rem 1rem; background: var(--hinweis); border-left: 4px solid var(--hinweis-rand); max-width: 72ch; }
+.filter button[aria-pressed=true] { background: linear-gradient(180deg, #3d4454, #2c3240); color: var(--tinte); font-weight: 600; box-shadow: var(--erhaben); }
+.stand { margin: 0; font-size: .875rem; color: var(--leise); }
+.hinweis { margin: 0 0 1.75rem; padding: 1rem 1.2rem; max-width: 72ch; border-radius: 18px; color: #f7e3b4; background: linear-gradient(160deg, rgb(255 196 64 / .17), rgb(255 196 64 / .07)); box-shadow: inset 0 1px 0 rgb(255 230 170 / .22), inset 0 0 0 1px rgb(255 205 90 / .14), 0 10px 24px -12px rgb(0 0 0 / .5); font-size: .9375rem; }
 
 /* Abschnitte und Spieltage */
-.abschnitt { margin: 0 0 3rem; }
-.abschnitt > h2 { margin: 0; font-size: 1.75rem; line-height: 1.15; font-weight: 750; font-stretch: 118%; letter-spacing: -.015em; }
-.abschnitt > p { margin: .4rem 0 1.25rem; max-width: 62ch; color: var(--leise); }
-.tag { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0 2rem; border-top: 2px solid var(--tinte); padding: 1rem 0 2rem; }
-.tag > h3 { position: sticky; top: 4rem; align-self: start; margin: .9rem 0 0; font-size: 1.05rem; line-height: 1.25; font-weight: 700; }
-.tag > h3 span { display: block; font-weight: 400; color: var(--leise); }
-.spiele { margin: 0; padding: 0; list-style: none; }
-.spiel + .spiel { border-top: 1px solid var(--linie); }
+.abschnitt { margin: 0 0 3.5rem; }
+.abschnitt > h2 { margin: 0; font-size: 2.125rem; line-height: 1.12; font-weight: 700; letter-spacing: -.026em; text-wrap: balance; }
+.abschnitt > p { margin: .55rem 0 1.5rem; max-width: 62ch; color: var(--leise); }
+.tag { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 0 1.75rem; margin-bottom: 1.75rem; }
+.tag > h3 { position: sticky; top: 5.5rem; align-self: start; margin: 1.2rem 0 0; font-size: 1.0625rem; line-height: 1.3; font-weight: 600; }
+.tag > h3 span { display: block; font-size: .875rem; font-weight: 400; color: var(--leise); }
+.spiele, .feld { margin: 0; padding: 0; list-style: none; border-radius: 26px; background: var(--glas); box-shadow: var(--kante), var(--schweben); }
+.spiel { padding: 0 1.4rem; }
+.spiel + .spiel { position: relative; }
+.spiel + .spiel::before { content: ""; position: absolute; left: 1.4rem; right: 1.4rem; top: 0; height: 1px; background: var(--linie); }
 
-/* Ein Spiel: der Balken ist das Feld */
-.zeile { display: block; width: 100%; padding: .9rem 0 1rem; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.paarung { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1rem; align-items: baseline; font-size: 1.15rem; font-weight: 650; }
+/* Ein Spiel: der Balken liegt wie eine Lichtleiste in einer Rinne */
+.zeile { display: block; width: 100%; padding: 1.15rem 0 1.2rem; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.paarung { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1rem; align-items: baseline; font-size: 1.125rem; font-weight: 600; letter-spacing: -.017em; }
 .paarung > :last-child { text-align: right; }
-.paarung .zeit { font-size: .9rem; font-weight: 400; color: var(--leise); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.werte { position: relative; display: flex; justify-content: space-between; margin: .15rem 0 .3rem; font-size: 1.5rem; line-height: 1.3; font-weight: 500; font-stretch: 88%; font-variant-numeric: tabular-nums; }
-.werte .mitte { position: absolute; transform: translateX(-50%); color: var(--leise); }
-.balken { display: flex; gap: 2px; height: 16px; }
-.balken i { display: block; min-width: 2px; border-radius: 4px; }
-.balken i:nth-child(1) { background: var(--heim); } .balken i:nth-child(2) { background: var(--remis); } .balken i:nth-child(3) { background: var(--gast); }
-.ungefaehr .balken { height: 6px; } .ungefaehr .werte { font-size: 1.25rem; }
-.zeile:hover .balken { filter: brightness(1.08); }
-.fuss { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1.5rem; margin-top: .55rem; font-size: .875rem; color: var(--leise); }
-.stufe { display: inline-flex; align-items: center; gap: .45rem; }
-.stufe b { display: inline-flex; gap: 2px; } .stufe b i { width: 5px; height: 11px; border-radius: 1px; border: 1px solid var(--leise); } .stufe b i.an { background: var(--leise); }
-.oeffnen { text-decoration: underline; text-underline-offset: .2em; }
+.paarung .zeit { font-size: .875rem; font-weight: 400; color: var(--leise); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.werte { position: relative; display: flex; justify-content: space-between; margin: .1rem 0 .4rem; font-size: 1.625rem; line-height: 1.3; font-weight: 600; letter-spacing: -.024em; font-variant-numeric: tabular-nums; }
+.werte .mitte { position: absolute; left: clamp(6.8em, var(--x), 100% - 6.8em); white-space: nowrap; transform: translateX(-50%); color: var(--leise); font-weight: 500; }
+.balken { display: flex; gap: 2px; height: 20px; padding: 4px; border-radius: 999px; background: rgb(0 0 0 / .36); box-shadow: var(--vertieft); }
+.balken i { display: block; min-width: 3px; border-radius: 3px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), inset 0 -2px 3px rgb(0 0 0 / .22); }
+.balken i:first-child { border-radius: 999px 3px 3px 999px; } .balken i:last-child { border-radius: 3px 999px 999px 3px; }
+.ungefaehr .balken { height: 14px; } .ungefaehr .werte { font-size: 1.3125rem; }
+.zeile:hover .balken i { filter: brightness(1.12); }
+.zeile:focus-visible { outline-offset: 0; border-radius: 18px; }
+.fuss { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .3rem 1.25rem; margin-top: .7rem; font-size: .8125rem; color: var(--leise); }
+.stufe { display: inline-flex; align-items: center; gap: .5rem; }
+.stufe b { display: inline-flex; gap: 3px; } .stufe b i { width: 6px; height: 12px; border-radius: 3px; background: rgb(0 0 0 / .4); box-shadow: inset 1px 1px 2px rgb(0 0 0 / .6), 0 0 0 1px rgb(255 255 255 / .16); } .stufe b i.an { background: #d5dae4; box-shadow: none; }
+.oeffnen { padding: .3rem .8rem; border-radius: 999px; background: rgb(255 255 255 / .07); box-shadow: var(--erhaben); color: var(--tinte); }
+.zeile:active .oeffnen, .zeile[aria-expanded=true] .oeffnen { background: rgb(0 0 0 / .25); box-shadow: var(--vertieft); }
 .endwert { color: var(--tinte); font-weight: 600; }
 
 /* Formel 1: ein Balken je Fahrer */
-.feld { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--tinte); }
-.feld li { display: grid; grid-template-columns: 15rem minmax(0, 1fr) 4.5rem; gap: 1rem; align-items: center; padding: .55rem 0; border-bottom: 1px solid var(--linie); }
-.fahrer b { display: block; font-weight: 650; } .fahrer span { font-size: .875rem; color: var(--leise); }
-.strich i { display: block; height: 12px; border-radius: 4px; background: var(--remis); } .sieger .strich i { background: var(--heim); }
-.wert { text-align: right; font-size: 1.15rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.feld { padding: .5rem 1.4rem; }
+.feld li { display: grid; grid-template-columns: 14rem minmax(0, 1fr) 4.5rem; gap: 1rem; align-items: center; padding: .65rem 0; }
+.feld li + li { border-top: 1px solid var(--linie); }
+.fahrer b { display: block; font-weight: 600; } .fahrer span { font-size: .8125rem; color: var(--leise); }
+.strich { display: block; padding: 4px; border-radius: 999px; background: rgb(0 0 0 / .36); box-shadow: var(--vertieft); }
+.strich i { display: block; height: 10px; min-width: 6px; border-radius: 999px; background: var(--remis); box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), inset 0 -2px 3px rgb(0 0 0 / .22); } .sieger .strich i { background: var(--heim); }
+.wert { text-align: right; font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* Aufgeklappt */
-.details { padding: .5rem 0 2rem; }
-.details h4 { margin: 2rem 0 .5rem; font-size: 1.05rem; font-weight: 700; }
+.details { padding: .25rem 0 1.75rem; }
+.details h4 { margin: 2rem 0 .6rem; font-size: 1.0625rem; font-weight: 600; letter-spacing: -.017em; }
 .details h4:first-child { margin-top: .5rem; }
-.details p, .details ul { max-width: 68ch; margin: 0 0 .75rem; } .details ul { padding-left: 1.2rem; } .details li + li { margin-top: .3rem; }
+.details p, .details ul { max-width: 68ch; margin: 0 0 .75rem; font-size: .9688rem; } .details ul { padding-left: 1.2rem; } .details li + li { margin-top: .35rem; } .details li::marker { color: var(--leise); }
 .zwei { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; margin-top: 1.25rem; }
-.graph { position: relative; background: var(--flaeche); border-radius: 10px; padding: 1rem 1rem .75rem; }
+.graph { position: relative; padding: 1.1rem 1.1rem .85rem; border-radius: 20px; background: rgb(8 10 16 / .5); box-shadow: var(--vertieft); }
 .graph svg { display: block; width: 100%; height: auto; touch-action: pan-y; cursor: crosshair; }
-.legende { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: .1rem 1.75rem; align-items: end; margin: 0 0 .75rem; font-size: .9rem; }
-.legende div { display: grid; } .legende dt { display: flex; align-items: center; gap: .45rem; color: var(--leise); } .legende dt::before { content: ""; width: 16px; height: 3px; border-radius: 2px; background: var(--f); }
-.legende dd { margin: 0; font-size: 1.2rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.ablesung { margin: 0 0 .5rem !important; font-size: .9rem; min-height: 1.5em; }
-.gitter { stroke: var(--linie); stroke-width: 1; } .achse { fill: var(--leise); font-size: 12px; font-variant-numeric: tabular-nums; }
+.legende { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: .1rem 1.75rem; align-items: end; margin: 0 0 .75rem; font-size: .875rem; }
+.legende div { display: grid; } .legende dt { display: flex; align-items: center; gap: .45rem; color: var(--leise); } .legende dt::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--f); box-shadow: inset 0 1px 0 rgb(255 255 255 / .4); }
+.legende dd { margin: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ablesung { margin: 0 0 .5rem !important; font-size: .875rem !important; min-height: 1.5em; }
+.gitter { stroke: rgb(255 255 255 / .1); stroke-width: 1; } .achse { fill: var(--leise); font-size: 12px; font-variant-numeric: tabular-nums; }
 .faden { stroke: var(--leise); stroke-width: 1; }
-table { width: 100%; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums; }
-th, td { padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--linie); text-align: right; font-weight: 400; vertical-align: top; }
+table { width: 100%; border-collapse: collapse; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+th, td { padding: .6rem .75rem .6rem 0; border-bottom: 1px solid var(--linie); text-align: right; font-weight: 400; vertical-align: top; }
+tbody tr:last-child > * { border-bottom: 0; }
 th:first-child, td:first-child { text-align: left; } th:last-child, td:last-child { padding-right: 0; }
-thead th { color: var(--leise); font-size: .875rem; } tbody th { font-weight: 500; } tr.haupt > * { font-weight: 700; }
+thead th { color: var(--leise); font-size: .8125rem; } tbody th { font-weight: 500; } tr.haupt > * { font-weight: 700; }
 .rollen { overflow-x: auto; } .graph .rollen { max-height: 20rem; overflow-y: auto; }
-.form { display: inline-flex; gap: 3px; } .form span { width: 1.45em; text-align: center; border: 1px solid var(--linie); border-radius: 3px; font-size: .85em; }
-summary { cursor: pointer; padding: .6rem 0; font-size: .9rem; }
-.seitenfuss { border-top: 1px solid var(--linie); padding-top: 1.25rem; font-size: .9rem; color: var(--leise); } .seitenfuss p { max-width: 72ch; margin: 0 0 .6rem; }
+.form { display: inline-flex; gap: 4px; } .form span { width: 1.65em; text-align: center; border-radius: 6px; font-size: .8125em; line-height: 1.65; background: rgb(255 255 255 / .08); box-shadow: inset 0 1px 0 rgb(255 255 255 / .14); }
+summary { cursor: pointer; padding: .7rem 0; font-size: .875rem; }
+.seitenfuss { padding: 1.5rem .25rem 0; font-size: .8125rem; color: var(--leise); } .seitenfuss p { max-width: 80ch; margin: 0 0 .6rem; }
 
 /* Info-Seite */
-.text { max-width: 44rem; } .text h2 { margin: 2.75rem 0 .6rem; font-size: 1.45rem; line-height: 1.2; font-weight: 750; font-stretch: 114%; } .text h2:first-child { margin-top: 1rem; }
-.text p, .text ol, .text ul { margin: 0 0 .9rem; } .text .rollen { margin-bottom: .9rem; } .text h3 { margin: 1.75rem 0 .4rem; font-size: 1.05rem; } .text ol, .text ul { padding-left: 1.3rem; } .text li + li { margin-top: .4rem; }
+.text { max-width: 48rem; margin: .5rem auto 0; padding: 1.5rem 2.25rem 2rem; border-radius: 30px; background: var(--glas); box-shadow: var(--kante), var(--schweben); }
+.text h2 { margin: 3rem 0 .6rem; font-size: 1.625rem; line-height: 1.18; font-weight: 700; letter-spacing: -.022em; } .text h2:first-child { margin-top: .75rem; }
+.text p, .text ol, .text ul { margin: 0 0 .9rem; } .text .rollen { margin-bottom: 1rem; padding: .25rem 1.1rem; border-radius: 18px; background: rgb(8 10 16 / .42); box-shadow: var(--vertieft); }
+.text h3 { margin: 1.9rem 0 .5rem; font-size: 1.0625rem; font-weight: 600; } .text ol, .text ul { padding-left: 1.3rem; } .text li + li { margin-top: .4rem; } .text li::marker { color: var(--leise); }
 
 @media (max-width: 46rem) {
   .rahmen { padding: 0 1rem 3rem; }
-  .tag { display: block; padding-top: .25rem; } .tag > h3 { position: static; margin: .75rem 0 .25rem; } .tag > h3 span { display: inline; }
-  .abschnitt > h2 { font-size: 1.5rem; }
-  .paarung { font-size: 1.05rem; gap: .5rem; }
+  .kopf { padding: 1.25rem 0 1rem; } .kopf nav { margin-left: -.35rem; }
+  .sportarten { margin: 0 -.5rem 1.25rem; max-width: calc(100% + 1rem); } .sportarten button { padding: 0 .95rem; }
+  .tag { display: block; margin-bottom: 1.5rem; } .tag > h3 { position: static; margin: 0 0 .6rem .4rem; } .tag > h3 span { display: inline; }
+  .abschnitt > h2 { font-size: 1.75rem; }
+  .spiele, .feld { border-radius: 22px; } .spiel { padding: 0 1rem; } .spiel + .spiel::before { left: 1rem; right: 1rem; } .feld { padding: .4rem 1rem; }
+  .feld li { grid-template-columns: minmax(0, 1fr) auto; gap: .4rem 1rem; } .feld .strich { grid-column: 1 / -1; grid-row: 2; }
+  .paarung { font-size: 1.0625rem; gap: .5rem; } .werte { font-size: 1.375rem; } .ungefaehr .werte { font-size: 1.1875rem; }
+  .fuss > :nth-child(2) { order: 3; flex-basis: 100%; }
   .zwei { grid-template-columns: minmax(0, 1fr); }
-  .legende { gap: .1rem 1rem; } .graph { margin: 0 -.5rem; padding: .9rem .75rem .5rem; }
+  .legende { gap: .1rem 1rem; } .graph { margin: 0 -.4rem; padding: .95rem .75rem .6rem; }
   th, td { padding-right: .5rem; }
-  .sportarten { margin: 0 -1rem 1rem; padding: 0 .5rem; }
-  .feld li { grid-template-columns: minmax(0, 1fr) auto; gap: .3rem 1rem; } .feld .strich { grid-column: 1 / -1; grid-row: 2; }
-  .filter { width: 100%; } .filter button { flex: 1; padding: 0 .25rem; }
+  .filter { width: 100%; } .filter button { flex: 1; padding: 0 .2rem; font-size: .875rem; }
+  .text { padding: 1rem 1.15rem 1.5rem; border-radius: 24px; } .text .rollen { padding: .2rem .8rem; }
 }
-@media (forced-colors: active) { .balken i { forced-color-adjust: none; } }
+@media (max-width: 23rem) { .werte { font-size: 1.1875rem; } .ungefaehr .werte { font-size: 1.0625rem; } .paarung { font-size: .9688rem; overflow-wrap: anywhere; } }
+@media (prefers-reduced-transparency: reduce) { .sportarten { background: #222836; -webkit-backdrop-filter: none; backdrop-filter: none; } .spiele, .feld, .text { background: var(--flaeche); } body::before { background: var(--grund); } }
+@media (prefers-contrast: more) { :root { --leise: #d0d4dd; --linie: rgb(255 255 255 / .35); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (forced-colors: active) { .balken i, .strich i { forced-color-adjust: none; } .sportarten button[aria-pressed=true], .filter button[aria-pressed=true] { outline: 2px solid; outline-offset: -4px; } }

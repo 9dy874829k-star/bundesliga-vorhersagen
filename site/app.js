@@ -43,7 +43,7 @@ function zeile(s) {
     el("button", { type: "button", class: "zeile", "aria-expanded": String(auf), "aria-controls": "details-" + s.id, onclick: () => umschalten(s.id),
       "aria-label": `${s.heim.name} gegen ${s.gast.name}, ${wann(d)}. ${ansage}. Sicherheit ${s.sicherheit.stufe}. ${stand}. Verlauf und Details` },
       el("span", { class: "paarung" }, el("span", { title: s.heim.name }, s.heim.kurz), el("span", { class: "zeit" }, laeuft ? "läuft seit " + F.uhr.format(d) : F.uhr.format(d) + " Uhr"), el("span", { title: s.gast.name }, s.gast.kurz)),
-      el("span", { class: "werte" }, el("span", {}, prozent(p[0], v.art)), !paarweise && el("span", { class: "mitte", style: `left:${mitte}%`, title: "Unentschieden" }, prozent(p[1], v.art)), el("span", {}, prozent(p.at(-1), v.art))),
+      el("span", { class: "werte" }, el("span", {}, prozent(p[0], v.art)), !paarweise && el("span", { class: "mitte", style: `--x:${mitte}%`, title: "Unentschieden" }, prozent(p[1], v.art)), el("span", {}, prozent(p.at(-1), v.art))),
       el("span", { class: "balken" }, p.map((x, k) => el("i", { style: `flex:${x} 0 0;background:var(${ausgaenge(s)[k][1]})` }))),
       el("span", { class: "fuss" },
         el("span", { class: "stufe" }, el("b", {}, stufen.map((_, i) => el("i", { class: i <= n && "an" }))), "Sicherheit " + s.sicherheit.stufe),
