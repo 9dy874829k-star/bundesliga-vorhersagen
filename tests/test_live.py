@@ -96,3 +96,8 @@ def test_schritt_fragt_nur_die_faelligen_ligen_ab():
     t = [{"id": "nba-" + "a" * 12, "anstoss": vor(30)}, {"id": "epl-" + "a" * 12, "anstoss": vor(30)}]; q = Q(([roh("a", "H", "G", (0, 1))], 440))
     z = live.schritt({}, t, q, J, {"epl"})
     assert q.abrufe == [("epl", None)] and z["verbraucht"] == 1
+
+
+def test_neu_beendete_spiele_werden_genau_einmal_erkannt():
+    a = {"nfl-1": {"ende": False}, "nfl-2": {"ende": True}}; b = {"nfl-1": {"ende": True}, "nfl-2": {"ende": True}, "nba-3": {"ende": True}, "epl-4": {"ende": False}}
+    assert live.neu_beendet(a, b) == ["nba-3", "nfl-1"] and live.neu_beendet(b, b) == []

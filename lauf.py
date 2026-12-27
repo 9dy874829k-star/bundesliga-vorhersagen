@@ -69,7 +69,7 @@ def startelf(q, jetzt, ausfaelle, alles):
 
 
 def main():
-    p = argparse.ArgumentParser(); p.add_argument("--alles", action="store_true"); p.add_argument("--pruefe-quoten", action="store_true"); a = p.parse_args()
+    p = argparse.ArgumentParser(); p.add_argument("--alles", action="store_true"); p.add_argument("--pruefe-quoten", action="store_true"); p.add_argument("--bilanz", action="store_true"); a = p.parse_args()
     q, jetzt = Quellen(), dt.datetime.now(BERLIN)
     try:
         if a.pruefe_quoten:
@@ -99,7 +99,7 @@ def main():
             print("Hinweis: Startelf nicht aktualisiert:", type(f).__name__, f, file=sys.stderr)
         try:
             f = HIER / "zustand/bilanz.json"
-            if e or mehr or not f.exists() or bilanz.faellig(jetzt, json.loads(f.read_text(encoding="utf-8"))):
+            if e or mehr or a.bilanz or not f.exists() or bilanz.faellig(jetzt, json.loads(f.read_text(encoding="utf-8"))):
                 bl, w = laden(HIER), weitere.laden(HIER); rest = live.restcredits({}, jetzt)
                 b = bilanz.aktualisiere(HIER, bl, w, jetzt, lambda n: KURZ[n][0], weitere.kurz, q, ligen.credits_erlaubt(rest, offene_endwerte(bl.get("spielplan", []), jetzt))); mehr = True
                 print(f"Trefferbilanz: {len(b['fertig'])} gewertet, {len(b['offen'])} offen")

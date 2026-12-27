@@ -90,8 +90,8 @@ def test_ufc_sieger_kommt_aus_der_kampfkarte():
     assert bilanz.nachfragen(z, q, J, False) == {} and len(q.abrufe) == 1      # höchstens einmal am Tag
 
 
-def test_faellig_sobald_ein_offenes_spiel_vorbei_sein_kann_hoechstens_stuendlich():
+def test_faellig_sobald_ein_offenes_spiel_vorbei_sein_kann():
     f = bilanz.faellig
     assert not f(J, {}) and not f(J, {"offen": offen("nfl-1", 1)}) and f(J, {"offen": offen("nfl-1", 4)})
-    assert not f(J, {"offen": offen("nfl-1", 4), "geprueft": iso(-.5)}) and f(J, {"offen": offen("nfl-1", 4), "geprueft": iso(-1.1)})
+    assert not f(J, {"offen": offen("nfl-1", 4), "geprueft": iso(-.2)}) and f(J, {"offen": offen("nfl-1", 4), "geprueft": iso(-.5)})
     assert not f(J, {"offen": offen("nfl-1", 60), "geprueft": iso(-3)}) and f(J, {"offen": offen("nfl-1", 60), "geprueft": iso(-9)})      # alte nur noch dreimal am Tag

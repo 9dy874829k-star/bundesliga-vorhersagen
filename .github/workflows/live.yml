@@ -16,6 +16,7 @@ jobs:
     timeout-minutes: 340
     permissions:
       contents: write
+      actions: write               # stößt nach Spielende die Trefferbilanz an
     steps:
       - uses: actions/checkout@v7
         with:
@@ -36,4 +37,5 @@ jobs:
       - name: Spielstände abfragen, solange gespielt wird
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 -u -m betrieb.live "$RUNNER_TEMP/live"

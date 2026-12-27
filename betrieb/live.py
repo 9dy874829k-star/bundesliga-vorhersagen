@@ -106,6 +106,24 @@ def schritt(z, termine, quelle, jetzt, nur=None):
     return z
 
 
+def neu_beendet(alt, neu):
+    return sorted(i for i, s in neu.items() if s["ende"] and not alt.get(i, {}).get("ende"))
+
+
+def stosse_bilanz_an():
+    """Startet den Vorhersagelauf nur für die Trefferbilanz. Klappt das nicht, holt es der nächste geplante Lauf nach."""
+    import urllib.request
+    repo, schluessel = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
+    if not (repo and schluessel):
+        return
+    a = urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/workflows/vorhersagen.yml/dispatches", method="POST", data=json.dumps({"ref": "main", "inputs": {"alles": "false", "bilanz": "true"}}).encode(),
+                               headers={"Authorization": f"Bearer {schluessel}", "Accept": "application/vnd.github+json", "User-Agent": "SportForecast/1.0"})
+    try:
+        urllib.request.urlopen(a, timeout=30).close(); print("Trefferbilanz angestoßen", flush=True)
+    except OSError as f:
+        print("Hinweis: Trefferbilanz nicht angestoßen:", getattr(f, "code", type(f).__name__), flush=True)
+
+
 class Quelle:
     def __init__(self, schluessel): self.schluessel = schluessel
 
@@ -165,7 +183,8 @@ def main():
             print("Das Monatskontingent lässt heute keine Spielstände zu, Restcredits", restcredits(z, jetzt)); break
         faellig = {l for l, a in abstand.items() if l not in zuletzt or jetzt - zuletzt[l] >= dt.timedelta(minutes=a, seconds=-5)}
         if faellig:
-            z = {**schritt(z, termine, q, jetzt, faellig), **kopf}; zuletzt |= {l: jetzt for l in faellig}; veroeffentliche(ordner, z)
+            vorher = z.get("spiele", {}); z = {**schritt(z, termine, q, jetzt, faellig), **kopf}; zuletzt |= {l: jetzt for l in faellig}; veroeffentliche(ordner, z)
+            if neu_beendet(vorher, z["spiele"]): stosse_bilanz_an()
             print(jetzt.strftime("%H:%M"), "abgefragt:", ", ".join(sorted(faellig)), "Restcredits", z.get("rest"), "Takt", abstand, z["fehler"] or "", flush=True)
         warte = min((zuletzt[l] + dt.timedelta(minutes=a) - dt.datetime.now(UTC)).total_seconds() for l, a in abstand.items() if l in zuletzt)
         time.sleep(max(5, min(warte, 180)))      # spätestens nach drei Minuten schauen, ob ein weiteres Spiel begonnen hat

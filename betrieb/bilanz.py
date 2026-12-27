@@ -88,10 +88,10 @@ def _zeile(x):
 
 
 def faellig(jetzt, z):
-    """Kann ein offenes Spiel beendet sein? Bis 24 Stunden nach Beginn stündlich prüfen, danach alle acht Stunden."""
+    """Kann ein offenes Spiel beendet sein? Bis 24 Stunden nach Beginn bei jedem geplanten Lauf prüfen, danach alle acht Stunden."""
     alter = [(jetzt - zeit(x["anstoss"])).total_seconds() / 3600 for x in z.get("offen", {}).values()]
     alter = [a for a in alter if a >= 2]
-    return bool(alter) and ("geprueft" not in z or jetzt - zeit(z["geprueft"]) >= dt.timedelta(hours=1 if min(alter) < 24 else 8))
+    return bool(alter) and ("geprueft" not in z or jetzt - zeit(z["geprueft"]) >= dt.timedelta(hours=.4 if min(alter) < 24 else 8))
 
 
 def aktualisiere(wurzel, bundesliga, weitere, jetzt, kurz_bl, kurz, quellen=None, credits_frei=False):

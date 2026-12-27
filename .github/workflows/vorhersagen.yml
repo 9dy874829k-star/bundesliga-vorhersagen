@@ -14,6 +14,10 @@ on:
         description: Alles neu berechnen (verbraucht Quotenabrufe), sonst nur Fälliges
         type: boolean
         default: true
+      bilanz:
+        description: Trefferbilanz sofort auswerten (startet der Live-Lauf nach Spielende selbst)
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:                       # nie zwei Läufe gleichzeitig
@@ -38,7 +42,8 @@ jobs:
         if: steps.pruefung.outputs.faellig == 'true' || github.event_name == 'workflow_dispatch'
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          ALLES: ${{ inputs.alles && '--alles' || '' }}
+          GITHUB_TOKEN: ${{ github.token }}      # nur zum Lesen der Live-Stände
+          ALLES: ${{ inputs.alles && '--alles' || '' }} ${{ inputs.bilanz && '--bilanz' || '' }}
         run: bash .github/skripte/lauf.sh $ALLES
       # GitHub startet geplante Läufe oft nur alle 30 bis 65 Minuten. Steht bald ein Anpfiff an, wartet dieser Lauf auf das Endwert-Fenster.
       - name: Auf das nächste Endwert-Fenster warten

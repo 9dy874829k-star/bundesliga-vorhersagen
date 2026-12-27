@@ -144,7 +144,14 @@ class Quellen:
         return self._odds(f"{WEITERE[liga]['sport']}/scores?daysFrom=3")
 
     def live_staende(self):
-        return self._json("https://raw.githubusercontent.com/9dy874829k-star/bundesliga-vorhersagen/live/live.json", "Live-Stände")[0].get("spiele", {})
+        """Auf GitHub über die Schnittstelle, denn die einfache Datei hängt bis zu fünf Minuten nach."""
+        repo, k = "9dy874829k-star/bundesliga-vorhersagen", os.environ.get("GITHUB_TOKEN")
+        if k:
+            try:
+                return self._json(f"https://api.github.com/repos/{repo}/contents/live.json?ref=live", "Live-Stände", {"Authorization": f"Bearer {k}", "Accept": "application/vnd.github.raw+json"})[0].get("spiele", {})
+            except QuellenFehler:
+                pass
+        return self._json(f"https://raw.githubusercontent.com/{repo}/live/live.json", "Live-Stände")[0].get("spiele", {})
 
     def _wikipedia(self, titel):
         """Inhalt mehrerer Seiten mit einem Abruf, als {angefragter Titel: Wikitext}."""
