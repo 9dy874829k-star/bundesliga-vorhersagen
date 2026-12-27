@@ -88,9 +88,17 @@ function formel1() {
   return teile;
 }
 
+// Die Markierung der Ligaleiste gleitet zur gewählten Liga
+function markieren(gleiten = true) {
+  const m = document.getElementById("marke"), b = document.querySelector(`[data-sport="${sport}"]`);
+  m.classList.toggle("gleitet", gleiten);
+  m.style.width = b.offsetWidth + "px"; m.style.transform = `translateX(${b.offsetLeft}px)`;
+}
+
 function zeichnen() {
   const auswahl = document.querySelector(`[data-sport="${sport}"]`);
   for (const b of document.querySelectorAll("[data-sport]")) b.setAttribute("aria-pressed", String(b === auswahl));
+  markieren(document.getElementById("marke").offsetWidth > 0);
   document.querySelector(".filter").hidden = sport !== "bundesliga";
   if (!daten) return;
   const fokus = document.activeElement?.closest?.(".spiel")?.id, s = (daten.spiele || []).filter(sichtbar);
@@ -238,27 +246,9 @@ document.getElementById("sportarten").addEventListener("click", (e) => {
   if (!daten) { document.getElementById("inhalt").replaceChildren(); document.getElementById("stand").textContent = "Vorhersagen werden geladen."; }
   b.scrollIntoView({ block: "nearest", inline: "center" }); zeichnen(); laden();
 });
-// Magnet-Effekt der Ligaleiste, nur mit Maus oder Stift
-{
-  const leiste = document.getElementById("sportarten"), tasten = [...leiste.querySelectorAll("button")], ruhig = matchMedia("(prefers-reduced-motion: reduce)");
-  const REICHWEITE = 70, WEG = 5;      // Pixel: Abstand zum Tastenrand, ab dem der Magnet greift, und größte Verschiebung
-  const lage = (b) => { const r = leiste.getBoundingClientRect(); return { x: r.left + b.offsetLeft - leiste.scrollLeft, y: r.top + b.offsetTop, w: b.offsetWidth, h: b.offsetHeight }; };      // ohne die eigene Verschiebung, sonst zittert die Taste
-  const grenze = (v) => Math.max(-1, Math.min(1, v));
-  const los = () => { leiste.classList.remove("magnet"); for (const b of tasten) for (const n of ["--mx", "--my", "--nah"]) b.style.removeProperty(n); };
-  leiste.addEventListener("pointermove", (e) => {
-    if (e.pointerType === "touch" || ruhig.matches) return;
-    leiste.classList.add("magnet");
-    for (const b of tasten) {
-      const r = lage(b), dx = e.clientX - r.x - r.w / 2, dy = e.clientY - r.y - r.h / 2, rand = Math.max(0, Math.abs(dx) - r.w / 2), zug = Math.max(0, 1 - rand / REICHWEITE);
-      b.style.setProperty("--mx", (WEG * zug * grenze(dx / (r.w / 2))).toFixed(2) + "px");
-      b.style.setProperty("--my", (WEG * zug * grenze(dy / (r.h / 2))).toFixed(2) + "px");
-      b.style.setProperty("--nah", rand ? 0 : 1);
-    }
-  });
-  leiste.addEventListener("pointerleave", los);
-}
 let breite = innerWidth;
-addEventListener("resize", () => { if (innerWidth !== breite) { breite = innerWidth; if (offen) details(offen); } });
+new ResizeObserver(() => markieren(false)).observe(document.getElementById("sportarten").querySelector("button"));      // andere Schriftgröße oder nachgeladene Schrift
+addEventListener("resize", () => { markieren(false); if (innerWidth !== breite) { breite = innerWidth; if (offen) details(offen); } });
 zeichnen();
 document.querySelector(`[data-sport="${sport}"]`).scrollIntoView({ block: "nearest", inline: "center" });
 laden().then(() => { if (offen) document.getElementById("spiel-" + offen)?.scrollIntoView(); });

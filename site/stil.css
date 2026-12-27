@@ -35,13 +35,12 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-color: rgb(255 
 .sportarten::-webkit-scrollbar { display: none; }
 .sportarten button, .filter button { flex: none; min-height: 2.75rem; padding: 0 1.05rem; border: 0; border-radius: 999px; background: none; color: #c3c8d2; font: inherit; font-size: .9375rem; letter-spacing: inherit; cursor: pointer; transition: color .2s, background-color .2s, box-shadow .2s; }
 .sportarten button:hover, .filter button:hover { color: var(--tinte); }
-.sportarten button[aria-pressed=true] { background: linear-gradient(180deg, rgb(255 255 255 / .27), rgb(255 255 255 / .13)); color: #fff; font-weight: 600; box-shadow: inset 0 1px 0 rgb(255 255 255 / .38), inset 0 0 0 1px rgb(255 255 255 / .08), 0 4px 14px rgb(0 0 0 / .45); }
-/* Magnet-Effekt: Tasten rücken zur Maus, die Schrift etwas weiter als die Taste. app.js setzt --mx, --my und --nah. */
-.sportarten button { position: relative; transform: translate(var(--mx, 0), var(--my, 0)); transition: color .2s, background-color .2s, box-shadow .2s, transform .55s cubic-bezier(.2, 1.7, .4, 1); }
-.sportarten button span { display: block; transform: translate(var(--mx, 0), calc(var(--my, 0) * .6)); transition: transform .55s cubic-bezier(.2, 1.7, .4, 1); pointer-events: none; }
-.sportarten.magnet button, .sportarten.magnet button span { transition-duration: .2s, .2s, .2s, .12s; transition-timing-function: ease-out; }
-.sportarten.magnet button span { transition-duration: .12s; }
-.sportarten button::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgb(255 255 255 / .13); box-shadow: inset 0 1px 0 rgb(255 255 255 / .2); opacity: var(--nah, 0); transition: opacity .2s; pointer-events: none; }
+.sportarten button { position: relative; }
+.sportarten button[aria-pressed=true] { color: #fff; font-weight: 600; }
+/* Fett reserviert seinen Platz schon vorher, damit beim Wechsel nichts springt */
+.sportarten button span { display: grid; } .sportarten button span::after { content: attr(data-text); height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }
+.marke { position: absolute; left: 0; top: .35rem; bottom: .35rem; width: 0; border-radius: 999px; background: linear-gradient(180deg, rgb(255 255 255 / .27), rgb(255 255 255 / .13)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .38), inset 0 0 0 1px rgb(255 255 255 / .08), 0 4px 14px rgb(0 0 0 / .45); pointer-events: none; }
+.marke.gleitet { transition: transform .45s cubic-bezier(.3, 1.25, .4, 1), width .45s cubic-bezier(.3, 1.25, .4, 1); }
 .sportarten button:active, .filter button:active { box-shadow: var(--vertieft); }
 .sportarten button:focus-visible { outline-offset: -3px; border-radius: 999px; }
 .leiste { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
@@ -143,5 +142,5 @@ summary { cursor: pointer; padding: .7rem 0; font-size: .875rem; }
 @media (max-width: 23rem) { .werte { font-size: 1.1875rem; } .ungefaehr .werte { font-size: 1.0625rem; } .paarung { font-size: .9688rem; overflow-wrap: anywhere; } }
 @media (prefers-reduced-transparency: reduce) { .sportarten { background: #222836; -webkit-backdrop-filter: none; backdrop-filter: none; } .spiele, .feld, .text { background: var(--flaeche); } body::before { background: var(--grund); } }
 @media (prefers-contrast: more) { :root { --leise: #d0d4dd; --linie: rgb(255 255 255 / .35); } }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .sportarten button, .sportarten button span { transform: none; } }
-@media (forced-colors: active) { .balken i, .strich i { forced-color-adjust: none; } .sportarten button[aria-pressed=true], .filter button[aria-pressed=true] { outline: 2px solid; outline-offset: -4px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (forced-colors: active) { .marke { display: none; } .balken i, .strich i { forced-color-adjust: none; } .sportarten button[aria-pressed=true], .filter button[aria-pressed=true] { outline: 2px solid; outline-offset: -4px; } }
