@@ -211,16 +211,6 @@
 "tipp": 0,
 "p": 0.72442
 },
-"nba-1d08c42d1c7e": {
-"id": "nba-1d08c42d1c7e",
-"liga": "nba",
-"heim": "Rockets",
-"gast": "Thunder",
-"anstoss": "2026-12-27T21:40+01:00",
-"zeit": "2026-12-27T19:59+01:00",
-"tipp": 0,
-"p": 0.91126
-},
 "nba-0bc6f06ce733": {
 "id": "nba-0bc6f06ce733",
 "liga": "nba",
@@ -397,9 +387,25 @@
 20,
 22
 ]
+},
+{
+"id": "nba-1d08c42d1c7e",
+"liga": "nba",
+"heim": "Rockets",
+"gast": "Thunder",
+"anstoss": "2026-12-27T21:40+01:00",
+"zeit": "2026-12-27T19:59+01:00",
+"tipp": 0,
+"p": 0.91126,
+"y": 1,
+"richtig": false,
+"stand": [
+102,
+119
+]
 }
 ],
 "ohne": [],
 "abrufe": {},
-"geprueft": "2026-12-28T00:08+01:00"
+"geprueft": "2026-12-28T00:14+01:00"
 }
