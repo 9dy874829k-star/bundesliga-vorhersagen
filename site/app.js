@@ -63,8 +63,7 @@ function abschnitt(titel, text, spiele) {
 }
 
 function erklaerung(s) {
-  if (sport === "ufc") return "Links und rechts stehen die beiden Kämpfer.";
-  return "Links steht das Heimteam, rechts das Auswärtsteam" + (zwei(s) ? "." : ", grau dazwischen das Unentschieden.");
+  return `Aus Sicht des ${sport === "ufc" ? "links genannten Kämpfers" : "Heimteams links"}: Grün ist der Sieg, ${zwei(s) ? "" : "Grau das Unentschieden, "}Rot die Niederlage.`;
 }
 
 const HINWEIS = {
@@ -239,6 +238,25 @@ document.getElementById("sportarten").addEventListener("click", (e) => {
   if (!daten) { document.getElementById("inhalt").replaceChildren(); document.getElementById("stand").textContent = "Vorhersagen werden geladen."; }
   b.scrollIntoView({ block: "nearest", inline: "center" }); zeichnen(); laden();
 });
+// Magnet-Effekt der Ligaleiste, nur mit Maus oder Stift
+{
+  const leiste = document.getElementById("sportarten"), tasten = [...leiste.querySelectorAll("button")], ruhig = matchMedia("(prefers-reduced-motion: reduce)");
+  const REICHWEITE = 70, WEG = 5;      // Pixel: Abstand zum Tastenrand, ab dem der Magnet greift, und größte Verschiebung
+  const lage = (b) => { const r = leiste.getBoundingClientRect(); return { x: r.left + b.offsetLeft - leiste.scrollLeft, y: r.top + b.offsetTop, w: b.offsetWidth, h: b.offsetHeight }; };      // ohne die eigene Verschiebung, sonst zittert die Taste
+  const grenze = (v) => Math.max(-1, Math.min(1, v));
+  const los = () => { leiste.classList.remove("magnet"); for (const b of tasten) for (const n of ["--mx", "--my", "--nah"]) b.style.removeProperty(n); };
+  leiste.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch" || ruhig.matches) return;
+    leiste.classList.add("magnet");
+    for (const b of tasten) {
+      const r = lage(b), dx = e.clientX - r.x - r.w / 2, dy = e.clientY - r.y - r.h / 2, rand = Math.max(0, Math.abs(dx) - r.w / 2), zug = Math.max(0, 1 - rand / REICHWEITE);
+      b.style.setProperty("--mx", (WEG * zug * grenze(dx / (r.w / 2))).toFixed(2) + "px");
+      b.style.setProperty("--my", (WEG * zug * grenze(dy / (r.h / 2))).toFixed(2) + "px");
+      b.style.setProperty("--nah", rand ? 0 : 1);
+    }
+  });
+  leiste.addEventListener("pointerleave", los);
+}
 let breite = innerWidth;
 addEventListener("resize", () => { if (innerWidth !== breite) { breite = innerWidth; if (offen) details(offen); } });
 zeichnen();
