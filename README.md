@@ -24,7 +24,7 @@ Premier League, La Liga, Champions League, NFL, NBA, UFC und Formel 1 laufen get
 
 ## Logos
 
-Dateien liegen in `site/logos/<gruppe>/<name>.webp` (Gruppen `fussball`, `nfl`, `nba`, `liga`), der Name ist der angezeigte Kurzname klein, ohne Akzente und mit Bindestrichen (`Union Berlin` wird `union-berlin`). Fehlt eine Datei, steht dort nur der Name. Nach dem Hinzufügen oder Löschen `python3 versionen.py` aufrufen.
+Dateien liegen in `site/logos/<gruppe>/<name>.webp` (Gruppen `fussball`, `nfl`, `nba`), der Name ist der angezeigte Kurzname klein, ohne Akzente und mit Bindestrichen (`Union Berlin` wird `union-berlin`). Fehlt eine Datei, steht dort nur der Name. Nach dem Hinzufügen oder Löschen `python3 versionen.py` aufrufen.
 
 Die Logos sind Marken Dritter. Eine Erlaubnis der Inhaber liegt nicht vor. Um Teamlogos zu entfernen, die Ordner `fussball`, `nfl` und `nba` löschen und `python3 versionen.py` aufrufen.
 
