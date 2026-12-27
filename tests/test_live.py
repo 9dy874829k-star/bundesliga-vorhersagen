@@ -88,3 +88,18 @@ def test_nie_gesehenes_altes_spiel_wird_einmal_nachgefragt_und_dann_aufgegeben()
 def test_gerade_begonnenes_spiel_ohne_stand_kostet_keine_nachfrage():
     t = [{"id": "nba-" + "a" * 12, "anstoss": vor(5)}]; q = Q(([], 440), ([], 439)); z = live.schritt(live.schritt({}, t, q, J), t, q, J)
     assert q.abrufe == [("nba", None)] * 2 and z["aus"] == []
+
+
+def test_premier_league_hat_vorrang_und_der_rest_teilt_sich_das_uebrige():
+    epl = [{"id": f"epl-{i}", "anstoss": (J + dt.timedelta(days=i)).isoformat()} for i in range(3)]; nfl = [{"id": "nfl-1", "anstoss": J.isoformat()}]
+    t = live.takte(epl + nfl, {}, J, rest=388, bedarf=80, heute_sonst=0)
+    assert t["epl"] == live.VORRANG_MINDEST and t["epl"] < t["sonst"]          # 360 Spielminuten bis Monatsende
+    knapp = live.takte(epl + nfl, {}, J, rest=130, bedarf=80, heute_sonst=0)
+    assert knapp == {"epl": 11, "sonst": 58}
+    assert live.takte(epl + nfl, {}, J, rest=80, bedarf=100, heute_sonst=0) == {"epl": None, "sonst": None}
+
+
+def test_schritt_fragt_nur_die_faelligen_ligen_ab():
+    t = [{"id": "nba-" + "a" * 12, "anstoss": vor(30)}, {"id": "epl-" + "a" * 12, "anstoss": vor(30)}]; q = Q(([roh("a", "H", "G", (0, 1))], 440))
+    z = live.schritt({}, t, q, J, {"epl"})
+    assert q.abrufe == [("epl", None)] and z["verbraucht"] == 1 and z["vorrang"] == 1

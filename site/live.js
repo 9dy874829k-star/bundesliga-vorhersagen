@@ -41,7 +41,19 @@ function ticker(s) {
 }
 // Für die übrigen Ligen fragt ein Lauf auf GitHub The Odds API ab (betrieb/live.py). Der neueste Stand liegt im Zweig live
 const ABGELEGT = "https://raw.githubusercontent.com/9dy874829k-star/bundesliga-vorhersagen/live/live.json", PUNKTE = ["nfl", "nba", "elc", "laliga", "laliga2", "epl", "ucl"];
-let ablage = null;
+let ablage = null, gefragt = 0;
+// Die Schnittstelle von GitHub kennt den neuesten Stand, erlaubt aber nur 60 Abrufe je Stunde. Sonst gilt die Datei mit bis zu fünf Minuten Verzug
+async function holeAblage() {
+  if (Date.now() - gefragt < 75e3 && ablage) return;
+  gefragt = Date.now();
+  let neu;
+  try {
+    const a = await fetch("https://api.github.com/repos/9dy874829k-star/bundesliga-vorhersagen/contents/live.json?ref=live", { headers: { Accept: "application/vnd.github.raw+json" } });
+    if (!a.ok) throw new Error(a.status);
+    neu = await a.json();
+  } catch { neu = await hole(ABGELEGT); }
+  if (!ablage || Date.parse(neu.stand) >= Date.parse(ablage.stand)) ablage = neu;
+}
 const abgelegt = (s) => ablage?.spiele?.[s.id];
 const vorbei = (s) => !!ticker(s)?.matchIsFinished || !!abgelegt(s)?.ende;
 function laeuftGerade(s) {
@@ -61,7 +73,7 @@ async function frageAb() {
   const jetzt = Date.now(), faellig = new Set(alleSpiele().filter((s) => TICKER[s.liga] && Date.parse(s.anstoss) - jetzt < 10 * MINUTE && jetzt - Date.parse(s.anstoss) < 12 * 60 * MINUTE).map((s) => TICKER[s.liga]));
   const punkte = alleSpiele().some((s) => PUNKTE.includes(s.liga) && Date.parse(s.anstoss) < jetzt && jetzt - Date.parse(s.anstoss) < 12 * 60 * MINUTE);
   if (!faellig.size && !punkte) return;
-  const a = await Promise.allSettled([...[...faellig].map(async (l) => stand.set(l, await hole(`https://api.openligadb.de/getmatchdata/${l}`))), ...(punkte ? [(async () => { ablage = await hole(ABGELEGT); })()] : [])]);
+  const a = await Promise.allSettled([...[...faellig].map(async (l) => stand.set(l, await hole(`https://api.openligadb.de/getmatchdata/${l}`))), ...(punkte ? [holeAblage()] : [])]);
   abfrageFehler = a.some((x) => x.status !== "fulfilled"); if (a.some((x) => x.status === "fulfilled")) abgefragt = Date.now();
 }
 
@@ -72,20 +84,25 @@ function livezeile(s) {
   const tore = m && [...m.goals].sort((a, b) => a.scoreTeam1 + a.scoreTeam2 - b.scoreTeam1 - b.scoreTeam2).filter((t) => t.goalGetterName).map((t) => `${t.scoreTeam1}:${t.scoreTeam2} ${t.goalGetterName}${t.matchMinute ? ` (${t.matchMinute}.)` : ""}`);
   const text = vorbei(s) ? "Beendet" : an ? `läuft seit ${F.uhr.format(d)} Uhr` : `${F.uhr.format(d)} Uhr`;
   const hinweis = an && l && e === l.p ? `Stand von ${F.uhr.format(new Date(l.stand))} Uhr` : !an || e ? null : m && Date.parse(m.lastUpdateDateTime) > d ? "Noch kein Tor gemeldet" : s.liga === "ufc" ? "Bei Kämpfen gibt es keinen Zwischenstand"
-    : ablage?.pause && PUNKTE.includes(s.liga) ? "Spielstand nicht verfügbar: Die kostenlosen Abrufe sind für heute verplant" : jetztSeit(s) < 15 ? "Der erste Spielstand kommt in wenigen Minuten" : "Spielstand nicht verfügbar";
+    : ablage && PUNKTE.includes(s.liga) && !(s.liga === "epl" ? ablage.takt_epl : ablage.takt) ? "Spielstand nicht verfügbar: Die kostenlosen Abrufe sind für heute verplant" : jetztSeit(s) < 15 ? "Der erste Spielstand kommt in wenigen Minuten" : "Spielstand nicht verfügbar";
   return el("li", { class: an ? "an" : null }, el("span", { class: "oben" }, an && liveZeichen(), el("span", {}, s.liga === "bl1" ? "1. Bundesliga" : NAME[s.liga] || SPORT[s.liga]), el("span", {}, text)),
     el("span", { class: "duell" }, seite(s.heim), el("span", { class: "ergebnisstand" }, e ? `${e[0]} : ${e[1]}` : an ? "– : –" : "gegen"), seite(s.gast)),
     hinweis && el("p", { class: "leise" }, hinweis), tore?.length > 0 && el("p", { class: "leise" }, tore.join(", ")),
     el("p", { class: "leise" }, `Vorhersage vor Beginn: ${s.heim.kurz} ${prozent(v.prozent[0], v.art)}, ${zwei(s) ? "" : `Unentschieden ${prozent(v.prozent[1], v.art)}, `}${s.gast.kurz} ${prozent(v.prozent.at(-1), v.art)}`));
 }
 
+// Wie oft neue Stände kommen, nur für die Ligen, die gerade laufen
+function takte(an) {
+  const t = [["der Premier League", ablage?.takt_epl, (l) => l === "epl"], ["den übrigen Ligen", ablage?.takt, (l) => l !== "epl" && PUNKTE.includes(l)]].filter(([, m, f]) => m && an.some((s) => f(s.liga))).map(([n, m]) => `in ${n} etwa alle ${m} Minuten`);
+  return t.length ? ` Neue Stände kommen ${t.join(", ")}.` : "";
+}
+
 function live() {
   const jetzt = Date.now(), spiele = alleSpiele(), an = spiele.filter(laeuftGerade), fertig = spiele.filter((s) => vorbei(s) && jetzt - Date.parse(s.anstoss) < 12 * 60 * MINUTE).reverse(), kommt = spiele.filter((s) => Date.parse(s.anstoss) > jetzt);
   const bald = kommt.filter((s) => Date.parse(s.anstoss) - jetzt < TAG), naechste = (bald.length ? bald : kommt.slice(0, 5)).slice(0, 12);
   const teil = (h, text, l) => el("section", { class: "abschnitt" }, el("h2", {}, h), text && el("p", {}, text), l.length > 0 && el("ul", { class: "livefeld" }, l.map(livezeile)));
-  const punkte = an.some((s) => PUNKTE.includes(s.liga));
   return [abfrageFehler && el("p", { class: "hinweis" }, "Die Spielstände konnten gerade nicht vollständig geladen werden. In einer Minute folgt ein neuer Versuch."),
-    teil(an.length ? "Läuft gerade" : "Gerade läuft kein Spiel", an.length ? "Diese Seite aktualisiert sich jede Minute. Spielstände können sich verzögern." + (punkte && !ablage?.pause ? ` Außerhalb der Bundesliga kommt ${ablage?.takt ? `etwa alle ${ablage.takt} Minuten` : "in größeren Abständen"} ein neuer Stand dazu.` : "") : "Sobald ein Spiel aus einer der Ligen beginnt, erscheint es hier von selbst.", an),
+    teil(an.length ? "Läuft gerade" : "Gerade läuft kein Spiel", an.length ? "Diese Seite aktualisiert sich jede Minute. Spielstände können sich verzögern." + takte(an) : "Sobald ein Spiel aus einer der Ligen beginnt, erscheint es hier von selbst.", an),
     naechste.length > 0 && el("section", { class: "abschnitt" }, el("h2", {}, "Als Nächstes"), el("ul", { class: "feld naechste" }, naechste.map((s) => el("li", {}, el("time", { datetime: s.anstoss }, wann(new Date(s.anstoss))), el("b", {}, `${s.heim.kurz} gegen ${s.gast.kurz}`), el("span", { class: "leise" }, s.liga === "bl1" ? "1. Bundesliga" : NAME[s.liga] || SPORT[s.liga]))))),
     fertig.length > 0 && teil("Heute beendet", null, fertig),
     el("p", { class: "leise" }, "Spielstände: ", extern("https://www.openligadb.de/", {}, "OpenLigaDB"), " (ODbL) für die Bundesliga, von Freiwilligen gepflegt, sonst meist ", extern("https://the-odds-api.com/", {}, "The Odds API"), ". Dein Browser holt sie bei OpenLigaDB und GitHub ab, dabei wird deine IP-Adresse übertragen.")].filter(Boolean);

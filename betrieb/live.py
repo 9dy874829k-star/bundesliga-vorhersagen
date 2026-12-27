@@ -15,6 +15,7 @@ LAENGE = {"nfl": 200, "nba": 155, "elc": 120, "laliga": 120, "laliga2": 120, "ep
 NACHSPIEL = 75        # so lange danach wird noch auf das Ende gewartet
 TAEGLICH = 6          # Credits je Tag für die Quoten der weiteren Ligen
 MINDEST, HOECHST = 5, 60
+VORRANG, VORRANG_MINDEST, VORRANG_ANTEIL = ("epl",), 3, .7      # Wunsch: Premier League öfter, höchstens 70 % der freien Abrufe
 VORAUS = 70           # Minuten, GitHub startet geplante Läufe oft nur alle 30 bis 65 Minuten
 SCHLUSS = 320         # Minuten, danach übernimmt der nächste geplante Lauf
 
@@ -58,10 +59,10 @@ def tagesbudget(rest, bedarf, heute, jetzt):
     return (rest + heute - bedarf) / tage - heute
 
 
-def minuten(termine, spiele, jetzt):
-    """Spielminuten bis Mitternacht UTC. Gleichzeitige Spiele einer Liga kommen in derselben Abfrage."""
-    ende_tag, summe = jetzt.replace(hour=0, minute=0, second=0, microsecond=0) + dt.timedelta(days=1), 0
-    for l in LAENGE:
+def minuten(termine, spiele, jetzt, ligen=LAENGE, tage=1):
+    """Spielminuten bis Mitternacht UTC, auch über mehrere Tage. Gleichzeitige Spiele einer Liga kommen in derselben Abfrage."""
+    ende_tag, summe = jetzt.replace(hour=0, minute=0, second=0, microsecond=0) + dt.timedelta(days=tage), 0
+    for l in ligen:
         bis = jetzt
         for t in sorted((t for t in termine if liga_von(t["id"]) == l and not spiele.get(t["id"], {}).get("ende")), key=lambda t: zeit(t["anstoss"])):
             a = max(zeit(t["anstoss"]), bis); e = min(zeit(t["anstoss"]) + dt.timedelta(minutes=LAENGE[l]), ende_tag)
@@ -69,28 +70,37 @@ def minuten(termine, spiele, jetzt):
     return round(summe)
 
 
-def takt(minuten, budget):
+def takt(minuten, budget, mindest=MINDEST):
     """Abstand zwischen zwei Abfragen in Minuten. None: Das Kontingent reicht heute nicht."""
     if budget < 1:
         return None
-    n = max(MINDEST, math.ceil(minuten / budget))
+    n = max(mindest, math.ceil(minuten / budget))
     return n if n <= HOECHST else None
+
+
+def takte(termine, spiele, jetzt, rest, bedarf, heute_sonst):
+    """Die Premier League bekommt ihren Takt aus allen bis Monatsende freien Abrufen, die anderen Ligen teilen sich das Übrige je Tag."""
+    tage = calendar.monthrange(jetzt.year, jetzt.month)[1] - jetzt.day + 1; m = minuten(termine, spiele, jetzt, VORRANG, tage)
+    v = takt(m, VORRANG_ANTEIL * (rest - bedarf), VORRANG_MINDEST)
+    return {"epl": v, "sonst": takt(minuten(termine, spiele, jetzt, [l for l in LAENGE if l not in VORRANG]), tagesbudget(rest, bedarf + (m / v if v else 0), heute_sonst, jetzt))}
 
 
 # ---------- Ablauf ----------
 
-def schritt(z, termine, quelle, jetzt):
-    tag = jetzt.astimezone(UTC).date().isoformat()
-    z = {**z, "tag": tag, "verbraucht": z.get("verbraucht", 0) if z.get("tag") == tag else 0, "stand": jetzt.isoformat(timespec="seconds"), "fehler": None,
+def schritt(z, termine, quelle, jetzt, nur=None):
+    tag = jetzt.astimezone(UTC).date().isoformat(); neu_tag = z.get("tag") != tag
+    z = {**z, "tag": tag, "verbraucht": z.get("verbraucht", 0) if z.get("tag") == tag else 0, "vorrang": 0 if neu_tag else z.get("vorrang", 0), "stand": jetzt.isoformat(timespec="seconds"), "fehler": None,
          "spiele": {k: v for k, v in z.get("spiele", {}).items() if jetzt - zeit(v["stand"].replace("Z", "+00:00")) < dt.timedelta(hours=18)}, "weg": list(z.get("weg", [])), "aus": [i for i in z.get("aus", []) if any(t["id"] == i for t in termine)]}
     alt = {t["id"] for t in termine if jetzt - zeit(t["anstoss"]) > dt.timedelta(minutes=90)}
     for liga, ids in laufend(termine, z["spiele"], jetzt, z["aus"]).items():
+        if nur is not None and liga not in nur:
+            continue
         nachfrage = bool(set(ids) & set(z["weg"]))      # beendete Spiele nennt die Quelle nur auf Nachfrage, das kostet zwei Credits
         try:
             roh, rest = quelle.spielstaende(liga, 1 if nachfrage else None)
         except QuellenFehler as f:
             z["fehler"] = str(f); continue
-        neu = lies(liga, roh); z["verbraucht"] += 2 if nachfrage else 1
+        neu = lies(liga, roh); n = 2 if nachfrage else 1; z["verbraucht"] += n; z["vorrang"] += n if liga in VORRANG else 0
         if rest is not None: z["rest"] = rest
         fehlt = [i for i in ids if i not in neu and (i in z["spiele"] or i in alt)]
         if nachfrage: z["aus"] += [i for i in fehlt if i in z["weg"]]      # auch die Nachfrage kennt es nicht: nicht weiter bezahlen
@@ -142,21 +152,26 @@ def main():
     termine, plan = lies_termine(), _json(HIER / "zustand/zustand.json").get("spielplan", [])
     if not os.environ.get("ODDS_API_KEY"):
         print("Kein Schlüssel, keine Spielstände"); return 0
-    q = Quelle(os.environ["ODDS_API_KEY"])
+    q, zuletzt = Quelle(os.environ["ODDS_API_KEY"]), {}
     while (jetzt := dt.datetime.now(UTC)) - beginn < dt.timedelta(minutes=SCHLUSS):
         if not laufend(termine, z.get("spiele", {}), jetzt, z.get("aus", ())):
             kommt = min((zeit(t["anstoss"]) for t in termine if liga_von(t["id"]) in LAENGE and zeit(t["anstoss"]) > jetzt), default=None)
             if kommt is None or kommt - jetzt > dt.timedelta(minutes=VORAUS):
                 print(f"Kein Spiel in den nächsten {VORAUS} Minuten"); break
             time.sleep((kommt - jetzt).total_seconds() + 60); continue
-        rest = restcredits(z, jetzt); heute = z.get("verbraucht", 0) if z.get("tag") == jetzt.date().isoformat() else 0
-        abstand = takt(minuten(termine, z.get("spiele", {}), jetzt), tagesbudget(rest, bedarf(plan, jetzt), heute, jetzt))
-        if abstand is None:
-            if not z.get("pause"): z = {**z, "stand": jetzt.isoformat(timespec="seconds"), "pause": True, "takt": None}; z.setdefault("spiele", {}); veroeffentliche(ordner, z)
-            print("Das Monatskontingent lässt heute keine Spielstände zu, Restcredits", rest); break
-        z = {**schritt(z, termine, q, jetzt), "pause": False, "takt": abstand}; veroeffentliche(ordner, z)
-        print(jetzt.strftime("%H:%M"), len(laufend(termine, z["spiele"], jetzt, z["aus"])), "Ligen laufen, Restcredits", z.get("rest"), "nächste Abfrage in", abstand, "Minuten", z["fehler"] or "", flush=True)
-        time.sleep(abstand * 60)
+        dran = laufend(termine, z.get("spiele", {}), jetzt, z.get("aus", ())); heute = z.get("tag") == jetzt.date().isoformat()
+        t = takte(termine, z.get("spiele", {}), jetzt, restcredits(z, jetzt), bedarf(plan, jetzt), z.get("verbraucht", 0) - z.get("vorrang", 0) if heute else 0)
+        abstand = {l: a for l in dran if (a := t["epl" if l in VORRANG else "sonst"])}
+        kopf = {"pause": not abstand, "takt": t["sonst"], "takt_epl": t["epl"]}
+        if not abstand:
+            if not z.get("pause"): z = {**z, "stand": jetzt.isoformat(timespec="seconds"), **kopf}; z.setdefault("spiele", {}); veroeffentliche(ordner, z)
+            print("Das Monatskontingent lässt heute keine Spielstände zu, Restcredits", restcredits(z, jetzt)); break
+        faellig = {l for l, a in abstand.items() if l not in zuletzt or jetzt - zuletzt[l] >= dt.timedelta(minutes=a, seconds=-5)}
+        if faellig:
+            z = {**schritt(z, termine, q, jetzt, faellig), **kopf}; zuletzt |= {l: jetzt for l in faellig}; veroeffentliche(ordner, z)
+            print(jetzt.strftime("%H:%M"), "abgefragt:", ", ".join(sorted(faellig)), "Restcredits", z.get("rest"), "Takt", abstand, z["fehler"] or "", flush=True)
+        warte = min((zuletzt[l] + dt.timedelta(minutes=a) - dt.datetime.now(UTC)).total_seconds() for l, a in abstand.items() if l in zuletzt)
+        time.sleep(max(5, min(warte, 180)))      # spätestens nach drei Minuten schauen, ob ein weiteres Spiel begonnen hat
     return 0
 
 
