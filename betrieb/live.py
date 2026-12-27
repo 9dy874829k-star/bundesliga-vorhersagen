@@ -34,11 +34,11 @@ def lies(liga, roh):
     return aus
 
 
-def laufend(termine, spiele, jetzt):
+def laufend(termine, spiele, jetzt, aus_=()):
     aus = {}
     for t in termine:
         l = liga_von(t["id"])
-        if l in LAENGE and 0 <= (jetzt - zeit(t["anstoss"])).total_seconds() / 60 < LAENGE[l] + NACHSPIEL and not spiele.get(t["id"], {}).get("ende"):
+        if l in LAENGE and 0 <= (jetzt - zeit(t["anstoss"])).total_seconds() / 60 < LAENGE[l] + NACHSPIEL and not spiele.get(t["id"], {}).get("ende") and t["id"] not in aus_:
             aus.setdefault(l, []).append(t["id"])
     return aus
 
@@ -84,8 +84,9 @@ def takt(minuten, budget):
 def schritt(z, termine, quelle, jetzt):
     tag = jetzt.astimezone(UTC).date().isoformat()
     z = {**z, "tag": tag, "verbraucht": z.get("verbraucht", 0) if z.get("tag") == tag else 0, "stand": jetzt.isoformat(timespec="seconds"), "fehler": None,
-         "spiele": {k: v for k, v in z.get("spiele", {}).items() if jetzt - zeit(v["stand"].replace("Z", "+00:00")) < dt.timedelta(hours=18)}, "weg": list(z.get("weg", []))}
-    for liga, ids in laufend(termine, z["spiele"], jetzt).items():
+         "spiele": {k: v for k, v in z.get("spiele", {}).items() if jetzt - zeit(v["stand"].replace("Z", "+00:00")) < dt.timedelta(hours=18)}, "weg": list(z.get("weg", [])), "aus": [i for i in z.get("aus", []) if any(t["id"] == i for t in termine)]}
+    alt = {t["id"] for t in termine if jetzt - zeit(t["anstoss"]) > dt.timedelta(minutes=90)}
+    for liga, ids in laufend(termine, z["spiele"], jetzt, z["aus"]).items():
         nachfrage = bool(set(ids) & set(z["weg"]))      # beendete Spiele nennt die Quelle nur auf Nachfrage, das kostet zwei Credits
         try:
             roh, rest = quelle.spielstaende(liga, 1 if nachfrage else None)
@@ -93,7 +94,9 @@ def schritt(z, termine, quelle, jetzt):
             z["fehler"] = str(f); continue
         neu = lies(liga, roh); z["verbraucht"] += 2 if nachfrage else 1
         if rest is not None: z["rest"] = rest
-        z["weg"] = [i for i in z["weg"] if i not in ids] + ([] if nachfrage else [i for i in ids if i in z["spiele"] and i not in neu])
+        fehlt = [i for i in ids if i not in neu and (i in z["spiele"] or i in alt)]
+        if nachfrage: z["aus"] += [i for i in fehlt if i in z["weg"]]      # auch die Nachfrage kennt es nicht: nicht weiter bezahlen
+        z["weg"] = [i for i in z["weg"] if i not in ids] + ([] if nachfrage else fehlt)
         z["spiele"] |= {i: neu[i] for i in ids if i in neu}
     return z
 
@@ -143,7 +146,7 @@ def main():
         print("Kein Schlüssel, keine Spielstände"); return 0
     q = Quelle(os.environ["ODDS_API_KEY"])
     while (jetzt := dt.datetime.now(UTC)) - beginn < dt.timedelta(minutes=SCHLUSS):
-        if not laufend(termine, z.get("spiele", {}), jetzt):
+        if not laufend(termine, z.get("spiele", {}), jetzt, z.get("aus", ())):
             kommt = min((zeit(t["anstoss"]) for t in termine if liga_von(t["id"]) in LAENGE and zeit(t["anstoss"]) > jetzt), default=None)
             if kommt is None or kommt - jetzt > dt.timedelta(minutes=25):
                 print("Kein Spiel in den nächsten 25 Minuten"); break
@@ -154,7 +157,7 @@ def main():
             if not z.get("pause"): z = {**z, "stand": jetzt.isoformat(timespec="seconds"), "pause": True, "takt": None}; z.setdefault("spiele", {}); veroeffentliche(ordner, z)
             print("Das Monatskontingent lässt heute keine Spielstände zu, Restcredits", rest); break
         z = {**schritt(z, termine, q, jetzt), "pause": False, "takt": abstand}; veroeffentliche(ordner, z)
-        print(jetzt.strftime("%H:%M"), len(laufend(termine, z["spiele"], jetzt)), "Ligen laufen, Restcredits", z.get("rest"), "nächste Abfrage in", abstand, "Minuten", z["fehler"] or "", flush=True)
+        print(jetzt.strftime("%H:%M"), len(laufend(termine, z["spiele"], jetzt, z["aus"])), "Ligen laufen, Restcredits", z.get("rest"), "nächste Abfrage in", abstand, "Minuten", z["fehler"] or "", flush=True)
         time.sleep(abstand * 60)
     return 0
 

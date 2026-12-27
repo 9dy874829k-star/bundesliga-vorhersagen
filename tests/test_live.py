@@ -76,3 +76,15 @@ def test_bedarf_rechnet_bis_monatsende():
     plan = [{"liga": "bl1", "anstoss": "2027-01-09T15:30:00+01:00", "beendet": False}]
     dez, jan = live.bedarf(plan, J), live.bedarf(plan, dt.datetime(2027, 1, 1, tzinfo=U))
     assert 40 < dez < 100 and jan > 200
+
+
+def test_nie_gesehenes_altes_spiel_wird_einmal_nachgefragt_und_dann_aufgegeben():
+    t = [{"id": "nfl-" + "a" * 12, "anstoss": vor(180)}]; q = Q(([], 440), ([], 438))
+    z = live.schritt({}, t, q, J); assert live.laufend(t, z["spiele"], J, z["aus"]) == {"nfl": ["nfl-" + "a" * 12]}
+    z = live.schritt(z, t, q, J)
+    assert q.abrufe == [("nfl", None), ("nfl", 1)] and live.laufend(t, z["spiele"], J, z["aus"]) == {}
+
+
+def test_gerade_begonnenes_spiel_ohne_stand_kostet_keine_nachfrage():
+    t = [{"id": "nba-" + "a" * 12, "anstoss": vor(5)}]; q = Q(([], 440), ([], 439)); z = live.schritt(live.schritt({}, t, q, J), t, q, J)
+    assert q.abrufe == [("nba", None)] * 2 and z["aus"] == []

@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='11' width='15' height='10' rx='2' fill='%2334b564'/%3E%3Crect x='17' y='11' width='5' height='10' rx='2' fill='%238b93a1'/%3E%3Crect x='24' y='11' width='8' height='10' rx='2' fill='%23d92d3a'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0c0f16">
 <meta name="color-scheme" content="dark">
-<link rel="stylesheet" href="stil.css?v=430262eb65">
+<link rel="stylesheet" href="stil.css?v=cf7cdff4d2">
 </head>
 <body>
 <div class="rahmen">
@@ -42,7 +42,12 @@
   <h2>Wahrscheinliche Startelf</h2>
   <p>Eine eigene Schätzung für Fußballspiele, keine offizielle Aufstellung. Grundlage sind die Startelfeinsätze je Spieler aus den Saisonartikeln der englischen Wikipedia (Lizenz CC BY-SA 4.0). Am meisten zählen die letzten Spiele, wenn ein älterer Stand zum Vergleich vorliegt. Im Rückblick auf 1.120 Aufstellungen der Premier League stimmten dann im Schnitt 8 bis 9 von 11 Spielern, ohne diesen Vergleich 7 bis 8. Verletzte und Gesperrte kennt die Quelle nicht. Fehlt ein Verein oder ist seine Tabelle veraltet, steht dort „nicht verfügbar“.</p>
   <h2>Live-Spiele</h2>
-  <p>Spielstände gibt es für 1. und 2. Bundesliga, Premier League und Champions League. Sie kommen von OpenLigaDB, werden dort von Freiwilligen eingetragen und können sich verzögern. Für die anderen Ligen gibt es keine kostenlose Quelle, deshalb zeigt „Live“ dort nur, dass die Startzeit erreicht ist.</p>
+  <p>Für 1. und 2. Bundesliga, Premier League und Champions League kommen die Spielstände von OpenLigaDB. Freiwillige tragen sie dort ein, die Seite fragt etwa jede Minute nach.</p>
+  <p>Für NFL, NBA, La Liga, La Liga 2 und Championship kommen sie von The Odds API. Dort sind im Monat nur 500 Abrufe kostenlos, und die Vorhersagen haben Vorrang. Deshalb gibt es je nach Rest alle 5 bis 60 Minuten einen neuen Stand. Reicht das Kontingent nicht, steht „Spielstand nicht verfügbar“. Bei jedem Spiel steht, von wann der Stand ist.</p>
+  <p>Für die UFC gibt es während eines Kampfes keinen Stand. „Live“ heißt dort nur, dass die Startzeit erreicht ist.</p>
+  <h2>Trefferbilanz</h2>
+  <p>Gezählt werden die Ereignisse, die in der Liste des Payout-Rechners standen und deren letzte Vorhersage vor Beginn bei mindestens 70 % lag. Dieser Wert wird nach dem Beginn nicht mehr geändert, und jedes Ereignis zählt einmal. Früher berechnete Spiele werden nicht nachgetragen.</p>
+  <p>Als richtig zählt nur ein Sieg des vorhergesagten Teams, beim Fußball nach 90 Minuten. Ein Unentschieden ist also falsch. Die Trefferquote erscheint ab 30 gewerteten Ereignissen. Auch gute Vorhersagen liegen oft daneben: Bei 75 % ist im Schnitt jedes vierte Ereignis falsch.</p>
   <h2>Die anderen Ligen</h2>
   <p>Auch dort zeigen die Prozente die Quoten von mindestens drei Anbietern ohne Marge. Unterschiede zur Bundesliga:</p>
   <ul>
@@ -78,7 +83,7 @@
   <p>Kostenlose und anonyme Hilfe gibt es beim Beratungstelefon des Bundesinstituts für Öffentliche Gesundheit unter <a href="tel:+498001372700">0800 1 37 27 00</a> und auf <a href="https://www.check-dein-spiel.de/">check-dein-spiel.de</a>.</p>
   <h2>Daten und Datenschutz</h2>
   <p>Spielplan und Ergebnisse: <a href="https://www.openligadb.de/">OpenLigaDB</a>, Lizenz <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>. Statistiken und Ersatzquoten: <a href="https://www.football-data.co.uk/">Football-Data.co.uk</a>. Quoten: <a href="https://the-odds-api.com/">The Odds API</a>. NFL-Ergebnisse: <a href="https://github.com/nflverse/nfldata">nflverse</a>. Formel 1: <a href="https://github.com/f1db/f1db">f1db</a>, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>. Schrift: Archivo, <a href="schrift/LIZENZ.txt">SIL Open Font License</a>.</p>
-  <p>Diese Seite setzt keine Cookies, zeigt keine Werbung und lädt nichts von fremden Servern, mit einer Ausnahme: Läuft gerade ein Spiel, fragt dein Browser auf der Startseite und bei den Live-Spielen die Spielstände direkt bei OpenLigaDB ab. Dabei wird deine IP-Adresse dorthin übertragen.</p>
+  <p>Diese Seite setzt keine Cookies, zeigt keine Werbung und lädt nichts von fremden Servern, mit einer Ausnahme: Läuft gerade ein Spiel, fragt dein Browser auf der Startseite und bei den Live-Spielen die Spielstände direkt bei OpenLigaDB und bei GitHub ab. Dabei wird deine IP-Adresse dorthin übertragen.</p>
 </main>
 </div>
 <script src="info.js?v=b7b376a73f"></script>

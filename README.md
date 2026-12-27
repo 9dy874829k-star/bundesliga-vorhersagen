@@ -36,6 +36,8 @@ Premier League, Championship, La Liga, La Liga 2, Champions League, NFL, NBA, UF
 - Seitentausch (`dreh` in `site/app.js`): Das wahrscheinlichere Team steht links. Die Dateien in `site/daten` bleiben in der Reihenfolge Heim, Remis, Auswärts.
 - Live (`site/live.js`): Der Browser fragt OpenLigaDB etwa jede Minute ab, nur auf der Startseite und bei den Live-Spielen und nur, wenn dort ein Spiel fällig ist.
 - Gründe im Verlauf (`betrieb/ursache.py`): vergleicht zwei Berechnungen und schreibt `grund` je Punkt.
+- Spielstände für NFL, NBA, La Liga, La Liga 2 und Championship (`betrieb/live.py`, `.github/workflows/live.yml`): Ein eigener Lauf fragt The Odds API ab, solange gespielt wird (1 Credit je Sportart), und legt den neuesten Stand als `live.json` im Zweig `live` ab. Der Takt (5 bis 60 Minuten) ergibt sich aus dem, was die Vorhersagen bis Monatsende übrig lassen. Reicht es nicht, pausiert der Lauf.
+- Trefferbilanz (`betrieb/bilanz.py`): Ereignisse aus der Liste des Payout-Rechners ab 70 %, letzter Stand vor Beginn. Einzelne Ereignisse in `zustand/bilanz.json`, Trefferquote erst ab 30 gewerteten.
 - Startelf (`betrieb/aufstellung.py`): einmal täglich aus der englischen Wikipedia, geprüft auf 11 Startplätze je Spiel. Stände in `zustand/aufstellungen.json`.
 - Vereinsfarben: `site/farben.js`. Stadionbilder: `site/stadion/`, Urheber in `site/bilder.html`.
 

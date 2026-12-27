@@ -19,12 +19,12 @@ function el(name, eigenschaften, ...kinder) {
   return e;
 }
 
-const SPORT = { bundesliga: "Bundesliga", epl: "Premier League", laliga: "La Liga", ucl: "Champions League", nfl: "NFL", nba: "NBA", ufc: "UFC", f1: "Formel 1", transfers: "Transfer-News", rechner: "Payout-Rechner", live: "Live-Spiele", start: "Startseite" };
+const SPORT = { bundesliga: "Bundesliga", epl: "Premier League", laliga: "La Liga", ucl: "Champions League", nfl: "NFL", nba: "NBA", ufc: "UFC", f1: "Formel 1", transfers: "Transfer-News", rechner: "Payout-Rechner", live: "Live-Spiele", bilanz: "Trefferbilanz", start: "Startseite" };
 // Zweite Leiste: Auswahl in der Adresse -> Liga. Ohne Auswahl sind beide Ligen zu sehen
 const LIGA = { bl1: ["bundesliga", "bl1"], bl2: ["bundesliga", "bl2"], epl1: ["epl", "epl"], elc: ["epl", "elc"], laliga1: ["laliga", "laliga"], laliga2: ["laliga", "laliga2"],
   tnba: ["transfers", "nba"], tnfl: ["transfers", "nfl"], tf1: ["transfers", "f1"] };
 const NAME = { bl1: "Bundesliga", bl2: "2. Bundesliga", nfl: "NFL", epl: "Premier League", elc: "Championship", laliga: "La Liga", laliga2: "La Liga 2" };
-const BEREICHE = ["start", "live", "transfers", "rechner"];      // alles andere gehört zu den Wettwahrscheinlichkeiten
+const BEREICHE = ["start", "live", "bilanz", "transfers", "rechner"];      // alles andere gehört zu den Wettwahrscheinlichkeiten
 let sport = "start", liga = "", offen = null, daten = null, art = "geruechte";      // art: zweite Leiste der Transfer-News
 function ausAdresse(neuGeladen) {
   const q = new URLSearchParams(location.search), suche = q.get("liga") || "start";
@@ -32,8 +32,8 @@ function ausAdresse(neuGeladen) {
   liga = LIGA[suche] && !neuGeladen ? suche : ""; art = q.get("art") === "vollzogen" && !neuGeladen ? "vollzogen" : "geruechte";
 }
 const geladen = new Map(), verlauf = new Map();
-const dateien = (s) => s === "epl" ? ["epl", "elc"] : s === "laliga" ? ["laliga", "laliga2"] : s === "rechner" ? ["bundesliga", "epl", "elc", "laliga", "laliga2", "nfl"] : s === "live" ? ["bundesliga", "epl", "elc", "laliga", "laliga2", "ucl", "nfl", "nba", "ufc"] : s === "start" ? [...dateien("live"), "transfers"] : [s];
-const pfad = (d) => d === "bundesliga" ? "daten/spiele.json" : d === "transfers" ? "daten/transfers.json" : `daten/ligen/${d}.json`;
+const dateien = (s) => s === "epl" ? ["epl", "elc"] : s === "laliga" ? ["laliga", "laliga2"] : s === "rechner" ? ["bundesliga", "epl", "elc", "laliga", "laliga2", "nfl"] : s === "live" ? ["bundesliga", "epl", "elc", "laliga", "laliga2", "ucl", "nfl", "nba", "ufc"] : s === "start" ? [...dateien("live"), "transfers", "bilanz"] : [s];
+const pfad = (d) => d === "bundesliga" ? "daten/spiele.json" : d === "transfers" || d === "bilanz" ? `daten/${d}.json` : `daten/ligen/${d}.json`;
 // Daten der Auswahl. Bei zwei Ligen werden die Spiele nach Anstoß gemischt
 function auswahl() {
   const teile = dateien(sport).filter((d) => dateien(sport).length < 2 || !liga || LIGA[liga][1] === d).map((d) => geladen.get(d)).filter(Boolean);
@@ -273,6 +273,7 @@ function zeichnen() {
   if (sport === "f1") teile.push(...formel1());
   else if (sport === "ufc") teile.push(...ufc());
   else if (sport === "transfers") teile.push(...transfers());
+  else if (sport === "bilanz") teile.push(...bilanz());
   else if (sport === "rechner") teile.push(...rechner(s));
   else if (!s.length) teile.push(el("section", { class: "abschnitt" }, el("h2", {}, daten.ohne_werte ? "Noch keine Quoten" : "Keine Spiele in den nächsten 21 Tagen"), el("p", {}, daten.ohne_werte ? `${daten.ohne_werte} ${daten.ohne_werte === 1 ? "Termin steht" : "Termine stehen"} an, aber es gibt noch keine Quoten von mindestens drei Anbietern.` : daten.spaeter ? `Der nächste Termin ist am ${F.wochentag.format(new Date(daten.spaeter))}, ${F.tag.format(new Date(daten.spaeter))}. Vorhersagen erscheinen ab 21 Tage vorher.` : "Sobald wieder etwas ansteht, erscheint es hier automatisch.")));
   else {

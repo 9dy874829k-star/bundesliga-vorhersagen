@@ -11,6 +11,7 @@ function startseite() {
   const paar = (s) => `${s.heim.kurz} gegen ${s.gast.kurz}`;
   const kachel = (ziel, titel, text, ...bild) => el("a", { class: "kachel" + (ziel === "bundesliga" ? " breit" : ""), href: `?liga=${ziel}`, onclick: (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); gehe(ziel); } },
     el("span", { class: "schau" }, ...bild.filter(Boolean)), el("span", { class: "titel" }, el("b", {}, titel), pfeil()), el("span", { class: "dazu" }, text));
+  const b = geladen.get("bilanz");
   const kommende = spiele.filter((s) => Date.parse(s.anstoss) > jetzt && s.liga !== "ufc").slice(0, 4).map(dreh), meldung = geladen.get("transfers")?.sport?.fussball?.geruechte?.[0], wette1 = ereignisse(spiele.filter((s) => s.liga !== "ufc"))[0];
   return [el("div", { class: "kacheln" },
     kachel("bundesliga", "Wettwahrscheinlichkeiten", "Bundesliga, Premier League, La Liga, Champions League, NFL, NBA, UFC und Formel 1",
@@ -20,7 +21,9 @@ function startseite() {
       el("span", { class: "gross" }, laufend.length ? liveZeichen() : null, laufend.length ? `${laufend.length} ${laufend.length === 1 ? "Spiel läuft" : "Spiele laufen"}` : "Gerade läuft nichts")),
     kachel("transfers", "Transfer-News", "Gerüchte mit Trefferquote und vollzogene Wechsel in Fußball, NBA, NFL und Formel 1", meldung && el("span", { class: "zitat" }, meldung.titel)),
     kachel("rechner", "Payout-Rechner", "Die wahrscheinlichsten Ausgänge und was dein Betrag dabei auszahlen würde",
-      wette1 && el("span", { class: "gross" }, `10\u00a0€ × ${zahl(wette1.quote, 2)} = ${euro(Math.round(1000 * wette1.quote) / 100)}`)))];
+      wette1 && el("span", { class: "gross" }, `10\u00a0€ × ${zahl(wette1.quote, 2)} = ${euro(Math.round(1000 * wette1.quote) / 100)}`)),
+    kachel("bilanz", "Trefferbilanz", "Wie oft die wahrscheinlichsten Ereignisse wirklich eingetreten sind",
+      b && el("span", { class: "gross" }, b.quote != null ? `${b.quote}\u00a0% richtig` : `${b.gewertet} von ${b.noetig} gesammelt`), b && b.quote == null && el("span", { class: "sammeln", "aria-hidden": "true" }, el("i", { style: `width:${100 * Math.min(1, b.gewertet / b.noetig)}%` }))))];
 }
 
 /* ---------- Live ---------- */
@@ -36,7 +39,11 @@ function ticker(s) {
   const l = stand.get(TICKER[s.liga]); if (!l) return null;
   return l.find((m) => String(m.matchID) === String(s.id)) || l.find((m) => Math.abs(Date.parse(m.matchDateTimeUTC) - Date.parse(s.anstoss)) < 36e5 * 3 && gleich(m.team1.teamName, s.heim.name) && gleich(m.team2.teamName, s.gast.name)) || null;
 }
-const vorbei = (s) => !!ticker(s)?.matchIsFinished;
+// Für die übrigen Ligen fragt ein Lauf auf GitHub The Odds API ab (betrieb/live.py). Der neueste Stand liegt im Zweig live
+const ABGELEGT = "https://raw.githubusercontent.com/9dy874829k-star/bundesliga-vorhersagen/live/live.json", PUNKTE = ["nfl", "nba", "elc", "laliga", "laliga2"];
+let ablage = null;
+const abgelegt = (s) => ablage?.spiele?.[s.id];
+const vorbei = (s) => !!ticker(s)?.matchIsFinished || !!abgelegt(s)?.ende;
 function laeuftGerade(s) {
   const t = Date.now() - Date.parse(s.anstoss);
   return t >= 0 && t < (DAUER[s.liga] || 150) * MINUTE && !vorbei(s);
@@ -50,17 +57,20 @@ function spielstand(m) {
 
 async function frageAb() {
   const jetzt = Date.now(), faellig = new Set(alleSpiele().filter((s) => TICKER[s.liga] && Date.parse(s.anstoss) - jetzt < 10 * MINUTE && jetzt - Date.parse(s.anstoss) < 12 * 60 * MINUTE).map((s) => TICKER[s.liga]));
-  if (!faellig.size) return;
-  const a = await Promise.allSettled([...faellig].map(async (l) => stand.set(l, await hole(`https://api.openligadb.de/getmatchdata/${l}`))));
+  const punkte = alleSpiele().some((s) => PUNKTE.includes(s.liga) && Date.parse(s.anstoss) < jetzt && jetzt - Date.parse(s.anstoss) < 12 * 60 * MINUTE);
+  if (!faellig.size && !punkte) return;
+  const a = await Promise.allSettled([...[...faellig].map(async (l) => stand.set(l, await hole(`https://api.openligadb.de/getmatchdata/${l}`))), ...(punkte ? [(async () => { ablage = await hole(ABGELEGT); })()] : [])]);
   abfrageFehler = a.some((x) => x.status !== "fulfilled"); if (a.some((x) => x.status === "fulfilled")) abgefragt = Date.now();
 }
 
+const jetztSeit = (s) => (Date.now() - Date.parse(s.anstoss)) / MINUTE;
 function livezeile(s) {
-  const m = ticker(s), e = spielstand(m), an = laeuftGerade(s), d = new Date(s.anstoss), v = s.vorhersage, g = s.liga === "nfl" || s.liga === "nba" ? s.liga : "fussball";
+  const m = ticker(s), l = abgelegt(s), e = spielstand(m) || l?.p, an = laeuftGerade(s), d = new Date(s.anstoss), v = s.vorhersage, g = s.liga === "nfl" || s.liga === "nba" ? s.liga : "fussball";
   const seite = (t) => el("span", { class: "seite" }, s.liga === "ufc" ? portraet(t.name) : logo(t.kurz, g) || el("span"), el("b", {}, t.kurz));
   const tore = m && [...m.goals].sort((a, b) => a.scoreTeam1 + a.scoreTeam2 - b.scoreTeam1 - b.scoreTeam2).filter((t) => t.goalGetterName).map((t) => `${t.scoreTeam1}:${t.scoreTeam2} ${t.goalGetterName}${t.matchMinute ? ` (${t.matchMinute}.)` : ""}`);
-  const text = m?.matchIsFinished ? "Beendet" : an ? `läuft seit ${F.uhr.format(d)} Uhr` : `${F.uhr.format(d)} Uhr`;
-  const hinweis = an && !e ? (TICKER[s.liga] && m ? "Noch kein Tor gemeldet" : "Spielstand nicht verfügbar") : null;
+  const text = vorbei(s) ? "Beendet" : an ? `läuft seit ${F.uhr.format(d)} Uhr` : `${F.uhr.format(d)} Uhr`;
+  const hinweis = an && l ? `Stand von ${F.uhr.format(new Date(l.stand))} Uhr` : !an || e ? null : m ? "Noch kein Tor gemeldet" : s.liga === "ufc" ? "Bei Kämpfen gibt es keinen Zwischenstand"
+    : ablage?.pause && PUNKTE.includes(s.liga) ? "Spielstand nicht verfügbar: Die kostenlosen Abrufe sind für heute verplant" : jetztSeit(s) < 15 ? "Der erste Spielstand kommt in wenigen Minuten" : "Spielstand nicht verfügbar";
   return el("li", { class: an ? "an" : null }, el("span", { class: "oben" }, an && liveZeichen(), el("span", {}, s.liga === "bl1" ? "1. Bundesliga" : NAME[s.liga] || SPORT[s.liga]), el("span", {}, text)),
     el("span", { class: "duell" }, seite(s.heim), el("span", { class: "ergebnisstand" }, e ? `${e[0]} : ${e[1]}` : an ? "– : –" : "gegen"), seite(s.gast)),
     hinweis && el("p", { class: "leise" }, hinweis), tore?.length > 0 && el("p", { class: "leise" }, tore.join(", ")),
@@ -71,12 +81,31 @@ function live() {
   const jetzt = Date.now(), spiele = alleSpiele(), an = spiele.filter(laeuftGerade), fertig = spiele.filter((s) => vorbei(s) && jetzt - Date.parse(s.anstoss) < 12 * 60 * MINUTE).reverse(), kommt = spiele.filter((s) => Date.parse(s.anstoss) > jetzt);
   const bald = kommt.filter((s) => Date.parse(s.anstoss) - jetzt < TAG), naechste = (bald.length ? bald : kommt.slice(0, 5)).slice(0, 12);
   const teil = (h, text, l) => el("section", { class: "abschnitt" }, el("h2", {}, h), text && el("p", {}, text), l.length > 0 && el("ul", { class: "livefeld" }, l.map(livezeile)));
-  const ohne = an.some((s) => !TICKER[s.liga]);
+  const punkte = an.some((s) => PUNKTE.includes(s.liga));
   return [abfrageFehler && el("p", { class: "hinweis" }, "Die Spielstände konnten gerade nicht vollständig geladen werden. In einer Minute folgt ein neuer Versuch."),
-    teil(an.length ? "Läuft gerade" : "Gerade läuft kein Spiel", an.length ? "Die Spielstände werden etwa jede Minute abgefragt und können sich verzögern." + (ohne ? " Bei Championship, La Liga, NFL, NBA und UFC gibt es keine kostenlose Quelle für Spielstände. Dort zeigt „Live“ nur, dass die Startzeit erreicht ist." : "") : "Sobald ein Spiel aus einer der Ligen beginnt, erscheint es hier von selbst.", an),
+    teil(an.length ? "Läuft gerade" : "Gerade läuft kein Spiel", an.length ? "Diese Seite aktualisiert sich jede Minute. Spielstände können sich verzögern." + (punkte && !ablage?.pause ? ` Bei NFL, NBA, La Liga und Championship kommt ${ablage?.takt ? `etwa alle ${ablage.takt} Minuten` : "in größeren Abständen"} ein neuer Stand dazu.` : "") : "Sobald ein Spiel aus einer der Ligen beginnt, erscheint es hier von selbst.", an),
     naechste.length > 0 && el("section", { class: "abschnitt" }, el("h2", {}, "Als Nächstes"), el("ul", { class: "feld naechste" }, naechste.map((s) => el("li", {}, el("time", { datetime: s.anstoss }, wann(new Date(s.anstoss))), el("b", {}, `${s.heim.kurz} gegen ${s.gast.kurz}`), el("span", { class: "leise" }, s.liga === "bl1" ? "1. Bundesliga" : NAME[s.liga] || SPORT[s.liga]))))),
     fertig.length > 0 && teil("Heute beendet", null, fertig),
-    el("p", { class: "leise" }, "Spielstände: ", extern("https://www.openligadb.de/", {}, "OpenLigaDB"), " (ODbL), von Freiwilligen gepflegt. Dein Browser fragt sie direkt dort ab, dabei wird deine IP-Adresse übertragen.")].filter(Boolean);
+    el("p", { class: "leise" }, "Spielstände: ", extern("https://www.openligadb.de/", {}, "OpenLigaDB"), " (ODbL) für Bundesliga, Premier League und Champions League, von Freiwilligen gepflegt, sonst ", extern("https://the-odds-api.com/", {}, "The Odds API"), ". Dein Browser holt sie bei OpenLigaDB und GitHub ab, dabei wird deine IP-Adresse übertragen.")].filter(Boolean);
+}
+
+/* ---------- Trefferbilanz ---------- */
+function bilanz() {
+  const d = daten, tag = (t) => datum({ day: "numeric", month: "long", year: "numeric" }).format(new Date(t)), liga = (l) => l === "bl1" ? "1. Bundesliga" : NAME[l] || SPORT[l];
+  const wahl = (x) => x.tipp ? x.gast : x.heim, punkte = (n, w, k) => el("div", { class: k }, el("dt", {}, n), el("dd", {}, w)), fertig = d.quote != null;
+  const teile = [el("section", { class: "abschnitt" }, el("h2", {}, fertig ? `${d.quote}\u00a0% waren richtig` : "Die Bilanz wird gerade aufgebaut"),
+    el("p", {}, `Gezählt werden die Ereignisse aus der Liste des Payout-Rechners, die vor Beginn bei mindestens ${d.ab}\u00a0% standen, seit dem ${tag(d.seit)}. ` + (fertig ? `Bei ${d.gewertet} Ereignissen liegt die wahre Trefferquote mit 95\u00a0% Sicherheit zwischen ${d.spanne[0]} und ${d.spanne[1]}\u00a0%.` : `Eine Trefferquote steht hier ab ${d.noetig} gewerteten Ereignissen. Vorher wäre sie vor allem Zufall.`)),
+    el("dl", { class: "zaehler" }, punkte("Gewertet", fertig ? String(d.gewertet) : `${d.gewertet} von ${d.noetig}`), punkte("Richtig", String(d.richtig), "plus"), punkte("Falsch", String(d.falsch), "minus"), fertig && punkte("Vorhergesagt", `${d.erwartet}\u00a0%`)),
+    !fertig && el("span", { class: "sammeln", role: "img", "aria-label": `${d.gewertet} von ${d.noetig} Ereignissen gesammelt` }, el("i", { style: `width:${100 * Math.min(1, d.gewertet / d.noetig)}%` })))];
+  if (fertig) teile.push(el("section", { class: "abschnitt" }, el("h2", {}, "Im Einzelnen"), el("p", {}, `Gut sind die Prozente, wenn die Trefferquote zur Vorhersage passt: Bei ${d.erwartet}\u00a0% im Schnitt sollten etwa ${d.erwartet} von 100 eintreten, nicht alle.`),
+    tabelle(["Vorhersage", "Gewertet", "Richtig"], d.stufen.map((s) => [`${s.von} bis ${s.bis}\u00a0%`, s.gewertet, s.gewertet ? `${s.richtig} (${Math.round(100 * s.richtig / s.gewertet)}\u00a0%)` : "–"])),
+    tabelle(["Liga", "Gewertet", "Richtig"], d.ligen.map((l) => [liga(l.liga), l.gewertet, l.richtig]))));
+  const zeile = (x) => el("li", {}, "richtig" in x ? el("span", { class: "urteil " + (x.richtig ? "ja" : "nein") }, x.richtig ? "Richtig" : "Falsch") : el("time", { datetime: x.anstoss }, Date.parse(x.anstoss) < Date.now() ? "Endstand fehlt noch" : wann(new Date(x.anstoss))),
+    el("span", { class: "was" }, el("b", {}, `Sieg ${wahl(x)}`), el("small", {}, `${x.heim} gegen ${x.gast}${x.ergebnis ? ` ${x.ergebnis[0]}:${x.ergebnis[1]}` : ""}, ${liga(x.liga)}${"richtig" in x ? `, ${F.kurz.format(new Date(x.anstoss))}` : ""}`)), el("b", { class: "zahl" }, `${zahl(x.prozent)}\u00a0%`));
+  const teil = (h, t, l) => el("section", { class: "abschnitt" }, el("h2", {}, h), el("p", {}, t), l.length > 0 && el("ul", { class: "feld bilanzliste" }, l.map(zeile)));
+  teile.push(teil("Letzte Spiele", d.letzte.length ? "Rechts steht die letzte Vorhersage vor Beginn." : "Noch ist kein Ereignis gewertet. Ergebnisse kommen meist einen bis drei Tage nach dem Spiel dazu, weil erst der geprüfte Endstand zählt.", d.letzte));
+  if (d.offen.length) teile.push(teil("Noch offen", "Diese Ereignisse stehen bei mindestens " + d.ab + "\u00a0%. Es zählt der letzte Wert vor Beginn, bis dahin kann sich die Liste noch ändern.", d.offen));
+  return teile;
 }
 
 /* ---------- Wahrscheinliche Startelf ---------- */
