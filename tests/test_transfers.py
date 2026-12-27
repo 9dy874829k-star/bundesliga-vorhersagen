@@ -267,3 +267,8 @@ def test_nba_ohne_trainer_und_eigene_beitraege_der_seite():
              us("Hoops Rumors Front Office Subscriber Chat Transcript: 12/24/2026", "Sat, 26 Dec 2026 21:07:19 +0000", "Front Office Chats"),
              us("Hoops Rumors Glossary: Starter Criteria", "Sat, 26 Dec 2026 21:07:19 +0000", "Hoops Rumors Glossary"), us("And-Ones: Hezonja, TV Deal", "Sat, 26 Dec 2026 21:07:19 +0000", "Mario Hezonja"))
     assert [(x["titel"], x["genannt"]) for x in transfers.lies_us(f, J, "nba")[0]] == [("Knicks Notes: Towns, Trade Talk, Brown", ["Karl-Anthony Towns"])]
+
+
+def test_kurzmeldung_zum_neuen_datenformat():
+    z = {"fehler": "NBA: Timeout", "sport": {"fussball": {"geruechte": [1, 2], "vollzogen": [1]}, "nba": {"geruechte": [], "vollzogen": [1]}}}
+    assert transfers.kurzmeldung(z) == "Transfer-News: fussball 2 Gerüchte, 1 vollzogen; nba 0 Gerüchte, 1 vollzogen. Hinweis: NBA: Timeout"

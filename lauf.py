@@ -70,7 +70,7 @@ def main():
             t = transfers.laden(HIER)
             if a.alles or transfers.faellig(jetzt, t):
                 t = transfers.laufen(t, jetzt, q); transfers.speichern(HIER, t); mehr = True
-                print(f"Transfer-News: {len(t['news'])} Schlagzeilen, {len(t['nba'])} NBA-Wechsel" + (f". Hinweis: {t['fehler']}" if t["fehler"] else ""))
+                print(transfers.kurzmeldung(t))
         except Exception as f:
             print("Hinweis: Transfer-News nicht aktualisiert:", type(f).__name__, f, file=sys.stderr)
     except (DatenFehler, QuellenFehler) as f:

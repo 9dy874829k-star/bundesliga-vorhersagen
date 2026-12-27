@@ -266,6 +266,11 @@ def laden(wurzel):
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
 
 
+def kurzmeldung(z):
+    """Eine Zeile für das Protokoll des Laufs."""
+    return "Transfer-News: " + "; ".join(f"{s} {len(v['geruechte'])} Gerüchte, {len(v['vollzogen'])} vollzogen" for s, v in z["sport"].items()) + (f". Hinweis: {z['fehler']}" if z.get("fehler") else "")
+
+
 def faellig(jetzt, z):
     return not z.get("versuch") or jetzt - dt.datetime.fromisoformat(z["versuch"]) >= TAKT
 
