@@ -22,6 +22,12 @@ Premier League, Championship, La Liga, La Liga 2, Champions League, NFL, NBA, UF
 - Formel 1: nur eigenes Modell, keine Quoten.
 - Test: `weitere_testen.py`, Ergebnis in `ergebnisse/weitere.json`. Schon getestete Ligen werden nicht erneut getestet. Für `rohdaten/`: `E0_*.csv`, `E1_*.csv`, `SP1_*.csv` und `SP2_*.csv` von Football-Data.co.uk, `nfl.csv` von nflverse (games.csv), `f1db-*.csv` von f1db.
 
+## Transfer-News und Payout-Rechner
+
+- Transfer-News (`betrieb/transfers.py`): Überschrift, Zeit und Link aus dem RSS-Feed von FussballTransfers.com, tagsüber alle zwei Stunden, höchstens sieben Tage alt. Dazu einmal täglich die vollzogenen NBA-Wechsel der letzten 30 Tage aus der englischen Wikipedia (CC BY-SA 4.0). Eine ausdrückliche Erlaubnis von FussballTransfers.com zur Anzeige der Schlagzeilen liegt nicht vor. Fällt eine Quelle aus, bleiben die letzten Werte stehen, die Vorhersagen sind nicht betroffen.
+- Payout-Rechner (nur `site/app.js`): Ausgänge ab 50 % mit der Sicherheit hoch und vorhandener Quote. Gerechnet wird im Browser, nichts wird gespeichert, es gibt keine Links zu Wettanbietern.
+- Nur Fälliges von Hand starten, ohne zusätzliche Quotenabrufe: bei „Run workflow“ den Haken „Alles neu berechnen“ entfernen.
+
 ## Logos
 
 Dateien liegen in `site/logos/<gruppe>/<name>.webp` (Gruppen `fussball`, `nfl`, `nba`, `f1`), der Name ist der angezeigte Kurzname klein, ohne Akzente und mit Bindestrichen (`Union Berlin` wird `union-berlin`). Fehlt eine Datei, steht dort nur der Name. Nach dem Hinzufügen oder Löschen `python3 versionen.py` aufrufen.

@@ -6,7 +6,7 @@
 """
 import argparse, datetime as dt, json, os, sys
 from pathlib import Path
-from betrieb import ligen, weitere
+from betrieb import ligen, transfers, weitere
 from betrieb.ablage import laden, speichern
 from betrieb.ablauf import laufen
 from betrieb.planung import offene_endwerte
@@ -66,6 +66,13 @@ def main():
             mehr = weitere_ligen(q, jetzt, a.alles)
         except Exception as f:      # darf die Bundesliga nie aufhalten
             mehr = False; print("Hinweis: Weitere Ligen nicht aktualisiert:", type(f).__name__, f, file=sys.stderr)
+        try:
+            t = transfers.laden(HIER)
+            if a.alles or transfers.faellig(jetzt, t):
+                t = transfers.laufen(t, jetzt, q); transfers.speichern(HIER, t); mehr = True
+                print(f"Transfer-News: {len(t['news'])} Schlagzeilen, {len(t['nba'])} NBA-Wechsel" + (f". Hinweis: {t['fehler']}" if t["fehler"] else ""))
+        except Exception as f:
+            print("Hinweis: Transfer-News nicht aktualisiert:", type(f).__name__, f, file=sys.stderr)
     except (DatenFehler, QuellenFehler) as f:
         print("ABGEBROCHEN, die letzte Version bleibt online:", f, file=sys.stderr); return 1
     print("nichts fällig" if not e else f"{len(e.punkte)} Vorhersagen berechnet, davon {sum(x['final'] for x in e.punkte)} Endwerte")

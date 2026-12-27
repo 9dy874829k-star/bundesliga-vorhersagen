@@ -2,16 +2,13 @@
 import csv, datetime as dt, email.utils, io, json, os, time, urllib.error, urllib.parse, urllib.request, zipfile
 from modell.daten import BERLIN, LIGEN, VEREINE, _aus_fd, _aus_ol, _quoten, anstosszeit
 from modell.markt import marktwahrscheinlichkeit
+from .fehler import QuellenFehler
 from .ligen import LIGEN as WEITERE
 from .namen import verein_aus_quoten
 
 BOERSEN = {"betfair_ex_eu", "betfair_ex_uk", "betfair_ex_au", "matchbook", "smarkets"}
 SPORT = {"bl1": "soccer_germany_bundesliga", "bl2": "soccer_germany_bundesliga2"}
 FRISCH = dt.timedelta(hours=24)
-
-
-class QuellenFehler(Exception):
-    pass
 
 
 def _zeit(s):
@@ -151,6 +148,15 @@ class Quellen:
         weiter = {x["from"]: x["to"] for k in ("normalized", "redirects") for x in q.get(k, [])}
         ziel = lambda t: ziel(weiter[t]) if t in weiter else t
         return {t: inhalt[ziel(t)] for t in titel if ziel(t) in inhalt}
+
+    def transferfeed(self):
+        return self._hole("https://www.fussballtransfers.com/rss-feed", "FussballTransfers.com")[0]
+
+    def nba_wechsel(self, titel):
+        t = self._wikipedia([titel]).get(titel)
+        if not t:
+            raise QuellenFehler("Wikipedia: Liste der NBA-Wechsel nicht gefunden")
+        return t
 
     def ufc_events(self):
         """Zwei Abrufe: die Liste der Veranstaltungen und ihre Seiten zusammen."""

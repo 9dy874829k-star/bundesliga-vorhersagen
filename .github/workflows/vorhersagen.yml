@@ -9,6 +9,11 @@ on:
     branches: [main]
     paths: ["ausfaelle.json"]
   workflow_dispatch:
+    inputs:
+      alles:
+        description: Alles neu berechnen (verbraucht Quotenabrufe), sonst nur Fälliges
+        type: boolean
+        default: true
 permissions:
   contents: read
 concurrency:                       # nie zwei Läufe gleichzeitig
@@ -34,7 +39,7 @@ jobs:
         if: steps.pruefung.outputs.faellig == 'true' || github.event_name == 'workflow_dispatch'
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          ALLES: ${{ github.event_name == 'workflow_dispatch' && '--alles' || '' }}
+          ALLES: ${{ inputs.alles && '--alles' || '' }}
         run: |
           python3 -m venv "$RUNNER_TEMP/umgebung"
           "$RUNNER_TEMP/umgebung/bin/pip" install --quiet -r requirements.txt

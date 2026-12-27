@@ -19,18 +19,20 @@ function el(name, eigenschaften, ...kinder) {
   return e;
 }
 
-const SPORT = { bundesliga: "Bundesliga", epl: "Premier League", laliga: "La Liga", ucl: "Champions League", nfl: "NFL", nba: "NBA", ufc: "UFC", f1: "Formel 1" };
+const SPORT = { bundesliga: "Bundesliga", epl: "Premier League", laliga: "La Liga", ucl: "Champions League", nfl: "NFL", nba: "NBA", ufc: "UFC", f1: "Formel 1", transfers: "Transfer-News", rechner: "Payout-Rechner" };
 // Zweite Leiste: Auswahl in der Adresse -> Liga. Ohne Auswahl sind beide Ligen zu sehen
-const LIGA = { bl1: ["bundesliga", "bl1"], bl2: ["bundesliga", "bl2"], epl1: ["epl", "epl"], elc: ["epl", "elc"], laliga1: ["laliga", "laliga"], laliga2: ["laliga", "laliga2"] };
-const NAME = { epl: "Premier League", elc: "Championship", laliga: "La Liga", laliga2: "La Liga 2" };
+const LIGA = { bl1: ["bundesliga", "bl1"], bl2: ["bundesliga", "bl2"], epl1: ["epl", "epl"], elc: ["epl", "elc"], laliga1: ["laliga", "laliga"], laliga2: ["laliga", "laliga2"],
+  tde: ["transfers", "Deutschland"], ten: ["transfers", "England"], tes: ["transfers", "Spanien"], tnba: ["transfers", "NBA"] };
+const NAME = { bl1: "Bundesliga", bl2: "2. Bundesliga", nfl: "NFL", epl: "Premier League", elc: "Championship", laliga: "La Liga", laliga2: "La Liga 2" };
 const suche = new URLSearchParams(location.search).get("liga") || "";
 let sport = SPORT[suche] ? suche : LIGA[suche]?.[0] || "bundesliga", liga = LIGA[suche] ? suche : "", offen = (location.hash.match(/^#spiel-([a-z0-9-]+)$/) || [])[1] || null;
 let daten = null;
 const geladen = new Map(), verlauf = new Map();
-const dateien = (s) => s === "epl" ? ["epl", "elc"] : s === "laliga" ? ["laliga", "laliga2"] : [s];
+const dateien = (s) => s === "epl" ? ["epl", "elc"] : s === "laliga" ? ["laliga", "laliga2"] : s === "rechner" ? ["bundesliga", "epl", "elc", "laliga", "laliga2", "nfl"] : [s];
+const pfad = (d) => d === "bundesliga" ? "daten/spiele.json" : d === "transfers" ? "daten/transfers.json" : `daten/ligen/${d}.json`;
 // Daten der Auswahl. Bei zwei Ligen werden die Spiele nach Anstoß gemischt
 function auswahl() {
-  const teile = dateien(sport).filter((d) => sport === "bundesliga" || !liga || LIGA[liga][1] === d).map((d) => geladen.get(d)).filter(Boolean);
+  const teile = dateien(sport).filter((d) => dateien(sport).length < 2 || !liga || LIGA[liga][1] === d).map((d) => geladen.get(d)).filter(Boolean);
   if (teile.length < 2) return teile[0] || null;
   const frueh = (k) => teile.map((t) => t[k]).filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
   return { stand: frueh("stand"), spaeter: frueh("spaeter"), ohne_werte: teile.reduce((n, t) => n + (t.ohne_werte || 0), 0), fehler: teile.filter((t) => t.fehler).map((t) => `${t.name}: ${t.fehler}`).join("; "),
@@ -138,11 +140,76 @@ function logo(name, gruppe = sport === "nfl" || sport === "nba" ? sport : sport 
 
 // Die Markierungen der beiden Leisten gleiten zur Auswahl
 function markieren(gleiten = true) {
-  for (const leiste of document.querySelectorAll(".sportarten, .filter:not([hidden])")) {
+  for (const leiste of document.querySelectorAll(".sportarten, .extras, .filter:not([hidden])")) {
     const m = leiste.querySelector(".marke"), b = leiste.querySelector("[aria-pressed=true]");
+    if (!b) { m.classList.remove("gleitet"); m.style.width = "0"; continue; }      // Auswahl liegt in der anderen Leiste
     m.classList.toggle("gleitet", gleiten && m.offsetWidth > 0);      // beim ersten Zeigen ohne Bewegung
     m.style.width = b.offsetWidth + "px"; m.style.transform = `translateX(${b.offsetLeft}px)`;
   }
+}
+
+/* ---------- Transfer-News ---------- */
+function transfers() {
+  const land = liga && LIGA[liga][1], teile = [], news = (daten.news || []).filter((n) => !land || n.laender.includes(land)), nba = daten.nba || [];
+  if (land !== "NBA") {
+    const tage = new Map();
+    for (const n of news) { const k = F.key.format(new Date(n.zeit)); tage.set(k, [...(tage.get(k) || []), n]); }
+    teile.push(el("section", { class: "abschnitt" }, el("h2", {}, land ? `Transfer-News aus ${land}` : "Transfer-News im Fußball"),
+      el("p", {}, news.length ? "Schlagzeilen von FussballTransfers.com, vieles davon sind Gerüchte. Ein Klick öffnet den Artikel dort." : "Zurzeit sind keine Schlagzeilen verfügbar. Der nächste Abruf läuft automatisch."),
+      [...tage.values()].map((t) => { const d = new Date(t[0].zeit); return el("div", { class: "tag" }, el("h3", {}, `${F.wochentag.format(d)}, ${F.tag.format(d)}`),
+        el("ul", { class: "feld meldungen" }, t.map((n) => el("li", {}, el("a", { href: n.link, target: "_blank", rel: "noopener noreferrer" }, el("time", { datetime: n.zeit }, F.uhr.format(new Date(n.zeit))), el("b", {}, n.titel), el("span", {}, n.laender.join(", "))))))); })));
+  }
+  if (!land || land === "NBA") teile.push(el("section", { class: "abschnitt" }, el("h2", {}, "Vollzogene Wechsel in der NBA"),
+    el("p", {}, nba.length ? "Trades, Verträge und Entlassungen der letzten 30 Tage." : "Zurzeit sind keine NBA-Wechsel verfügbar."),
+    nba.length && el("ul", { class: "feld wechsel" }, nba.map((w) => { const d = new Date(w.tag + "T12:00:00Z"), team = (n) => el("span", { class: "verein" }, logo(n.endsWith("Trail Blazers") ? "Trail Blazers" : n.split(" ").at(-1), "nba"), n);
+      return el("li", {}, el("p", { class: "leise" }, `${w.art}, ${F.tag.format(d)}`), w.seiten
+        ? el("div", { class: "seiten" }, w.seiten.map((s) => el("div", {}, team(s.team), el("span", { class: "leise" }, "bekommt "), s.erhaelt.join(", "))))
+        : el("div", { class: "seiten" }, el("div", {}, el("b", {}, w.spieler), w.zu && team(w.zu), w.zu === w.von ? el("span", { class: "leise" }, "bleibt beim Team") : w.von && el("span", { class: "leise" }, w.zu ? `vorher ${w.von}` : `verlässt ${w.von}`)))); })),
+    nba.length && el("p", { class: "leise quelle" }, "Quelle: ", el("a", { href: "https://en.wikipedia.org/wiki/" + encodeURIComponent((daten.nba_titel || "National Basketball Association").replaceAll(" ", "_")), rel: "noopener noreferrer" }, "englische Wikipedia"), " (CC BY-SA 4.0), übersetzt und gekürzt.")));
+  return teile;
+}
+
+/* ---------- Payout-Rechner: rechnet nur im Browser, nichts wird gespeichert ---------- */
+const einsatz = el("input", { type: "text", inputmode: "decimal", id: "einsatz", autocomplete: "off", value: "10", oninput: () => rechne() });
+const ergebnis = el("div", { class: "ergebnis", "aria-live": "polite" });
+const euro = (x) => x.toLocaleString("de-DE", { style: "currency", currency: "EUR" });
+let gewaehlt = null, wette = null;
+const betrag = (t) => { const r = t.replace(/[\s€]/g, ""), x = Number(/^\d{1,3}(\.\d{3})+(,\d*)?$/.test(r) ? r.replaceAll(".", "").replace(",", ".") : r.replace(",", ".")); return r && x > 0 && x <= 1e6 ? Math.round(100 * x) / 100 : null; };
+
+function ereignisse(spiele) {
+  return spiele.filter((s) => Date.now() < Date.parse(s.anstoss) && s.sicherheit.stufe === "hoch" && s.markt?.quote).map((s) => {
+    const p = s.vorhersage.prozent, i = p.indexOf(Math.max(...p));
+    return { s, i, p: p[i], quote: s.markt.quote[i], team: i ? s.gast : s.heim, marge: 1 - 1 / s.markt.quote.reduce((a, q) => a + 1 / q, 0) };
+  }).filter((e) => e.p >= 50 && (zwei(e.s) || e.i !== 1)).sort((a, b) => b.p - a.p || Date.parse(a.s.anstoss) - Date.parse(b.s.anstoss));
+}
+
+function rechne() {
+  const x = betrag(einsatz.value), art = wette.s.vorhersage.art;
+  einsatz.setAttribute("aria-invalid", String(x == null));
+  if (x == null) return ergebnis.replaceChildren(el("p", { class: "leise" }, "Gib einen Betrag zwischen 0,01 € und 1.000.000 € ein."));
+  const aus = Math.round(100 * x * wette.quote) / 100, posten = (n, w, k) => el("div", { class: k }, el("dt", {}, n), el("dd", {}, w));
+  ergebnis.replaceChildren(el("dl", {}, posten("Auszahlung, wenn es eintritt", euro(aus), "gross"), posten("Davon Gewinn", "+" + euro(aus - x), "plus"), posten("Verlust, wenn es nicht eintritt", "\u2212" + euro(x), "minus")),
+    el("span", { class: "balken" }, el("i", { style: `flex:${wette.p} 0 0;background:var(--heim)` }), el("i", { style: `flex:${100 - wette.p} 0 0;background:var(--gast)` })),
+    el("p", {}, `Tritt ein: ${prozent(wette.p, art)}. Tritt nicht ein: ${prozent(100 - wette.p, art)}.`),
+    el("p", { class: "leise" }, `In der Quote stecken ${zahl(100 * wette.marge)}\u00a0% Marge der Anbieter. Auf Dauer verlierst du mit solchen Wetten deshalb im Schnitt Geld.`));
+}
+
+function rechner(spiele) {
+  const liste = ereignisse(spiele);
+  if (!liste.length) return [el("section", { class: "abschnitt" }, el("h2", {}, "Zurzeit kein passendes Ereignis"), el("p", {}, "Hier stehen Ausgänge ab 50 % mit der Sicherheit hoch, für die es aktuelle Quoten gibt. Sobald es welche gibt, erscheinen sie automatisch."))];
+  wette = liste.find((e) => String(e.s.id) === gewaehlt) || liste[0]; gewaehlt = String(wette.s.id);
+  const titel = (e) => `Sieg ${e.team.kurz}`, spiel = (e) => `${e.s.heim.kurz} gegen ${e.s.gast.kurz}`;
+  rechne();
+  return [el("section", { class: "abschnitt rechner" },
+    el("div", { class: "kopfzeile" }, el("h2", {}, "Wahrscheinlichste Ereignisse"), el("p", {}, "Ausgänge ab 50 % mit der Sicherheit hoch: Markt und eigenes Modell sind sich einig. Sicher ist trotzdem keiner davon. Wähle ein Ereignis und gib deinen Betrag ein.")),
+    el("div", { class: "karte" }, el("h3", {}, "Payout-Rechner"), el("p", { class: "wahl" }, el("b", {}, titel(wette)), el("span", {}, `${spiel(wette)}, ${wann(new Date(wette.s.anstoss))}`)),
+      el("div", { class: "eingabe" }, el("label", { for: "einsatz" }, "Betrag in Euro"), einsatz, el("span", {}, "Quote ", el("b", {}, zahl(wette.quote, 2)))), ergebnis,
+      el("p", { class: "leise" }, `Quote: Mittel aus ${wette.s.markt.anbieter} Anbietern, Stand ${wann(new Date(wette.s.markt.stand))}. Deine kann abweichen. Eine Wettsteuer ist nicht eingerechnet.`)),
+    el("ul", { class: "feld ereignisse" }, liste.map((e) => el("li", {}, el("button", { type: "button", class: "ereignis", "data-id": e.s.id, "aria-pressed": String(e === wette), onclick: () => { gewaehlt = String(e.s.id); zeichnen(); if (innerWidth <= 736) document.querySelector(".karte").scrollIntoView({ block: "center", behavior: "smooth" }); } },
+      logo(e.team.kurz, e.s.liga === "nfl" ? "nfl" : "fussball") || el("span"),
+      el("span", { class: "was" }, el("b", {}, titel(e)), el("span", {}, `${spiel(e)}, ${wann(new Date(e.s.anstoss))}, ${NAME[e.s.liga]}`)),
+      el("span", { class: "strich" }, el("i", { style: `width:${e.p}%` })),
+      el("span", { class: "wert" }, prozent(e.p, e.s.vorhersage.art)), el("span", { class: "quote" }, "Quote ", el("b", {}, zahl(e.quote, 2))))))))];
 }
 
 function zeichnen() {
@@ -156,9 +223,11 @@ function zeichnen() {
   const stand = daten.stand && new Date(daten.stand), alt = stand && Date.now() - stand > 26 * 60 * MINUTE, teile = [];
   document.getElementById("stand").textContent = stand ? "Letzte Aktualisierung: " + wann(stand) : "Noch keine Aktualisierung";
   if (alt) teile.push(el("p", { class: "hinweis" }, `Die Vorhersagen sind älter als ein Tag. Die letzte Aktualisierung war ${wann(stand)}.`));
-  if (sport !== "bundesliga" && daten.fehler) teile.push(el("p", { class: "hinweis" }, `Beim letzten Abruf gab es ein Problem: ${daten.fehler}. Gezeigt werden die letzten verfügbaren Werte.`));
+  if (sport !== "bundesliga" && sport !== "rechner" && daten.fehler) teile.push(el("p", { class: "hinweis" }, `Beim letzten Abruf gab es ein Problem: ${daten.fehler}. Gezeigt werden die letzten verfügbaren Werte.`));
   if (sport === "f1") teile.push(...formel1());
   else if (sport === "ufc") teile.push(...ufc());
+  else if (sport === "transfers") teile.push(...transfers());
+  else if (sport === "rechner") teile.push(...rechner(s));
   else if (!s.length) teile.push(el("section", { class: "abschnitt" }, el("h2", {}, daten.ohne_werte ? "Noch keine Quoten" : "Keine Spiele in den nächsten 21 Tagen"), el("p", {}, daten.ohne_werte ? `${daten.ohne_werte} ${daten.ohne_werte === 1 ? "Termin steht" : "Termine stehen"} an, aber es gibt noch keine Quoten von mindestens drei Anbietern.` : daten.spaeter ? `Der nächste Termin ist am ${F.wochentag.format(new Date(daten.spaeter))}, ${F.tag.format(new Date(daten.spaeter))}. Vorhersagen erscheinen ab 21 Tage vorher.` : "Sobald wieder etwas ansteht, erscheint es hier automatisch.")));
   else {
     const n = ungefaehr[0];
@@ -166,8 +235,11 @@ function zeichnen() {
     if (n) teile.push(abschnitt(genau.length ? "In 8 bis 21 Tagen" : `Weiter geht es am ${F.wochentag.format(new Date(n.anstoss))}, ${F.tag.format(new Date(n.anstoss))}`,
       (genau.length ? "" : `In den nächsten 7 Tagen ist kein Spiel. `) + "Ungefähre Werte, auf 5 % gerundet. Bis zum Beginn kann sich noch viel ändern." + (genau.length ? "" : " " + erklaerung(n)), ungefaehr));
   }
-  if (s.length && daten.ohne_werte && sport !== "ufc") teile.push(el("p", { class: "leise" }, `Für ${daten.ohne_werte} weitere ${daten.ohne_werte === 1 ? "Begegnung" : "Begegnungen"} gibt es noch keine Quoten von mindestens drei Anbietern.`));
+  if (s.length && daten.ohne_werte && sport !== "ufc" && sport !== "rechner") teile.push(el("p", { class: "leise" }, `Für ${daten.ohne_werte} weitere ${daten.ohne_werte === 1 ? "Begegnung" : "Begegnungen"} gibt es noch keine Quoten von mindestens drei Anbietern.`));
+  const tippt = document.activeElement === einsatz, wahlFokus = document.activeElement?.closest?.(".ereignis")?.dataset.id;
   document.getElementById("inhalt").replaceChildren(...teile);
+  if (tippt) einsatz.focus({ preventScroll: true });
+  if (wahlFokus) document.querySelector(`.ereignis[data-id="${wahlFokus}"]`)?.focus({ preventScroll: true });
   if (offen) details(offen);
   if (fokus) document.querySelector(`#${fokus} .zeile`)?.focus({ preventScroll: true });
 }
@@ -247,6 +319,17 @@ function verlaufsgraph(ziel, punkte, s, namen) {
     svg.append(el("text", { class: "achse", x: x(p.t) + 6, y: O + 10, "text-anchor": "end", style: "font-weight:650;fill:var(--tinte)" }, "Endwert")); });
   const faden = el("line", { class: "faden", y1: O, y2: H - U, visibility: "hidden" }), marken = W.map(([, f]) => el("circle", { r: 5, fill: `var(${f})`, stroke: "var(--flaeche)", "stroke-width": 2, visibility: "hidden" }));
   svg.append(faden, ...marken);
+  const popup = el("div", { class: "popup", hidden: true, "aria-hidden": "true" }), buehne = el("div", { class: "buehne" }, svg, popup);
+  // Was sich gegenüber der Berechnung davor geändert hat
+  const aenderung = (i) => {
+    const p = P[i], v = P[i - 1], d = p.prozent.map((x, k) => v ? Math.round(10 * (x - v.prozent[k])) / 10 : null), still = v && d.every((x) => !x);
+    popup.replaceChildren(el("b", {}, wann(new Date(p.t)) + (p.final ? ", Endwert" : "")),
+      ...namen.map((n, k) => el("span", { class: "reihe" }, el("i", { style: `background:var(${W[k][1]})` }), el("span", {}, n), el("b", {}, prozent(p.prozent[k], p.art)), el("em", { class: d[k] > 0 ? "hoch" : d[k] < 0 ? "runter" : null }, d[k] == null ? "" : d[k] ? `${d[k] > 0 ? "+" : "\u2212"}${zahl(Math.abs(d[k]))}` : "\u00b10"))),
+      el("small", {}, !v ? "Erste Berechnung" : still ? "Unverändert seit der Berechnung davor" : p.art !== v.art ? "Punkte seit der Berechnung davor, erstmals genau statt gerundet" : "Punkte seit der Berechnung davor"));
+    popup.hidden = false;
+    const f = svg.clientWidth / B, links = x(p.t) * f, w = popup.offsetWidth, rechts = links + 14 + w <= svg.clientWidth;
+    popup.style.left = `${rechts ? links + 14 : Math.max(0, links - 14 - w)}px`;
+  };
   let wahl = letzter;
   const zeige = (i, aktiv) => {
     wahl = Math.max(0, Math.min(letzter, i)); const p = P[wahl];
@@ -254,6 +337,7 @@ function verlaufsgraph(ziel, punkte, s, namen) {
     ablesung.textContent = `${aktiv ? "" : p.final ? "" : "Zuletzt berechnet: "}${wann(new Date(p.t))}${p.final ? ", Endwert" : ""}${p.art === "ungefähr" ? ", ungefähr" : ""}`;
     faden.setAttribute("x1", x(p.t)); faden.setAttribute("x2", x(p.t)); faden.setAttribute("visibility", aktiv ? "visible" : "hidden");
     marken.forEach((c, k) => { c.setAttribute("cx", x(p.t)); c.setAttribute("cy", y(p.prozent[k])); c.setAttribute("visibility", aktiv ? "visible" : "hidden"); });
+    if (aktiv) aenderung(wahl); else popup.hidden = true;
   };
   const maus = (e) => { const r = svg.getBoundingClientRect(), q = (e.clientX - r.left) * B / r.width; let b = 0; P.forEach((p, i) => { if (Math.abs(x(p.t) - q) < Math.abs(x(P[b].t) - q)) b = i; }); zeige(b, true); };
   svg.addEventListener("pointermove", maus); svg.addEventListener("pointerdown", maus);
@@ -261,7 +345,7 @@ function verlaufsgraph(ziel, punkte, s, namen) {
   svg.addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowRight: 1, Home: -1e9, End: 1e9 }[e.key]; if (d) { e.preventDefault(); zeige(wahl + d, true); } });
   svg.addEventListener("blur", () => zeige(letzter, false));
   zeige(letzter, false);
-  ziel.replaceChildren(legende, ablesung, svg,
+  ziel.replaceChildren(legende, ablesung, buehne,
     P.length === 1 ? el("p", { class: "leise", style: "margin:.5rem 0 0" }, "Bisher gibt es eine Berechnung. Die Linien entstehen mit den nächsten.") : "",
     el("details", {}, el("summary", {}, P.length === 1 ? "Als Tabelle" : `Alle ${P.length} Berechnungen als Tabelle`), tabelle(["Zeitpunkt", ...namen], [...P].reverse().map((p) => [wann(new Date(p.t)) + (p.final ? ", Endwert" : ""), ...p.prozent.map((v) => prozent(v, p.art))]))));
 }
@@ -275,7 +359,7 @@ async function hole(pfad) {
 async function laden() {
   const fuer = sport;
   try {
-    const namen = dateien(fuer), neu = await Promise.allSettled(namen.map((d) => hole(d === "bundesliga" ? "daten/spiele.json" : `daten/ligen/${d}.json`)));
+    const namen = dateien(fuer), neu = await Promise.allSettled(namen.map((d) => hole(pfad(d))));
     neu.forEach((n, i) => { if (n.status !== "fulfilled") return; if (geladen.get(namen[i])?.stand !== n.value.stand) verlauf.clear(); geladen.set(namen[i], n.value); });
     if (fuer !== sport) return;      // inzwischen wurde die Liga gewechselt
     daten = auswahl(); if (daten) zeichnen();
@@ -289,14 +373,14 @@ for (const f of document.querySelectorAll(".filter")) f.addEventListener("click"
   const b = e.target.closest("button"); if (!b) return;
   liga = b.dataset.liga; daten = auswahl(); adresse(); zeichnen();
 });
-document.getElementById("sportarten").addEventListener("click", (e) => {
+for (const leiste of document.querySelectorAll("#sportarten, #extras")) leiste.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b || b.dataset.sport === sport) return;
   sport = b.dataset.sport; liga = ""; offen = null; daten = auswahl(); adresse();
   if (!daten) { document.getElementById("inhalt").replaceChildren(); document.getElementById("stand").textContent = "Vorhersagen werden geladen."; }
   b.scrollIntoView({ block: "nearest", inline: "center" }); zeichnen(); laden();
 });
 let breite = innerWidth;
-{ const r = new ResizeObserver(() => markieren(false)); for (const l of document.querySelectorAll(".sportarten, .filter")) r.observe(l.querySelector("button")); }      // andere Schriftgröße oder nachgeladene Schrift
+{ const r = new ResizeObserver(() => markieren(false)); for (const l of document.querySelectorAll(".sportarten, .extras, .filter")) r.observe(l.querySelector("button")); }      // andere Schriftgröße oder nachgeladene Schrift
 addEventListener("resize", () => { markieren(false); if (innerWidth !== breite) { breite = innerWidth; if (offen) details(offen); } });
 zeichnen();
 document.querySelector(`[data-sport="${sport}"]`).scrollIntoView({ block: "nearest", inline: "center" });
