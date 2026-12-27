@@ -1,0 +1,131 @@
+{
+ "fussball": {
+  "werte": {
+   "basis": -1.207,
+   "klassen": {
+    "absage": -0.53,
+    "fix": 0.726,
+    "verhandlung": 0.503,
+    "abschied": 0.753
+   },
+   "nennungen": 0.681
+  },
+  "test": {
+   "art": "jede Saison mit Werten aus den übrigen Saisons vorhergesagt",
+   "meldungen": 2076,
+   "personen": 1199,
+   "saisons": {
+    "2023-24": {
+     "meldungen": 672,
+     "wechsel": 0.379,
+     "logloss": 0.6164,
+     "logloss_grundrate": 0.6644
+    },
+    "2024-25": {
+     "meldungen": 668,
+     "wechsel": 0.383,
+     "logloss": 0.6403,
+     "logloss_grundrate": 0.6666
+    },
+    "2025-26": {
+     "meldungen": 736,
+     "wechsel": 0.345,
+     "logloss": 0.6171,
+     "logloss_grundrate": 0.6472
+    }
+   },
+   "unterschied_logloss": -0.0347,
+   "intervall_95": [
+    -0.0549,
+    -0.0145
+   ],
+   "stufen": [
+    {
+     "angezeigt": 0.18,
+     "eingetreten": 0.21,
+     "meldungen": 298
+    },
+    {
+     "angezeigt": 0.27,
+     "eingetreten": 0.26,
+     "meldungen": 507
+    },
+    {
+     "angezeigt": 0.37,
+     "eingetreten": 0.37,
+     "meldungen": 684
+    },
+    {
+     "angezeigt": 0.48,
+     "eingetreten": 0.47,
+     "meldungen": 267
+    },
+    {
+     "angezeigt": 0.61,
+     "eingetreten": 0.58,
+     "meldungen": 320
+    }
+   ]
+  },
+  "hinweis": "Gezählt: Wechsel des Vereins bis Ende des Winterfensters laut späterer Offiziell-Meldung oder Wikipedia-Liste. Zuordnung automatisch, einzelne Fehler möglich."
+ },
+ "nba": {
+  "werte": {
+   "basis": -1.228,
+   "klassen": {},
+   "nennungen": 0.865
+  },
+  "test": {
+   "art": "jede Saison mit Werten aus den übrigen Saisons vorhergesagt",
+   "meldungen": 517,
+   "personen": 267,
+   "saisons": {
+    "2024-25": {
+     "meldungen": 250,
+     "wechsel": 0.308,
+     "logloss": 0.5641,
+     "logloss_grundrate": 0.6182
+    },
+    "2025-26": {
+     "meldungen": 267,
+     "wechsel": 0.326,
+     "logloss": 0.606,
+     "logloss_grundrate": 0.6319
+    }
+   },
+   "unterschied_logloss": -0.0396,
+   "intervall_95": [
+    -0.1102,
+    0.0254
+   ],
+   "stufen": [
+    {
+     "angezeigt": 0.2,
+     "eingetreten": 0.23,
+     "meldungen": 163
+    },
+    {
+     "angezeigt": 0.25,
+     "eingetreten": 0.21,
+     "meldungen": 153
+    },
+    {
+     "angezeigt": 0.36,
+     "eingetreten": 0.38,
+     "meldungen": 98
+    },
+    {
+     "angezeigt": 0.47,
+     "eingetreten": 0.51,
+     "meldungen": 47
+    },
+    {
+     "angezeigt": 0.6,
+     "eingetreten": 0.61,
+     "meldungen": 56
+    }
+   ]
+  },
+  "hinweis": "Gezählt: Trade bis zur Trade-Frist laut Wikipedia-Liste."
+ }
+}

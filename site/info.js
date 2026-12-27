@@ -29,3 +29,9 @@ fetch("daten/info.json", { cache: "no-cache" }).then((a) => { if (!a.ok) throw 0
 Promise.all(["epl", "elc", "laliga", "laliga2", "nfl", "f1"].map((l) => fetch(`daten/ligen/${l}.json`, { cache: "no-cache" }).then((a) => { if (!a.ok) throw 0; return a.json(); }))).then((ligen) => {
   fuelle("ligentest", ["Liga", "Saison", "Fälle", "Zufall", "Eigenes Modell", "Markt"], ligen.map(({ name, test: t }) => [name, t.saison, z(t.spiele, 0), z(t.logloss.gleichverteilung, 3), z(t.logloss.modell, 3), t.logloss.markt == null ? "–" : z(t.logloss.markt, 3)]));
 }).catch(() => { an("ligentest").textContent = "Die Testzahlen konnten nicht geladen werden."; });
+fetch("daten/geruechte.json", { cache: "no-cache" }).then((a) => { if (!a.ok) throw 0; return a.json(); }).then((g) => {
+  const S = [["Fußball", g.fussball], ["NBA", g.nba]], i = (t) => `${z(t.intervall_95[0], 3)} bis ${z(t.intervall_95[1], 3)}`;
+  fuelle("geruechte", ["Sportart", "Angezeigt", "Eingetreten", "Meldungen"], S.flatMap(([n, { test }]) => test.stufen.map((s) => [n, p(s.angezeigt), p(s.eingetreten), z(s.meldungen, 0)])));
+  an("geruechtetext").textContent = S.map(([n, { test: t }]) => `${n}: ${z(t.meldungen, 0)} Meldungen zu ${z(t.personen, 0)} Personen aus ${Object.keys(t.saisons).length} Saisons, jede Saison mit den Werten der anderen vorhergesagt. ` +
+    (t.intervall_95[1] < 0 ? "Die Prozente waren nachweislich genauer als eine feste Durchschnittsquote" : "Die Prozente waren etwas genauer als eine feste Durchschnittsquote, sicher nachgewiesen ist das bei so wenigen Fällen aber nicht") + ` (Abstand im Log-Loss ${z(t.unterschied_logloss, 3)}, 95-%-Intervall ${i(t)}).`).join(" ") + " Spieler und Wechsel wurden automatisch zugeordnet, einzelne Fehler sind möglich.";
+}).catch(() => { an("geruechtetext").textContent = "Die Testzahlen konnten nicht geladen werden."; });

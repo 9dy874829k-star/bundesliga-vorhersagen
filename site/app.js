@@ -22,11 +22,11 @@ function el(name, eigenschaften, ...kinder) {
 const SPORT = { bundesliga: "Bundesliga", epl: "Premier League", laliga: "La Liga", ucl: "Champions League", nfl: "NFL", nba: "NBA", ufc: "UFC", f1: "Formel 1", transfers: "Transfer-News", rechner: "Payout-Rechner" };
 // Zweite Leiste: Auswahl in der Adresse -> Liga. Ohne Auswahl sind beide Ligen zu sehen
 const LIGA = { bl1: ["bundesliga", "bl1"], bl2: ["bundesliga", "bl2"], epl1: ["epl", "epl"], elc: ["epl", "elc"], laliga1: ["laliga", "laliga"], laliga2: ["laliga", "laliga2"],
-  tde: ["transfers", "Deutschland"], ten: ["transfers", "England"], tes: ["transfers", "Spanien"], tnba: ["transfers", "NBA"] };
+  tnba: ["transfers", "nba"], tnfl: ["transfers", "nfl"], tf1: ["transfers", "f1"] };
 const NAME = { bl1: "Bundesliga", bl2: "2. Bundesliga", nfl: "NFL", epl: "Premier League", elc: "Championship", laliga: "La Liga", laliga2: "La Liga 2" };
 const suche = new URLSearchParams(location.search).get("liga") || "";
 let sport = SPORT[suche] ? suche : LIGA[suche]?.[0] || "bundesliga", liga = LIGA[suche] ? suche : "", offen = (location.hash.match(/^#spiel-([a-z0-9-]+)$/) || [])[1] || null;
-let daten = null;
+let daten = null, art = new URLSearchParams(location.search).get("art") === "vollzogen" ? "vollzogen" : "geruechte";      // zweite Leiste der Transfer-News
 const geladen = new Map(), verlauf = new Map();
 const dateien = (s) => s === "epl" ? ["epl", "elc"] : s === "laliga" ? ["laliga", "laliga2"] : s === "rechner" ? ["bundesliga", "epl", "elc", "laliga", "laliga2", "nfl"] : [s];
 const pfad = (d) => d === "bundesliga" ? "daten/spiele.json" : d === "transfers" ? "daten/transfers.json" : `daten/ligen/${d}.json`;
@@ -40,7 +40,7 @@ function auswahl() {
 }
 const zwei = (s) => s.vorhersage.prozent.length === 2;
 const ausgaenge = (s) => zwei(s) ? [AUSGANG[0], AUSGANG[2]] : AUSGANG;
-const adresse = () => history.replaceState(null, "", location.pathname + (liga || sport !== "bundesliga" ? "?liga=" + (liga || sport) : "") + (offen ? "#spiel-" + offen : ""));
+const adresse = () => history.replaceState(null, "", location.pathname + (liga || sport !== "bundesliga" ? "?liga=" + (liga || sport) : "") + (sport === "transfers" && art === "vollzogen" ? "&art=vollzogen" : "") + (offen ? "#spiel-" + offen : ""));
 
 /* ---------- Übersicht ---------- */
 function sichtbar(s) {
@@ -55,9 +55,9 @@ function zeile(s, kampf) {
   const stufen = ["niedrig", "mittel", "hoch"], n = stufen.indexOf(s.sicherheit.stufe);
   const stand = v.final ? `Final, berechnet ${v.minuten_vor_anpfiff} Minuten vor Anpfiff` : (laeuft ? "Letzter Stand, berechnet " : "Berechnet ") + wann(new Date(v.berechnet));
   return el("li", { class: "spiel" + (paarweise ? " zweiwege" : "") + (v.art === "ungefähr" ? " ungefaehr" : "") + (kampf?.haupt ? " haupt" : ""), id: "spiel-" + s.id },
-    el("button", { type: "button", class: "zeile" + (sport === "ufc" ? " ohnelogo" : ""), "aria-expanded": String(auf), "aria-controls": "details-" + s.id, onclick: () => umschalten(s.id),
+    el("button", { type: "button", class: "zeile", "aria-expanded": String(auf), "aria-controls": "details-" + s.id, onclick: () => umschalten(s.id),
       "aria-label": `${s.heim.name} gegen ${s.gast.name}, ${kampf ? rang(kampf) : wann(d)}. ${ansage}. Sicherheit ${s.sicherheit.stufe}. ${stand}. Verlauf und Details` },
-      sport !== "ufc" && (logo(s.heim.kurz) || el("span")),
+      kampf ? portraet(s.heim.name) : logo(s.heim.kurz) || el("span"),
       el("span", { class: "inhalt" }, kampf && klasse(kampf),
       el("span", { class: "paarung" }, el("span", { class: "team", title: s.heim.name }, s.heim.kurz), el("span", { class: "zeit" }, kampf ? "gegen" : laeuft ? "läuft seit " + F.uhr.format(d) : F.uhr.format(d) + " Uhr"), el("span", { class: "team", title: s.gast.name }, s.gast.kurz)),
       el("span", { class: "werte" }, el("span", {}, prozent(p[0], v.art)), !paarweise && el("span", { class: "mitte", style: `--x:${mitte}%`, title: "Unentschieden" }, prozent(p[1], v.art)), el("span", {}, prozent(p.at(-1), v.art))),
@@ -67,7 +67,7 @@ function zeile(s, kampf) {
         !s.markt && el("span", {}, "ohne Marktvergleich"),
         el("span", { class: v.final && "endwert" }, stand),
         el("span", { class: "oeffnen" }, auf ? "Schließen" : "Verlauf und Details"))),
-      sport !== "ufc" && (logo(s.gast.kurz) || el("span"))),
+      kampf ? portraet(s.gast.name) : logo(s.gast.kurz) || el("span")),
     el("div", { class: "details", id: "details-" + s.id, hidden: !auf }));
 }
 
@@ -89,11 +89,14 @@ const rang = (k) => [k.haupt && "Main Event", k.titel, k.gewicht].filter(Boolean
 const klasse = (k) => el("span", { class: "klasse" }, k.haupt && el("b", {}, "Main Event"), [k.titel, k.gewicht].filter(Boolean).join(", "));
 const amTag = (e) => { const d = e.datum && new Date(e.datum + "T12:00:00Z"); return d ? `${F.wochentag.format(d)}, ${F.tag.format(d)} ${e.datum.slice(0, 4)}` : "Termin noch offen"; };
 
+// Freigestelltes Foto wie auf einer Fight Card, ohne freies Foto ein neutraler Umriss
+const portraet = (name) => { const d = dateiname(name), da = LOGOS.ufc.includes(d); return el("span", { class: "person" + (da ? "" : " umriss") }, el("img", { src: `logos/ufc/${da ? d : "umriss"}.webp?v=${LOGO_STAND.ufc}`, alt: "" })); };
+
 function kampf(k) {
   const s = daten.spiele.find((x) => x.id === k.id);
-  return s ? zeile(s, k) : el("li", { class: "spiel zweiwege" + (k.haupt ? " haupt" : "") }, el("div", { class: "zeile ohnelogo" }, el("span", { class: "inhalt" }, klasse(k),
+  return s ? zeile(s, k) : el("li", { class: "spiel zweiwege" + (k.haupt ? " haupt" : "") }, el("div", { class: "zeile" }, portraet(k.heim), el("span", { class: "inhalt" }, klasse(k),
     el("span", { class: "paarung" }, el("span", { class: "team" }, k.heim), el("span", { class: "zeit" }, "gegen"), el("span", { class: "team" }, k.gast)),
-    el("span", { class: "balken leer" }), el("span", { class: "fuss" }, el("span", {}, "Noch keine Quoten von mindestens drei Anbietern")))));
+    el("span", { class: "balken leer" }), el("span", { class: "fuss" }, el("span", {}, "Noch keine Quoten von mindestens drei Anbietern"))), portraet(k.gast)));
 }
 
 function ufc() {
@@ -109,7 +112,7 @@ function ufc() {
   }
   if (ohne.length) teile.push(el("section", { class: "abschnitt" }, el("h2", {}, "Weitere geplante Veranstaltungen"), el("p", {}, "Hier sind noch keine Kämpfe bekannt."),
     el("ul", { class: "feld termine" }, ohne.map((e) => el("li", {}, el("b", {}, e.name), el("span", {}, `${amTag(e)}, ${e.ort}`))))));
-  teile.push(el("p", { class: "leise" }, "Veranstaltungen und Kampfkarten: ", el("a", { href: "https://en.wikipedia.org/wiki/List_of_UFC_events", rel: "noopener noreferrer" }, "englische Wikipedia"), " (CC BY-SA 4.0). Karten ändern sich oft noch kurzfristig."));
+  teile.push(el("p", { class: "leise" }, "Veranstaltungen und Kampfkarten: ", el("a", { href: "https://en.wikipedia.org/wiki/List_of_UFC_events", rel: "noopener noreferrer" }, "englische Wikipedia"), " (CC BY-SA 4.0). Karten ändern sich oft noch kurzfristig. Fotos: Wikimedia Commons, freigestellt und zugeschnitten, ", el("a", { href: "bilder.html" }, "alle Bildnachweise"), ". Ein Umriss heißt: Es gibt kein frei nutzbares Foto."));
   return teile;
 }
 
@@ -148,25 +151,45 @@ function markieren(gleiten = true) {
   }
 }
 
-/* ---------- Transfer-News ---------- */
+/* ---------- Transfer-News: nach Sportart, Gerüchte oder vollzogen ---------- */
+const TNAME = { fussball: "Fußball", nba: "NBA", nfl: "NFL", f1: "Formel 1" };
+const NACHRICHT = { fussball: "FussballTransfers.com", nba: "Hoops Rumors (englisch)", nfl: "Pro Football Rumors (englisch)", f1: "Motorsport-Total.com" };
+const PROZENTE = {
+  fussball: "Die Prozente zeigen, wie oft aus vergleichbaren Meldungen früherer Winter bis Fensterende ein Vereinswechsel wurde, egal wohin. Ohne Prozente bleiben Meldungen, die sich nicht genau einem Spieler zuordnen lassen.",
+  nba: "Die Prozente zeigen, wie oft Spieler nach vergleichbaren Meldungen früherer Saisons bis zur Trade-Frist im Februar getauscht wurden, egal wohin.",
+  nfl: "Prozente gibt es hier nicht, weil die Trade-Frist vorbei ist und eine getestete Trefferquote fehlt.",
+  f1: "Prozente gibt es hier nicht, weil es für eine getestete Trefferquote zu wenige Fahrer- und Teamwechsel gibt." };
+const extern = (href, attr, ...k) => el("a", { href, target: "_blank", rel: "noopener noreferrer", ...attr }, ...k);
+const vereinslogo = (n, g) => n && logo(g === "f1" ? n : n.endsWith("Trail Blazers") ? "Trail Blazers" : n.split(" ").at(-1), g);
+const wikilink = (titel, text) => el("a", { href: "https://en.wikipedia.org/wiki/" + encodeURIComponent(titel.replaceAll(" ", "_")), rel: "noopener noreferrer" }, text);
+
+function meldungen(liste, tag) {
+  const tage = new Map();
+  for (const n of liste) { const k = n.zeit ? F.key.format(new Date(n.zeit)) : n.tag; tage.set(k, [...(tage.get(k) || []), n]); }
+  return [...tage.values()].map((t) => { const d = new Date(t[0].zeit || t[0].tag + "T12:00:00Z"); return el("div", { class: "tag" }, el("h3", {}, `${F.wochentag.format(d)}, ${F.tag.format(d)}`),
+    el("ul", { class: "feld meldungen" }, t.map((n) => el("li", { class: n.zeit ? "" : "ohnezeit" }, extern(n.link, {}, n.zeit && el("time", { datetime: n.zeit }, F.uhr.format(new Date(n.zeit))), el("b", {}, n.titel)),
+      n.chancen?.length > 0 && el("ul", { class: "chancen" }, [...n.chancen].sort((a, b) => b[1] - a[1]).map(([name, p]) => el("li", { "aria-label": `${name}: ungefähr ${p} % Wechsel` }, el("span", {}, name), el("span", { class: "strich" }, el("i", { style: `width:${p}%` })), el("span", { class: "wert" }, prozent(p, "ungefähr")))))))) ); });
+}
+
+function wechselliste(liste, g) {
+  return el("ul", { class: "feld wechsel" }, liste.map((w) => { const team = (n) => el("span", { class: "verein" }, vereinslogo(n, g), n);
+    return el("li", {}, el("p", { class: "leise" }, w.tag ? `${w.art}, ${F.tag.format(new Date(w.tag + "T12:00:00Z"))}` : w.art), w.seiten
+      ? el("div", { class: "seiten" }, w.seiten.map((s) => el("div", {}, team(s.team), el("span", { class: "leise" }, "bekommt "), s.erhaelt.join(", "))))
+      : el("div", { class: "seiten" }, el("div", {}, el("b", {}, w.spieler), w.zu && team(w.zu), w.zu === w.von ? el("span", { class: "leise" }, "bleibt beim Team") : w.von ? el("span", { class: "leise" }, w.zu ? `vorher ${w.von}` : `verlässt ${w.von}`) : g === "f1" && el("span", { class: "leise" }, "neu als Stammfahrer")))); }));
+}
+
 function transfers() {
-  const land = liga && LIGA[liga][1], teile = [], news = (daten.news || []).filter((n) => !land || n.laender.includes(land)), nba = daten.nba || [];
-  if (land !== "NBA") {
-    const tage = new Map();
-    for (const n of news) { const k = F.key.format(new Date(n.zeit)); tage.set(k, [...(tage.get(k) || []), n]); }
-    teile.push(el("section", { class: "abschnitt" }, el("h2", {}, land ? `Transfer-News aus ${land}` : "Transfer-News im Fußball"),
-      el("p", {}, news.length ? "Schlagzeilen von FussballTransfers.com, vieles davon sind Gerüchte. Ein Klick öffnet den Artikel dort." : "Zurzeit sind keine Schlagzeilen verfügbar. Der nächste Abruf läuft automatisch."),
-      [...tage.values()].map((t) => { const d = new Date(t[0].zeit); return el("div", { class: "tag" }, el("h3", {}, `${F.wochentag.format(d)}, ${F.tag.format(d)}`),
-        el("ul", { class: "feld meldungen" }, t.map((n) => el("li", {}, el("a", { href: n.link, target: "_blank", rel: "noopener noreferrer" }, el("time", { datetime: n.zeit }, F.uhr.format(new Date(n.zeit))), el("b", {}, n.titel), el("span", {}, n.laender.join(", "))))))); })));
+  const g = LIGA[liga]?.[1] || "fussball", d = daten.sport?.[g] || { geruechte: [], vollzogen: [] }, liste = d[art], teil = (h, text, ...k) => el("section", { class: "abschnitt" }, el("h2", {}, h), el("p", {}, text), ...k);
+  if (art === "geruechte") {
+    const zahlen = liste.some((n) => n.chancen.length);
+    return [teil(`Gerüchte: ${TNAME[g]}`, liste.length ? `Schlagzeilen von ${NACHRICHT[g]}. ${zahlen || g === "nfl" || g === "f1" ? PROZENTE[g] : "Prozente gibt es nur im Winterfenster, weil die Trefferquote nur dafür getestet ist."}` : "In den letzten sieben Tagen gab es hier keine Wechselgerüchte. Neue erscheinen automatisch.", ...meldungen(liste)),
+      zahlen && el("p", { class: "leise" }, "Die Trefferquote ist auf 5 % gerundet und beruht nur auf Wortlaut und Zahl der Meldungen. ", el("a", { href: "info.html#transfers" }, "So wird sie berechnet"))].filter(Boolean);
   }
-  if (!land || land === "NBA") teile.push(el("section", { class: "abschnitt" }, el("h2", {}, "Vollzogene Wechsel in der NBA"),
-    el("p", {}, nba.length ? "Trades, Verträge und Entlassungen der letzten 30 Tage." : "Zurzeit sind keine NBA-Wechsel verfügbar."),
-    nba.length && el("ul", { class: "feld wechsel" }, nba.map((w) => { const d = new Date(w.tag + "T12:00:00Z"), team = (n) => el("span", { class: "verein" }, logo(n.endsWith("Trail Blazers") ? "Trail Blazers" : n.split(" ").at(-1), "nba"), n);
-      return el("li", {}, el("p", { class: "leise" }, `${w.art}, ${F.tag.format(d)}`), w.seiten
-        ? el("div", { class: "seiten" }, w.seiten.map((s) => el("div", {}, team(s.team), el("span", { class: "leise" }, "bekommt "), s.erhaelt.join(", "))))
-        : el("div", { class: "seiten" }, el("div", {}, el("b", {}, w.spieler), w.zu && team(w.zu), w.zu === w.von ? el("span", { class: "leise" }, "bleibt beim Team") : w.von && el("span", { class: "leise" }, w.zu ? `vorher ${w.von}` : `verlässt ${w.von}`)))); })),
-    nba.length && el("p", { class: "leise quelle" }, "Quelle: ", el("a", { href: "https://en.wikipedia.org/wiki/" + encodeURIComponent((daten.nba_titel || "National Basketball Association").replaceAll(" ", "_")), rel: "noopener noreferrer" }, "englische Wikipedia"), " (CC BY-SA 4.0), übersetzt und gekürzt.")));
-  return teile;
+  const zeitraum = { fussball: "Als offiziell gemeldete Wechsel der letzten 30 Tage, Schlagzeilen von FussballTransfers.com.", nba: "Trades, Verträge und Entlassungen der letzten 30 Tage.", nfl: "Trades dieser Saison. Bis zum Start des neuen Ligajahrs im März sind keine weiteren erlaubt.", f1: "Fahrer, die zur neuen Saison das Team wechseln oder neu dazukommen." }[g];
+  const aus = [teil(`Vollzogen: ${TNAME[g]}`, liste.length ? zeitraum : "Zurzeit sind keine vollzogenen Wechsel verfügbar. Neue erscheinen automatisch.",
+    ...(g === "fussball" ? meldungen(liste) : liste.length ? [wechselliste(liste, g), el("p", { class: "leise quelle" }, "Quelle: ", wikilink(daten.titel?.[g] || TNAME[g], "englische Wikipedia"), " (CC BY-SA 4.0), übersetzt und gekürzt.")] : []))];
+  if (d.meldungen?.length) aus.push(teil("Weitere vollzogene Wechsel", `Verpflichtungen und Entlassungen der letzten sieben Tage, Schlagzeilen von ${NACHRICHT[g]}.`, ...meldungen(d.meldungen)));
+  return aus;
 }
 
 /* ---------- Payout-Rechner: rechnet nur im Browser, nichts wird gespeichert ---------- */
@@ -214,7 +237,7 @@ function rechner(spiele) {
 
 function zeichnen() {
   for (const b of document.querySelectorAll("[data-sport]")) b.setAttribute("aria-pressed", String(b.dataset.sport === sport));
-  for (const b of document.querySelectorAll(".filter button")) b.setAttribute("aria-pressed", String(b.dataset.liga === liga));
+  for (const b of document.querySelectorAll(".filter button")) b.setAttribute("aria-pressed", String(b.dataset.art ? b.dataset.art === art : b.dataset.liga === liga));
   for (const f of document.querySelectorAll(".filter")) f.hidden = f.dataset.gruppe !== sport;
   markieren();
   if (!daten) return;
@@ -371,7 +394,8 @@ async function laden() {
 }
 for (const f of document.querySelectorAll(".filter")) f.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
-  liga = b.dataset.liga; daten = auswahl(); adresse(); zeichnen();
+  if (b.dataset.art) art = b.dataset.art; else liga = b.dataset.liga;
+  daten = auswahl(); adresse(); zeichnen();
 });
 for (const leiste of document.querySelectorAll("#sportarten, #extras")) leiste.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b || b.dataset.sport === sport) return;

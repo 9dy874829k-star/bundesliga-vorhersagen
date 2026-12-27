@@ -1,37 +1,112 @@
-"""Transfer-News: Schlagzeilen aus dem RSS-Feed von FussballTransfers.com (nur Überschrift, Zeit und Link) und bestätigte NBA-Wechsel aus der englischen Wikipedia."""
-import datetime as dt, html, json, re
+"""Transfer-News nach Sportart: Gerüchte (nur Überschrift, Zeit und Link der Nachrichtenseite, dazu die eigene Trefferquote) und vollzogene Wechsel."""
+import datetime as dt, html, json, re, unicodedata
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from modell import wechsel
 from .planung import BERLIN
 from .fehler import QuellenFehler
+from .teams import NFL
 
 DATEI = "site/daten/transfers.json"
-TAKT, TAGE, NBA_TAGE, HOECHSTENS = dt.timedelta(hours=2), dt.timedelta(days=7), dt.timedelta(days=30), 80
-LAENDER = ("Deutschland", "England", "Spanien")
-OHNE_WECHSEL = re.compile(r"Topelf|\b[Dd]ie (?:drei|\d+) ")      # Ranglisten statt Nachrichten
+SPORT = ("fussball", "nba", "nfl", "f1")
+TAKT, TAGE, NBA_TAGE, NFL_TAGE, GEDAECHTNIS, HOECHSTENS = dt.timedelta(hours=2), dt.timedelta(days=7), dt.timedelta(days=30), dt.timedelta(days=120), dt.timedelta(days=14), 80
+SEITE = {"fussball": ("FussballTransfers.com", "https://www.fussballtransfers.com/"), "nba": ("Hoops Rumors", "https://www.hoopsrumors.com/"),
+         "nfl": ("Pro Football Rumors", "https://www.profootballrumors.com/"), "f1": ("Motorsport-Total.com", "https://www.motorsport-total.com/")}
+KEIN_WECHSEL = re.compile(r"Topelf|\b[Dd]ie (?:drei|\d+) |Trainer|Coach")      # Ranglisten und Trainerposten
+TRAINER = set("simeone klopp slot arteta guardiola flick hjulmand kompany kovac toppmoller glasner amorim maresca nagelsmann rose werner ancelotti mourinho conte tedesco tuchel rangnick terzic hurzeler farke sahin inzaghi zerbi motta postecoglou emery frank iraola".split())      # im Test ebenfalls ausgenommen
+NEUZUGANG = re.compile(r"verpflicht|\bholt\b|Neuzugang|schnappt sich|Neuer (?:Klub|Verein)|verlässt|[Vv]erleih|Leihe|leiht|[Ww]echsel|\bgibt .+ ab\b|löst .*Vertrag|Transfer|Rückkehr|kehrt .*zurück|-Deal (?:besiegelt|perfekt|fix)|schließt .+-Deal ab|verkauft|landet bei|heuert")
+KEIN_NEUZUGANG = re.compile(r"verläng|bleib|langfristig|Trainer|Coach|Direktor|platzt", re.I)
+KEINE_PERSON = re.compile(r"Lig|League|Serie |Premier|Championship|Staaten|Division|Nations|\d")
+F1_THEMA = re.compile(r"Teamchef|Cockpit|\bWechsel|wechselt|Vertrag|verpflicht|Nachfolge|verlässt|Abschied|Rückkehr|Fahrermarkt|Gerücht|Ersatzfahrer|Teilnehmerliste")
+NFL_THEMA = re.compile(r"\btrad(?:e|es|ed|ing)\b|\brumors\b|interest(?:ed)? in|suitor|free agen|franchise tag|\bmarket\b", re.I)
+NFL_VOLLZOGEN = re.compile(r"\b(?:Sign|Re-Sign|Claim|Trade|Acquire|Release|Waive|Cut|Poach|Add)s?\b|Transactions:")
+NFL_AMT = re.compile(r"\b(?:HC|OC|DC|GM|[Cc]oach\w*|Mailbag)\b")
 MONATE = {m: i + 1 for i, m in enumerate("January February March April May June July August September October November December".split())}
+norm = lambda t: "".join(c for c in unicodedata.normalize("NFD", t.replace("ø", "o").replace("ł", "l").replace("đ", "d").replace("ı", "i").replace("ß", "ss")) if not unicodedata.combining(c)).lower()
+worte = lambda t: re.findall(r"[a-z]+", re.sub(r"['’]s\b", "", norm(t)))
 
 
 # ---------- Schlagzeilen ----------
 
-def lies_feed(roh, jetzt):
+def _feed(roh, jetzt, sport):
+    """(Titel, Link, Zeit, Rubriken) der letzten Tage, nur Links auf die Nachrichtenseite selbst."""
+    name, basis = SEITE[sport]
     try:
         eintraege = list(ET.fromstring(roh).iter("item"))
     except ET.ParseError:
         eintraege = []
     if not eintraege:
-        raise QuellenFehler("FussballTransfers.com: unerwartetes Format")
-    aus = []
+        raise QuellenFehler(f"{name}: unerwartetes Format")
     for e in eintraege:
-        titel, link, kat = " ".join((e.findtext("title") or "").split()), (e.findtext("link") or "").strip(), {k.strip() for k in (e.findtext("category") or "").split(",")}
+        titel, link = " ".join(html.unescape(e.findtext("title") or "").split()), (e.findtext("link") or "").strip()
         try:
             zeit = parsedate_to_datetime(e.findtext("pubDate") or "").astimezone(BERLIN)
         except ValueError:
             continue
-        if titel and link.startswith("https://www.fussballtransfers.com/") and not OHNE_WECHSEL.search(titel) and jetzt - TAGE <= zeit <= jetzt + dt.timedelta(minutes=10):
-            aus.append({"titel": titel, "link": link, "zeit": zeit.isoformat(timespec="minutes"), "laender": [l for l in LAENDER if l in kat]})
+        if titel and link.startswith(basis) and jetzt - TAGE <= zeit <= jetzt + dt.timedelta(minutes=10):
+            yield titel, link, zeit.isoformat(timespec="minutes"), [" ".join((k.text or "").split()) for k in e.findall("category")]
+
+
+def schluessel(person, titel):
+    """Der Namensteil, mit dem die Person in der Überschrift steht, sonst None. Vornamen zählen nur, wenn der Nachname fehlt."""
+    t = set(worte(titel)); return next((w for w in reversed(worte(person)) if len(w) >= 3 and w != "junior" and w in t), None)
+
+
+def kurzname(person, titel):
+    """Sehr lange amtliche Namen so, wie sie in der Überschrift stehen."""
+    if len(person.split()) <= 3:
+        return person
+    k = schluessel(person, titel); return next((w for w in re.findall(r"[^\W\d_]+", titel) if norm(w) == k), person)
+
+
+def lies_fussball(roh, jetzt):
+    aus = []
+    for titel, link, zeit, kat in _feed(roh, jetzt, "fussball"):
+        if KEIN_WECHSEL.search(titel):
+            continue
+        personen = []
+        for k in (x.strip() for x in ",".join(kat).split(",")):
+            if re.fullmatch(r"[A-Z0-9]{2,4}", k):      # ab hier folgen Vereinskürzel und Vereine
+                break
+            if " " in k and not KEINE_PERSON.search(k):
+                personen.append(k)
+        aus.append({"titel": titel, "link": link, "zeit": zeit, "klasse": wechsel.klasse(titel), "personen": personen, "genannt": [p for p in personen if schluessel(p, titel)]})
     return aus
+
+
+def lies_offiziell(roh, tag):
+    """Archivseite eines Tages: als offiziell gekennzeichnete Wechsel und alle so gekennzeichneten Links."""
+    t = roh.decode("utf-8", "replace") if isinstance(roh, bytes) else roh; aus, links = [], set()
+    for a in re.findall(r'<article class="articleCompact.*?</article>', t, re.S):
+        link, titel = re.search(r'href="([^"]+)"', a), re.search(r'__title">(.*?)</h3>', a, re.S)
+        if not link or not titel or not re.search(r'class="tags\s*">\s*Offiziell', a) or not link[1].startswith(SEITE["fussball"][1]):
+            continue
+        links.add(link[1]); titel = _text(titel[1])
+        if NEUZUGANG.search(titel) and not KEIN_NEUZUGANG.search(titel):
+            aus.append({"titel": titel, "link": link[1], "tag": tag.isoformat()})
+    if "articleCompact" not in t:
+        raise QuellenFehler("FussballTransfers.com: unerwartetes Format des Archivs")
+    return aus, links
+
+
+def lies_us(roh, jetzt, sport):
+    """(Gerüchte, Vollzugsmeldungen) aus NBA oder NFL. Die Rubrik „Transactions“ steht für vollzogen."""
+    geruechte, fertig = [], []
+    for titel, link, zeit, kat in _feed(roh, jetzt, sport):
+        x = {"titel": titel, "link": link, "zeit": zeit}
+        if sport == "nfl" and NFL_AMT.search(titel):
+            continue
+        if "Transactions" in kat:
+            if sport == "nfl" and NFL_VOLLZOGEN.search(titel): fertig.append(x)
+        elif wechsel.nba_meldung(titel) if sport == "nba" else NFL_THEMA.search(titel):
+            personen = [k for k in kat if " " in k and k not in NBA_TEAMS and k not in NBA_TRAINER and k not in NFL and not re.search(r"\d|Rumors|Notes", k)] if sport == "nba" else []
+            geruechte.append({**x, "klasse": "nba", "personen": personen, "genannt": [p for p in personen if schluessel(p, titel)]})
+    return geruechte, fertig
+
+
+def lies_f1(roh, jetzt):
+    return [{"titel": t, "link": l, "zeit": z} for t, l, z, _ in _feed(roh, jetzt, "f1") if F1_THEMA.search(t)]
 
 
 # ---------- NBA ----------
@@ -128,6 +203,62 @@ def lies_nba(text, heute):
     return sorted(aus, key=lambda x: x["tag"], reverse=True)
 
 
+# ---------- NFL und Formel 1 ----------
+
+NBA_TRAINER = set("Quin Snyder;Joe Mazzulla;Jordi Fernandez;Charles Lee;Tiago Splitter;Kenny Atkinson;Dusty May;David Adelman;J.B. Bickerstaff;Steve Kerr;Ime Udoka;Rick Carlisle;Tyronn Lue;JJ Redick;Tuomas Iisalo;Erik Spoelstra;Taylor Jenkins;Chris Finch;Jamahl Mosley;Mike Brown;Mark Daigneault;Sean Sweeney;Nick Nurse;Jordan Ott;Micah Nori;Mike Woodson;Mitch Johnson;Darko Rajakovic;Will Hardy;Adam Caporn;Brad Stevens".split(";"))      # Stand Dezember 2026, werden nicht getauscht
+NBA_TEAMS = set("Atlanta Hawks;Boston Celtics;Brooklyn Nets;Charlotte Hornets;Chicago Bulls;Cleveland Cavaliers;Dallas Mavericks;Denver Nuggets;Detroit Pistons;Golden State Warriors;Houston Rockets;Indiana Pacers;Los Angeles Clippers;Los Angeles Lakers;Memphis Grizzlies;Miami Heat;Milwaukee Bucks;Minnesota Timberwolves;New Orleans Pelicans;New York Knicks;Oklahoma City Thunder;Orlando Magic;Philadelphia 76ers;Phoenix Suns;Portland Trail Blazers;Sacramento Kings;San Antonio Spurs;Toronto Raptors;Utah Jazz;Washington Wizards".split(";"))
+
+
+def nfl_titel(tag):
+    return f"{tag.year if tag.month >= 3 else tag.year - 1} NFL season"
+
+
+def f1_titel(tag):
+    j = tag.year if tag.month >= 7 else tag.year - 1
+    return f"{j} Formula One World Championship", f"{j + 1} Formula One World Championship"
+
+
+ohne_belege = lambda t: re.sub(r"<!--.*?-->|<ref[^>]*/>|<ref.*?</ref>|\{\{efn\|.*?\}\}", "", t, flags=re.S)
+
+
+def lies_nfl_trades(text, heute):
+    t, aus = _abschnitt(ohne_belege(text), "Trades"), []
+    if not t:
+        raise QuellenFehler("Wikipedia: unerwartetes Format der NFL-Saison")
+    team = lambda n: next((v for v in NFL if v == n or v.rsplit(" ", 1)[0] == n), None)
+    spieler = lambda x: re.findall(r"\[\[(?:[^\[\]|]*\|)?([^\[\]|]+)\]\]", x)
+    for z in re.findall(r"\n\*\s*([A-Z][^\n]+)", t):
+        m = re.match(r"([A-Z][a-z]+ \d{1,2}): (?:The )?(.+?) traded (.+?) to (?:the )?([A-Z][\w. ]+?)(?: in exchange)? for (.+)", z)
+        tag = m and m[1].split()[0] in MONATE and dt.date(heute.year - (MONATE[m[1].split()[0]] > heute.month), MONATE[m[1].split()[0]], int(m[1].split()[1]))
+        if not tag or not heute - NFL_TAGE <= tag <= heute or not team(m[2]) or not team(m[4]):
+            continue
+        a, b = team(m[2]), team(m[4])
+        aus += [{"art": "Trade", "tag": tag.isoformat(), "spieler": n, "zu": zu, "von": von} for x, zu, von in ((m[3], b, a), (m[5], a, b)) for n in spieler(x)]
+    return sorted(aus, key=lambda x: x["tag"], reverse=True)
+
+
+def _fahrer(text):
+    """{Fahrer: Team} der Stammfahrer: laut Tabelle ab dem ersten Rennen dabei, oder die Tabelle nennt noch keine Rennen."""
+    m = re.search(r"==\s*Entries\s*==(.*?)\n\|\}", ohne_belege(text), re.S); aus = {}
+    for z in re.split(r"\n\|-[^\n]*", m[1] if m else ""):
+        team = re.search(r'data-sort-value="([^"]+)"', z); zellen = re.split(r"\n[|!]", z)[2:]
+        if not team:
+            continue
+        for i, c in enumerate(zellen):
+            f = [n for x in c.split("<br>") for n in re.findall(r"\{\{flagg\|[^}]*\}\}\s*\[\[(?:[^\[\]|]*\|)?([^\[\]|]+)\]\]", x)]
+            if f:
+                r = [x.strip() for x in re.sub(r"^[^|\n]*\|", "", zellen[i + 1]).split("<br>")] if i + 1 < len(zellen) else []
+                aus |= {n: team[1].replace(" Racing", "") if team[1] == "Red Bull Racing" else team[1] for j, n in enumerate(f) if j >= len(r) or re.match(r"All|1(?:\D|$)", r[j])}
+    if not aus:
+        raise QuellenFehler("Wikipedia: unerwartetes Format der Formel-1-Saison")
+    return aus
+
+
+def lies_f1_wechsel(alt, neu, jahr):
+    a, n = _fahrer(alt), _fahrer(neu)
+    return sorted(({"art": f"Saison {jahr}", "tag": None, "spieler": f, "zu": t, "von": a.get(f)} for f, t in n.items() if a.get(f) != t), key=lambda x: (x["von"] is None, x["spieler"]))
+
+
 # ---------- Lauf ----------
 
 def laden(wurzel):
@@ -139,23 +270,87 @@ def faellig(jetzt, z):
     return not z.get("versuch") or jetzt - dt.datetime.fromisoformat(z["versuch"]) >= TAKT
 
 
-def laufen(z, jetzt, quellen):
-    """Schlagzeilen bei jedem Lauf, die NBA-Liste einmal am Tag. Fällt eine Quelle aus, bleiben ihre letzten Werte."""
-    n, fehler, iso = {"stand": None, "news": [], "nba": [], "nba_stand": None, **z}, [], jetzt.isoformat(timespec="minutes")
-    n["versuch"] = iso
-    try:
-        neu = lies_feed(quellen.transferfeed(), jetzt); links = {x["link"] for x in neu}
-        alt = [x for x in n["news"] if x["link"] not in links and jetzt - dt.datetime.fromisoformat(x["zeit"]) <= TAGE]
-        n["news"] = sorted(neu + alt, key=lambda x: dt.datetime.fromisoformat(x["zeit"]), reverse=True)[:HOECHSTENS]; n["stand"] = iso
-    except QuellenFehler as f:
-        fehler.append(str(f))
-    if not n["nba_stand"] or n["nba_stand"][:10] != iso[:10]:
+def _mit_chancen(sport, neu, merk, w, jetzt):
+    """Zählt die Nennungen je Person und ergänzt die Trefferquote, wo sie getestet ist."""
+    kennung = lambda x: x["link"].rstrip("/").rsplit("/", 1)[-1].removesuffix(".html")
+    for x in neu:
+        for p in x["genannt"]:
+            l = merk.setdefault(schluessel(p, x["titel"]), []); k = f"{kennung(x)} {x['zeit'][:10]}"
+            if k not in l: l.append(k)
+    for l in merk.values(): l.sort(key=lambda k: k[-10:])
+    aus = []
+    for x in neu:
+        if not x["klasse"]:
+            continue
+        tag = dt.date.fromisoformat(x["zeit"][:10]); chancen = []
+        if w and wechsel.aktiv(sport, tag) and (sport == "nba" or len(x["genannt"]) == 1 and "|" not in x["titel"] and schluessel(x["genannt"][0], x["titel"]) not in TRAINER):      # Fußball: nur Meldungen zu genau einer Person sind getestet
+            for p in x["genannt"]:
+                n = sum((tag - GEDAECHTNIS).isoformat() <= k[-10:] <= tag.isoformat() for k in merk[schluessel(p, x["titel"])] if not k.startswith(kennung(x) + " "))
+                chancen.append([kurzname(p, x["titel"]), wechsel.chance(w, x["klasse"], n)])
+        aus.append({"titel": x["titel"], "link": x["link"], "zeit": x["zeit"], "chancen": chancen})
+    return aus
+
+
+def laufen(z, jetzt, quellen, gewichte=None):
+    """Schlagzeilen bei jedem Lauf, Wikipedia einmal am Tag. Fällt eine Quelle aus, bleiben ihre letzten Werte."""
+    w, heute, iso, fehler = wechsel.werte() if gewichte is None else gewichte, jetzt.date(), jetzt.isoformat(timespec="minutes"), []
+    n = {"stand": z.get("stand"), "versuch": iso, "fehler": None, "wiki_stand": z.get("wiki_stand"), "titel": z.get("titel") or {},
+         "nennungen": {s: {k: [x for x in l if x[-10:] >= (heute - GEDAECHTNIS - TAGE).isoformat()] for k, l in (z.get("nennungen") or {}).get(s, {}).items()} for s in ("fussball", "nba")},
+         "sport": {s: {"geruechte": [], "vollzogen": [], **((z.get("sport") or {}).get(s) or {})} for s in SPORT}}
+    S = n["sport"]
+    zeit = lambda x: dt.datetime.fromisoformat(x["zeit"])
+
+    def mische(alt, neu):
+        links = {x["link"] for x in neu}
+        return sorted(neu + [x for x in alt if x["link"] not in links and jetzt - zeit(x) <= TAGE], key=zeit, reverse=True)[:HOECHSTENS]
+
+    def versuche(f):
         try:
-            n["nba"] = lies_nba(quellen.nba_wechsel(nba_titel(jetzt.date())), jetzt.date()); n["nba_stand"], n["nba_titel"] = iso, nba_titel(jetzt.date())
-        except QuellenFehler as f:
-            fehler.append(str(f))
+            f(); n["stand"] = iso
+        except QuellenFehler as e:
+            if str(e) not in fehler: fehler.append(str(e))
+
+    def fussball():
+        S["fussball"]["geruechte"] = mische(S["fussball"]["geruechte"], _mit_chancen("fussball", lies_fussball(quellen.transferfeed(), jetzt), n["nennungen"]["fussball"], w.get("fussball"), jetzt))
+
+    def offiziell():
+        alle, da = [], {x["link"] for x in S["fussball"]["vollzogen"]}; fertig = set(da)
+        for tag in (heute - dt.timedelta(days=1), heute):
+            roh = quellen.transferarchiv(tag)
+            if tag == heute and b"articleCompact" not in roh:      # am frühen Morgen noch leer
+                continue
+            neu, links = lies_offiziell(roh, tag); fertig |= links
+            alle += [x for x in neu if x["link"] not in da]; da |= {x["link"] for x in neu}
+        S["fussball"]["vollzogen"] = sorted([x for x in S["fussball"]["vollzogen"] if x["tag"] >= (heute - NBA_TAGE).isoformat()] + alle, key=lambda x: x["tag"], reverse=True)[:HOECHSTENS]
+        S["fussball"]["geruechte"] = [x for x in S["fussball"]["geruechte"] if x["link"] not in fertig]
+
+    def nba():
+        S["nba"]["geruechte"] = mische(S["nba"]["geruechte"], _mit_chancen("nba", lies_us(quellen.newsfeed("nba"), jetzt, "nba")[0], n["nennungen"]["nba"], w.get("nba"), jetzt))
+
+    def nfl():
+        g, v = lies_us(quellen.newsfeed("nfl"), jetzt, "nfl")
+        S["nfl"]["geruechte"] = mische(S["nfl"]["geruechte"], _mit_chancen("nfl", g, {}, None, jetzt)); S["nfl"]["meldungen"] = mische(S["nfl"].get("meldungen", []), v)
+
+    def f1():
+        S["f1"]["geruechte"] = mische(S["f1"]["geruechte"], [{**x, "chancen": []} for x in lies_f1(quellen.newsfeed("f1"), jetzt)])
+
+    for f in (fussball, offiziell, nba, nfl, f1): versuche(f)
+    if (n["wiki_stand"] or "")[:10] != iso[:10]:
+        a, b = f1_titel(heute); T = {"nba": nba_titel(heute), "nfl": nfl_titel(heute), "f1": b}
+
+        def wiki():
+            s = quellen.wikiseiten([T["nba"], T["nfl"], a, b]); hol = lambda t: s.get(t) or _fehlt(t)
+            for sport, lies in (("nba", lambda: lies_nba(hol(T["nba"]), heute)), ("nfl", lambda: lies_nfl_trades(hol(T["nfl"]), heute)), ("f1", lambda: lies_f1_wechsel(hol(a), hol(b), int(b[:4])))):
+                def eins(sport=sport, lies=lies): S[sport]["vollzogen"] = lies()
+                versuche(eins)
+            n["wiki_stand"], n["titel"] = iso, T
+        versuche(wiki)
     n["fehler"] = "; ".join(fehler) or None
     return n
+
+
+def _fehlt(titel):
+    raise QuellenFehler(f"Wikipedia: Seite „{titel}“ nicht gefunden")
 
 
 def speichern(wurzel, z):

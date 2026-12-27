@@ -152,11 +152,16 @@ class Quellen:
     def transferfeed(self):
         return self._hole("https://www.fussballtransfers.com/rss-feed", "FussballTransfers.com")[0]
 
-    def nba_wechsel(self, titel):
-        t = self._wikipedia([titel]).get(titel)
-        if not t:
-            raise QuellenFehler("Wikipedia: Liste der NBA-Wechsel nicht gefunden")
-        return t
+    def transferarchiv(self, tag):
+        return self._hole(f"https://www.fussballtransfers.com/archiv/{tag:%Y-%m-%d}", "FussballTransfers.com")[0]
+
+    def newsfeed(self, sport):
+        url, name = {"nba": ("https://www.hoopsrumors.com/feed", "Hoops Rumors"), "nfl": ("https://www.profootballrumors.com/feed", "Pro Football Rumors"),
+                     "f1": ("https://www.motorsport-total.com/rss/rss_formel-1.xml", "Motorsport-Total.com")}[sport]
+        return self._hole(url, name)[0]
+
+    def wikiseiten(self, titel):
+        return self._wikipedia(titel)
 
     def ufc_events(self):
         """Zwei Abrufe: die Liste der Veranstaltungen und ihre Seiten zusammen."""

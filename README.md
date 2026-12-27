@@ -24,13 +24,17 @@ Premier League, Championship, La Liga, La Liga 2, Champions League, NFL, NBA, UF
 
 ## Transfer-News und Payout-Rechner
 
-- Transfer-News (`betrieb/transfers.py`): Überschrift, Zeit und Link aus dem RSS-Feed von FussballTransfers.com, tagsüber alle zwei Stunden, höchstens sieben Tage alt. Dazu einmal täglich die vollzogenen NBA-Wechsel der letzten 30 Tage aus der englischen Wikipedia (CC BY-SA 4.0). Eine ausdrückliche Erlaubnis von FussballTransfers.com zur Anzeige der Schlagzeilen liegt nicht vor. Fällt eine Quelle aus, bleiben die letzten Werte stehen, die Vorhersagen sind nicht betroffen.
+- Transfer-News (`betrieb/transfers.py`): vier Sportarten, je mit Gerüchten und vollzogenen Wechseln. Überschrift, Zeit und Link aus den Feeds von FussballTransfers.com, Hoops Rumors, Pro Football Rumors und Motorsport-Total.com, tagsüber alle zwei Stunden, höchstens sieben Tage alt. Vollzogene Fußballwechsel: Archivseiten von FussballTransfers.com mit dem Kennzeichen „Offiziell“. NBA, NFL und Formel 1: einmal täglich ein Abruf der englischen Wikipedia (CC BY-SA 4.0). Motorsport-Total.com erlaubt das Anteasern mit direktem Link ausdrücklich, dort kein `nofollow` setzen. Von den anderen drei Seiten liegt keine ausdrückliche Erlaubnis vor. Fällt eine Quelle aus, bleiben ihre letzten Werte stehen.
+- Prozente bei Gerüchten (`modell/wechsel.py`, Werte und Test in `ergebnisse/geruechte.json`): Trefferquote vergleichbarer Meldungen aus früheren Winterfenstern (Fußball, 1. Dezember bis 1. Februar) und bis zur Trade-Frist (NBA, 15. Dezember bis 5. Februar). Außerhalb dieser Zeit, für NFL und Formel 1 sowie bei nicht zuordenbaren Meldungen gibt es keine Zahl.
+- Neue Saison: Alle Seitentitel bei Wikipedia werden aus dem Datum gebildet.
 - Payout-Rechner (nur `site/app.js`): Ausgänge ab 50 % mit der Sicherheit hoch und vorhandener Quote. Gerechnet wird im Browser, nichts wird gespeichert, es gibt keine Links zu Wettanbietern.
 - Nur Fälliges von Hand starten, ohne zusätzliche Quotenabrufe: bei „Run workflow“ den Haken „Alles neu berechnen“ entfernen.
 
 ## Logos
 
-Dateien liegen in `site/logos/<gruppe>/<name>.webp` (Gruppen `fussball`, `nfl`, `nba`, `f1`), der Name ist der angezeigte Kurzname klein, ohne Akzente und mit Bindestrichen (`Union Berlin` wird `union-berlin`). Fehlt eine Datei, steht dort nur der Name. Nach dem Hinzufügen oder Löschen `python3 versionen.py` aufrufen.
+Dateien liegen in `site/logos/<gruppe>/<name>.webp` (Gruppen `fussball`, `nfl`, `nba`, `f1`, `ufc`), der Name ist der angezeigte Kurzname klein, ohne Akzente und mit Bindestrichen (`Union Berlin` wird `union-berlin`). Fehlt eine Datei, steht dort nur der Name. Nach dem Hinzufügen oder Löschen `python3 versionen.py` aufrufen.
+
+Kämpferfotos (`ufc`): nur frei lizenzierte Bilder, voller Name als Dateiname, Urheber und Lizenz in `site/bilder.html` eintragen. Ohne Datei erscheint `umriss.webp`.
 
 Die Logos sind Marken Dritter. Eine Erlaubnis der Inhaber liegt nicht vor. Um Teamlogos zu entfernen, die Ordner `fussball`, `nfl`, `nba` und `f1` löschen und `python3 versionen.py` aufrufen.
 

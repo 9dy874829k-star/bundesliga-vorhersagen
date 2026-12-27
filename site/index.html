@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='11' width='15' height='10' rx='2' fill='%2334b564'/%3E%3Crect x='17' y='11' width='5' height='10' rx='2' fill='%238b93a1'/%3E%3Crect x='24' y='11' width='8' height='10' rx='2' fill='%23d92d3a'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0c0f16">
 <meta name="color-scheme" content="dark">
-<link rel="stylesheet" href="stil.css?v=108c41c87c">
+<link rel="stylesheet" href="stil.css?v=71acd4208a">
 </head>
 <body>
 <div class="rahmen">
@@ -35,9 +35,13 @@
     <i class="marke" aria-hidden="true"></i>
     <button type="button" data-liga="" aria-pressed="true"><span data-text="Beide Ligen">Beide Ligen</span></button><button type="button" data-liga="laliga1" aria-pressed="false"><span data-text="La Liga">La Liga</span></button><button type="button" data-liga="laliga2" aria-pressed="false"><span data-text="La Liga 2">La Liga 2</span></button>
   </div>
-  <div class="filter" role="group" aria-label="Transfer-News auswählen" data-gruppe="transfers" hidden>
+  <div class="filter" role="group" aria-label="Sportart der Transfer-News wählen" data-gruppe="transfers" hidden>
     <i class="marke" aria-hidden="true"></i>
-    <button type="button" data-liga="" aria-pressed="true"><span data-text="Alle">Alle</span></button><button type="button" data-liga="tde" aria-pressed="false"><span data-text="Deutschland">Deutschland</span></button><button type="button" data-liga="ten" aria-pressed="false"><span data-text="England">England</span></button><button type="button" data-liga="tes" aria-pressed="false"><span data-text="Spanien">Spanien</span></button><button type="button" data-liga="tnba" aria-pressed="false"><span data-text="NBA">NBA</span></button>
+    <button type="button" data-liga="" aria-pressed="true"><span data-text="Fußball">Fußball</span></button><button type="button" data-liga="tnba" aria-pressed="false"><span data-text="NBA">NBA</span></button><button type="button" data-liga="tnfl" aria-pressed="false"><span data-text="NFL">NFL</span></button><button type="button" data-liga="tf1" aria-pressed="false"><span data-text="Formel 1">Formel 1</span></button>
+  </div>
+  <div class="filter" role="group" aria-label="Gerüchte oder vollzogene Transfers wählen" data-gruppe="transfers" hidden>
+    <i class="marke" aria-hidden="true"></i>
+    <button type="button" data-art="geruechte" aria-pressed="true"><span data-text="Gerüchte">Gerüchte</span></button><button type="button" data-art="vollzogen" aria-pressed="false"><span data-text="Vollzogene Transfers">Vollzogene Transfers</span></button>
   </div>
   <p class="stand" id="stand" role="status">Vorhersagen werden geladen.</p>
 </div>
@@ -45,12 +49,12 @@
 <noscript><p class="hinweis">Diese Seite braucht JavaScript, um die Vorhersagen zu laden.</p></noscript>
 <footer class="seitenfuss">
   <p>Wahrscheinlichkeiten sind Schätzungen und keine Gewinngarantie. Glücksspiel kann süchtig machen. Kostenlose und anonyme Beratung: <a href="tel:+498001372700">0800 1 37 27 00</a> oder <a href="https://www.check-dein-spiel.de/">check-dein-spiel.de</a>.</p>
-  <p>Daten: <a href="https://www.openligadb.de/">OpenLigaDB</a> (Lizenz <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>), <a href="https://www.football-data.co.uk/">Football-Data.co.uk</a>, <a href="https://the-odds-api.com/">The Odds API</a>, <a href="https://github.com/nflverse/nfldata">nflverse</a>, <a href="https://github.com/f1db/f1db">f1db</a> (Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>). Transfer-News: <a href="https://www.fussballtransfers.com/" rel="noopener noreferrer">FussballTransfers.com</a>, <a href="https://en.wikipedia.org/" rel="noopener noreferrer">Wikipedia</a>.</p>
+  <p>Daten: <a href="https://www.openligadb.de/">OpenLigaDB</a> (Lizenz <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>), <a href="https://www.football-data.co.uk/">Football-Data.co.uk</a>, <a href="https://the-odds-api.com/">The Odds API</a>, <a href="https://github.com/nflverse/nfldata">nflverse</a>, <a href="https://github.com/f1db/f1db">f1db</a> (Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>). Transfer-News: <a href="https://www.fussballtransfers.com/" rel="noopener noreferrer">FussballTransfers.com</a>, <a href="https://www.hoopsrumors.com/" rel="noopener noreferrer">Hoops Rumors</a>, <a href="https://www.profootballrumors.com/" rel="noopener noreferrer">Pro Football Rumors</a>, <a href="https://www.motorsport-total.com/" rel="noopener noreferrer">Motorsport-Total.com</a>, <a href="https://en.wikipedia.org/" rel="noopener noreferrer">Wikipedia</a>. Fotos: <a href="bilder.html">Bildnachweise</a>.</p>
   <p>Namen und Logos der Vereine sind Marken ihrer Inhaber und dienen hier nur zur Kennzeichnung. Diese Seite ist privat und steht in keiner Verbindung zu ihnen.</p>
 </footer>
 </div>
-<script src="logos.js?v=2adacc412a"></script>
-<script src="app.js?v=51b93acfd7"></script>
+<script src="logos.js?v=c67c88d410"></script>
+<script src="app.js?v=5d45c14018"></script>
 <script src="rollen.js?v=636f2e7f0f"></script>
 </body>
 </html>
