@@ -139,6 +139,13 @@ class Quellen:
     def quoten_roh(self, liga):
         return self._odds(f"{WEITERE[liga]['sport']}/odds?regions=eu&markets=h2h&oddsFormat=decimal")
 
+    def spielstaende(self, liga):
+        """Endstände der letzten drei Tage, kostet zwei Credits."""
+        return self._odds(f"{WEITERE[liga]['sport']}/scores?daysFrom=3")
+
+    def live_staende(self):
+        return self._json("https://raw.githubusercontent.com/9dy874829k-star/bundesliga-vorhersagen/live/live.json", "Live-Stände")[0].get("spiele", {})
+
     def _wikipedia(self, titel):
         """Inhalt mehrerer Seiten mit einem Abruf, als {angefragter Titel: Wikitext}."""
         d, _ = self._json("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode({"format": "json", "formatversion": 2, "action": "query", "prop": "revisions", "rvprop": "content", "rvslots": "main", "redirects": 1, "titles": "|".join(titel)}),

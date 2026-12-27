@@ -38,7 +38,7 @@ Premier League, Championship, La Liga, La Liga 2, Champions League, NFL, NBA, UF
 - Gründe im Verlauf (`betrieb/ursache.py`): vergleicht zwei Berechnungen und schreibt `grund` je Punkt.
 - Spielstände außerhalb der Bundesliga (`betrieb/live.py`, `.github/workflows/live.yml`): Ein eigener Lauf fragt The Odds API ab, solange gespielt wird (1 Credit je Sportart), und legt den neuesten Stand als `live.json` im Zweig `live` ab. Der Takt (5 bis 60 Minuten) ergibt sich aus dem, was die Vorhersagen bis Monatsende übrig lassen. Reicht es nicht, pausiert der Lauf.
 - Endwerte (`betrieb/warten.py`): GitHub startet geplante Läufe oft nur alle 30 bis 65 Minuten. Steht innerhalb von 100 Minuten ein Bundesliga-Anpfiff an, bleibt der Lauf aktiv und berechnet den Endwert 32 Minuten vorher selbst.
-- Trefferbilanz (`betrieb/bilanz.py`): Ereignisse aus der Liste des Payout-Rechners ab 70 %, letzter Stand vor Beginn. Einzelne Ereignisse in `zustand/bilanz.json`, Trefferquote erst ab 30 gewerteten.
+- Trefferbilanz (`betrieb/bilanz.py`): Spiele und Kämpfe mit einer Seite ab 65 %, letzter Stand vor Beginn. Endstände: Live-Stände, geprüfte Ergebnisse der Ligen, für NBA und Champions League notfalls The Odds API (2 Credits), für die UFC die Kampfkarte bei Wikipedia. Einzelne Ereignisse in `zustand/bilanz.json`, Trefferquote erst ab 30 gewerteten.
 - Startelf (`betrieb/aufstellung.py`): einmal täglich aus der englischen Wikipedia, geprüft auf 11 Startplätze je Spiel. Stände in `zustand/aufstellungen.json`.
 - Vereinsfarben: `site/farben.js`. Stadionbilder: `site/stadion/`, Urheber in `site/bilder.html`.
 

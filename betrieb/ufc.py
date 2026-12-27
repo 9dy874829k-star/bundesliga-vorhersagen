@@ -120,10 +120,20 @@ def lies_events(liste, seiten):
         if m := re.search(r"\|\s*name\s*=\s*([^\n|]+)", _rein(seite)):
             name = _text(m.group(1))
         karte, kaempfe = _karte(seite, name)
-        aus.append({"name": name, "datum": _datum(tag), "ort": _ort(halle, stadt), "karte": karte, "kaempfe": kaempfe})
+        aus.append({"name": name, "seite": titel, "datum": _datum(tag), "ort": _ort(halle, stadt), "karte": karte, "kaempfe": kaempfe})
     if not aus:
         raise QuellenFehler("Wikipedia: keine geplanten UFC-Veranstaltungen gefunden")
     return sorted(aus, key=lambda e: e["datum"] or "9999")
+
+
+def sieger(seite, a, b):
+    """0 oder 1 für den Sieger, None solange der Kampf offen ist oder ohne Sieger endete."""
+    for f in ([x.strip() for x in m.split("|")[1:]] for m in re.findall(r"\{\{MMAevent bout(.*?)\}\}", _rein(seite), re.S)):
+        if len(f) >= 4 and f[2].lower().startswith("def"):
+            s, v = (re.sub(r"\s*\([^)]*\)", "", _text(f[i])).strip() for i in (1, 3))
+            for y, (x, w) in enumerate(((a, b), (b, a))):
+                if _aehnlich(s, x) and _aehnlich(v, w) and (gleich(s, x) or gleich(v, w)): return y
+    return None
 
 
 # ---------- Mit den Quoten verbinden ----------

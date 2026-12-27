@@ -6,6 +6,7 @@ ORDNER ist eine Arbeitskopie des Zweigs `live`. Dort liegt immer nur der neueste
 Eine Abfrage kostet einen Credit je Sportart. Der Takt richtet sich nach dem, was die Vorhersagen im Monat übrig lassen."""
 import calendar, datetime as dt, json, math, os, subprocess, sys, time
 from pathlib import Path
+from .fehler import QuellenFehler
 from .ligen import BERLIN, LIGEN, RESERVE
 
 HIER = Path(__file__).parent.parent
@@ -16,10 +17,6 @@ TAEGLICH = 6          # Credits je Tag für die Quoten der weiteren Ligen
 MINDEST, HOECHST = 5, 60
 VORAUS = 70           # Minuten, GitHub startet geplante Läufe oft nur alle 30 bis 65 Minuten
 SCHLUSS = 320         # Minuten, danach übernimmt der nächste geplante Lauf
-
-
-class QuellenFehler(Exception):
-    pass
 
 
 zeit = dt.datetime.fromisoformat

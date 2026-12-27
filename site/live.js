@@ -22,7 +22,7 @@ function startseite() {
     kachel("transfers", "Transfer-News", "Gerüchte mit Trefferquote und vollzogene Wechsel in Fußball, NBA, NFL und Formel 1", meldung && el("span", { class: "zitat" }, meldung.titel)),
     kachel("rechner", "Payout-Rechner", "Die wahrscheinlichsten Ausgänge und was dein Betrag dabei auszahlen würde",
       wette1 && el("span", { class: "gross" }, `10\u00a0€ × ${zahl(wette1.quote, 2)} = ${euro(Math.round(1000 * wette1.quote) / 100)}`)),
-    kachel("bilanz", "Trefferbilanz", "Wie oft die wahrscheinlichsten Ereignisse wirklich eingetreten sind",
+    kachel("bilanz", "Trefferbilanz", "Wie oft Favoriten ab 65\u00a0% wirklich gewonnen haben",
       b && el("span", { class: "gross" }, b.quote != null ? `${b.quote}\u00a0% richtig` : `${b.gewertet} von ${b.noetig} gesammelt`), b && b.quote == null && el("span", { class: "sammeln", "aria-hidden": "true" }, el("i", { style: `width:${100 * Math.min(1, b.gewertet / b.noetig)}%` }))))];
 }
 
@@ -96,16 +96,17 @@ function bilanz() {
   const d = daten, tag = (t) => datum({ day: "numeric", month: "long", year: "numeric" }).format(new Date(t)), liga = (l) => l === "bl1" ? "1. Bundesliga" : NAME[l] || SPORT[l];
   const wahl = (x) => x.tipp ? x.gast : x.heim, punkte = (n, w, k) => el("div", { class: k }, el("dt", {}, n), el("dd", {}, w)), fertig = d.quote != null;
   const teile = [el("section", { class: "abschnitt" }, el("h2", {}, fertig ? `${d.quote}\u00a0% waren richtig` : "Die Bilanz wird gerade aufgebaut"),
-    el("p", {}, `Gezählt werden die Ereignisse aus der Liste des Payout-Rechners, die vor Beginn bei mindestens ${d.ab}\u00a0% standen, seit dem ${tag(d.seit)}. ` + (fertig ? `Bei ${d.gewertet} Ereignissen liegt die wahre Trefferquote mit 95\u00a0% Sicherheit zwischen ${d.spanne[0]} und ${d.spanne[1]}\u00a0%.` : `Eine Trefferquote steht hier ab ${d.noetig} gewerteten Ereignissen. Vorher wäre sie vor allem Zufall.`)),
+    el("p", {}, `Gezählt wird jedes Spiel und jeder Kampf, bei dem eine Seite vor Beginn bei mindestens ${d.ab}\u00a0% stand, seit dem ${tag(d.seit)}. ` + (fertig ? `Bei ${d.gewertet} Ereignissen liegt die wahre Trefferquote mit 95\u00a0% Sicherheit zwischen ${d.spanne[0]} und ${d.spanne[1]}\u00a0%.` : `Eine Trefferquote steht hier ab ${d.noetig} gewerteten Ereignissen. Vorher wäre sie vor allem Zufall.`)),
     el("dl", { class: "zaehler" }, punkte("Gewertet", fertig ? String(d.gewertet) : `${d.gewertet} von ${d.noetig}`), punkte("Richtig", String(d.richtig), "plus"), punkte("Falsch", String(d.falsch), "minus"), fertig && punkte("Vorhergesagt", `${d.erwartet}\u00a0%`)),
     !fertig && el("span", { class: "sammeln", role: "img", "aria-label": `${d.gewertet} von ${d.noetig} Ereignissen gesammelt` }, el("i", { style: `width:${100 * Math.min(1, d.gewertet / d.noetig)}%` })))];
   if (fertig) teile.push(el("section", { class: "abschnitt" }, el("h2", {}, "Im Einzelnen"), el("p", {}, `Gut sind die Prozente, wenn die Trefferquote zur Vorhersage passt: Bei ${d.erwartet}\u00a0% im Schnitt sollten etwa ${d.erwartet} von 100 eintreten, nicht alle.`),
     tabelle(["Vorhersage", "Gewertet", "Richtig"], d.stufen.map((s) => [`${s.von} bis ${s.bis}\u00a0%`, s.gewertet, s.gewertet ? `${s.richtig} (${Math.round(100 * s.richtig / s.gewertet)}\u00a0%)` : "–"])),
     tabelle(["Liga", "Gewertet", "Richtig"], d.ligen.map((l) => [liga(l.liga), l.gewertet, l.richtig]))));
-  const zeile = (x) => el("li", {}, "richtig" in x ? el("span", { class: "urteil " + (x.richtig ? "ja" : "nein") }, x.richtig ? "Richtig" : "Falsch") : el("time", { datetime: x.anstoss }, Date.parse(x.anstoss) < Date.now() ? "Endstand fehlt noch" : wann(new Date(x.anstoss))),
+  const zeile = (x) => el("li", {}, "richtig" in x ? el("span", { class: "urteil " + (x.richtig ? "ja" : "nein") }, x.richtig ? "Richtig" : "Falsch") : el("time", { datetime: x.anstoss }, Date.parse(x.anstoss) < Date.now() ? (Date.now() - Date.parse(x.anstoss) < 4 * 60 * MINUTE ? "Hat begonnen" : "Endstand fehlt noch") : wann(new Date(x.anstoss))),
     el("span", { class: "was" }, el("b", {}, `Sieg ${wahl(x)}`), el("small", {}, `${x.heim} gegen ${x.gast}${x.ergebnis ? ` ${x.ergebnis[0]}:${x.ergebnis[1]}` : ""}, ${liga(x.liga)}${"richtig" in x ? `, ${F.kurz.format(new Date(x.anstoss))}` : ""}`)), el("b", { class: "zahl" }, `${zahl(x.prozent)}\u00a0%`));
-  const teil = (h, t, l) => el("section", { class: "abschnitt" }, el("h2", {}, h), el("p", {}, t), l.length > 0 && el("ul", { class: "feld bilanzliste" }, l.map(zeile)));
-  teile.push(teil("Letzte Spiele", d.letzte.length ? "Rechts steht die letzte Vorhersage vor Beginn." : "Noch ist kein Ereignis gewertet. Ergebnisse kommen meist einen bis drei Tage nach dem Spiel dazu, weil erst der geprüfte Endstand zählt.", d.letzte));
+  const teil = (h, t, l) => el("section", { class: "abschnitt" }, el("h2", {}, h), el("p", {}, t), l.length > 0 && el("ul", { class: "feld bilanzliste" }, l.slice(0, 12).map(zeile)),
+    l.length > 12 && el("details", { class: "mehr" }, el("summary", {}, `${l.length - 12} weitere anzeigen`), el("ul", { class: "feld bilanzliste" }, l.slice(12).map(zeile))));
+  teile.push(teil("Letzte Spiele", d.letzte.length ? "Rechts steht die letzte Vorhersage vor Beginn." : "Noch ist kein Ereignis gewertet. Ergebnisse kommen meist am selben oder nächsten Tag dazu, manchmal erst nach drei Tagen.", d.letzte));
   if (d.offen.length) teile.push(teil("Noch offen", "Diese Ereignisse stehen bei mindestens " + d.ab + "\u00a0%. Es zählt der letzte Wert vor Beginn, bis dahin kann sich die Liste noch ändern.", d.offen));
   return teile;
 }

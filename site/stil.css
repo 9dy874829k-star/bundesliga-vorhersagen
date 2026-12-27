@@ -65,6 +65,8 @@ body::after { bottom: 0; height: 5.5rem; background: linear-gradient(transparent
 @media (max-width: 30rem) { .vorschau .paarung { font-size: .9375rem; gap: .4rem; } .vorschau .paarung .zeit { font-size: .75rem; } .vorschau .paarung > * { overflow-wrap: normal; hyphens: none; } }
 .abschnitt .rollen + .rollen { margin-top: 1.75rem; }
 
+.mehr { margin-top: .75rem; } .mehr summary { cursor: pointer; padding: .6rem 0; font-weight: 600; width: fit-content; }
+
 /* Live */
 .live { display: inline-flex; align-items: center; gap: .4rem; padding: .16rem .65rem .16rem .5rem; border-radius: 999px; background: #c9202e; color: #fff; font-size: .8125rem; font-weight: 700; letter-spacing: 0; } .live i { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: puls 1.8s ease-in-out infinite; } @keyframes puls { 50% { opacity: .3; } }
 .livefeld { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 25rem), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
