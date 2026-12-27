@@ -12,6 +12,8 @@ if grep -q '^geaendert=true' "$aus"; then
   git config user.name "Vorhersage-Lauf"
   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
   git add zustand archiv site/daten
+  # Zwei Läufe in derselben Minute können dasselbe Ergebnis haben
+  if git diff --cached --quiet; then echo "Nichts Neues zu sichern"; exit 0; fi
   git commit --quiet -m "Vorhersagen $(TZ=Europe/Berlin date '+%d.%m.%Y %H:%M')"
   git pull --quiet --rebase origin main
   git push --quiet origin HEAD:main
