@@ -1,0 +1,29 @@
+name: UFC-Quelle prüfen
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          cat > a.py <<'P'
+          import json, re, time, urllib.parse, urllib.request
+          def q(titel):
+              u = "https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(dict(format="json", formatversion=2, action="query", prop="revisions", rvprop="content", rvslots="main", redirects=1, titles=titel))
+              for i in range(5):
+                  try:
+                      return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Sportvorhersagen/1.0 (https://github.com/9dy874829k-star/bundesliga-vorhersagen)"}), timeout=30))
+                  except urllib.error.HTTPError as f:
+                      print("HTTP", f.code, f.headers.get("retry-after")); time.sleep(20)
+          ohne = lambda t: re.sub(r"<ref[^>/]*/>|<ref.*?</ref>", "", t, flags=re.S)
+          text = lambda p: p.get("revisions", [{}])[0].get("slots", {}).get("main", {}).get("content", "")
+          t = text(q("List of UFC events")["query"]["pages"][0]); print(re.findall(r"\n(==+[^=]+==+)", t))
+          i = re.search(r"==+\s*(Scheduled|Upcoming|Future)[^=]*==+", t); s = ohne(t[i.end():]); s = s[:re.search(r"\n==+[^=]", s).start()]; print("GEPLANT\n" + s)
+          L = [x for x in dict.fromkeys(re.findall(r"\[\[([^\]|#]+)", s)) if "UFC" in x][:40]; print(L); time.sleep(2)
+          d = q("|".join(L + ["UFC 335"])); print(d["query"].get("redirects"))
+          for p in d["query"]["pages"]:
+              x = ohne(text(p)); print("=====SEITE", p["title"], len(x), re.findall(r"\n(==+[^=]+==+)", x)); print(x[:900]); k = min([m.start() for m in [re.search(r"==\s*(Fight card|Announced bouts|Results)", x)] if m] or [900]); print("...KARTE"); print(x[k:k + 3800])
+          P
+          python3 a.py

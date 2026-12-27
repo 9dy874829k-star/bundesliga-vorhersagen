@@ -40,9 +40,11 @@ function zeile(s) {
   const stufen = ["niedrig", "mittel", "hoch"], n = stufen.indexOf(s.sicherheit.stufe);
   const stand = v.final ? `Final, berechnet ${v.minuten_vor_anpfiff} Minuten vor Anpfiff` : (laeuft ? "Letzter Stand, berechnet " : "Berechnet ") + wann(new Date(v.berechnet));
   return el("li", { class: "spiel" + (paarweise ? " zweiwege" : "") + (v.art === "ungefähr" ? " ungefaehr" : ""), id: "spiel-" + s.id },
-    el("button", { type: "button", class: "zeile", "aria-expanded": String(auf), "aria-controls": "details-" + s.id, onclick: () => umschalten(s.id),
+    el("button", { type: "button", class: "zeile" + (sport === "ufc" ? " ohnelogo" : ""), "aria-expanded": String(auf), "aria-controls": "details-" + s.id, onclick: () => umschalten(s.id),
       "aria-label": `${s.heim.name} gegen ${s.gast.name}, ${wann(d)}. ${ansage}. Sicherheit ${s.sicherheit.stufe}. ${stand}. Verlauf und Details` },
-      el("span", { class: "paarung" }, el("span", { class: "team", title: s.heim.name }, mitLogo(s.heim)), el("span", { class: "zeit" }, laeuft ? "läuft seit " + F.uhr.format(d) : F.uhr.format(d) + " Uhr"), el("span", { class: "team", title: s.gast.name }, mitLogo(s.gast).reverse())),
+      sport !== "ufc" && (logo(s.heim.kurz) || el("span")),
+      el("span", { class: "inhalt" },
+      el("span", { class: "paarung" }, el("span", { class: "team", title: s.heim.name }, s.heim.kurz), el("span", { class: "zeit" }, laeuft ? "läuft seit " + F.uhr.format(d) : F.uhr.format(d) + " Uhr"), el("span", { class: "team", title: s.gast.name }, s.gast.kurz)),
       el("span", { class: "werte" }, el("span", {}, prozent(p[0], v.art)), !paarweise && el("span", { class: "mitte", style: `--x:${mitte}%`, title: "Unentschieden" }, prozent(p[1], v.art)), el("span", {}, prozent(p.at(-1), v.art))),
       el("span", { class: "balken" }, p.map((x, k) => el("i", { style: `flex:${x} 0 0;background:var(${ausgaenge(s)[k][1]})` }))),
       el("span", { class: "fuss" },
@@ -50,6 +52,7 @@ function zeile(s) {
         !s.markt && el("span", {}, "ohne Marktvergleich"),
         el("span", { class: v.final && "endwert" }, stand),
         el("span", { class: "oeffnen" }, auf ? "Schließen" : "Verlauf und Details"))),
+      sport !== "ufc" && (logo(s.gast.kurz) || el("span"))),
     el("div", { class: "details", id: "details-" + s.id, hidden: !auf }));
 }
 
@@ -94,7 +97,6 @@ function logo(name, gruppe = sport === "nfl" || sport === "nba" ? sport : sport 
   const datei = dateiname(name);
   return LOGOS[gruppe]?.includes(datei) ? el("span", { class: `logo ${gruppe}` }, el("img", { src: `logos/${gruppe}/${datei}.webp`, alt: "", loading: "lazy", decoding: "async" })) : null;
 }
-const mitLogo = (t) => [sport !== "ufc" && logo(t.kurz), el("span", { class: "name" }, t.kurz)];
 
 // Die Markierungen der beiden Leisten gleiten zur Auswahl
 function markieren(gleiten = true) {
