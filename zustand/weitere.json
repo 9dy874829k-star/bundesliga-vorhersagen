@@ -1,7 +1,7 @@
 {
 "epl": {
-"letzte": "2026-12-27T04:25+01:00",
-"abruf": "2026-12-27T04:25+01:00",
+"letzte": "2026-12-27T11:09+01:00",
+"abruf": "2026-12-27T11:09+01:00",
 "termine": [
 {
 "id": "epl-35e5fdddd988",
@@ -82,21 +82,75 @@
 "gast": "Chelsea"
 },
 {
+"id": "epl-13207f9928ae",
+"anstoss": "2027-01-01T21:00+01:00",
+"heim": "Leeds United",
+"gast": "Everton"
+},
+{
+"id": "epl-463e4b62d1ce",
+"anstoss": "2027-01-02T13:30+01:00",
+"heim": "Brighton and Hove Albion",
+"gast": "Manchester United"
+},
+{
+"id": "epl-0adfaae378e6",
+"anstoss": "2027-01-02T16:00+01:00",
+"heim": "Liverpool",
+"gast": "Coventry City"
+},
+{
+"id": "epl-65fb374c9824",
+"anstoss": "2027-01-02T16:00+01:00",
+"heim": "Brentford",
+"gast": "Crystal Palace"
+},
+{
+"id": "epl-b8a1f873d395",
+"anstoss": "2027-01-02T16:00+01:00",
+"heim": "Arsenal",
+"gast": "Ipswich Town"
+},
+{
+"id": "epl-cada5c8a52a6",
+"anstoss": "2027-01-02T16:00+01:00",
+"heim": "Nottingham Forest",
+"gast": "Fulham"
+},
+{
 "id": "epl-ffc65ae8ead9",
 "anstoss": "2027-01-02T16:00+01:00",
 "heim": "Sunderland",
 "gast": "Hull City"
+},
+{
+"id": "epl-abc1f8407d11",
+"anstoss": "2027-01-02T18:30+01:00",
+"heim": "Bournemouth",
+"gast": "Aston Villa"
+},
+{
+"id": "epl-6776264263d5",
+"anstoss": "2027-01-03T15:00+01:00",
+"heim": "Chelsea",
+"gast": "Newcastle United"
+},
+{
+"id": "epl-71ae98755d91",
+"anstoss": "2027-01-03T17:30+01:00",
+"heim": "Manchester City",
+"gast": "Tottenham Hotspur"
 }
 ],
 "letzter": {
 "epl-35e5fdddd988": {
 "id": "epl-35e5fdddd988",
-"zeit": "2026-12-27T04:25+01:00",
+"zeit": "2026-12-27T11:09+01:00",
 "anstoss": "2026-12-27T15:00+01:00",
 "p": [
-0.19871,
-0.21966,
-0.58163
+0.1838,
+0.22482,
+0.59138
 ],
 "modell": [
 0.26838,
@@ -104,13 +158,13 @@
 0.47232
 ],
 "markt": [
-0.19871,
-0.21966,
-0.58163
+0.1838,
+0.22482,
+0.59138
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 11 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 12 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge.",
@@ -163,23 +217,23 @@
 ],
 "quoten": {
 "quote": [
-4.72,
-4.23,
-1.65
+4.99,
+4.14,
+1.64
 ],
 "anbieter": 23,
-"stand": "2026-12-27T04:22+01:00",
+"stand": "2026-12-27T11:05+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-5b74cd66d034": {
 "id": "epl-5b74cd66d034",
-"zeit": "2026-12-27T04:25+01:00",
+"zeit": "2026-12-27T11:09+01:00",
 "anstoss": "2026-12-27T17:30+01:00",
 "p": [
-0.47089,
-0.25178,
-0.27733
+0.46429,
+0.2602,
+0.27551
 ],
 "modell": [
 0.4513,
@@ -187,9 +241,9 @@
 0.29679
 ],
 "markt": [
-0.47089,
-0.25178,
-0.27733
+0.46429,
+0.2602,
+0.27551
 ],
 "stufe": "hoch",
 "stufe_gruende": [
@@ -246,23 +300,23 @@
 ],
 "quoten": {
 "quote": [
-2.04,
-3.72,
-3.36
+2.06,
+3.61,
+3.4
 ],
 "anbieter": 23,
-"stand": "2026-12-27T04:22+01:00",
+"stand": "2026-12-27T11:05+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-66cb0f1b125a": {
 "id": "epl-66cb0f1b125a",
-"zeit": "2026-12-27T04:25+01:00",
+"zeit": "2026-12-27T11:09+01:00",
 "anstoss": "2026-12-27T20:00+01:00",
 "p": [
-0.11199,
-0.18499,
-0.70301
+0.1115,
+0.18788,
+0.70061
 ],
 "modell": [
 0.15516,
@@ -270,9 +324,9 @@
 0.63295
 ],
 "markt": [
-0.11199,
-0.18499,
-0.70301
+0.1115,
+0.18788,
+0.70061
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -329,23 +383,23 @@
 ],
 "quoten": {
 "quote": [
-7.8,
-4.98,
-1.38
+7.9,
+4.93,
+1.39
 ],
 "anbieter": 23,
-"stand": "2026-12-27T04:22+01:00",
+"stand": "2026-12-27T11:05+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-11f8dde7b594": {
 "id": "epl-11f8dde7b594",
-"zeit": "2026-12-27T04:25+01:00",
+"zeit": "2026-12-27T11:09+01:00",
 "anstoss": "2026-12-29T20:30+01:00",
 "p": [
-0.20528,
-0.26226,
-0.53246
+0.20052,
+0.26067,
+0.53881
 ],
 "modell": [
 0.27024,
@@ -353,16 +407,16 @@
 0.43297
 ],
 "markt": [
-0.20528,
-0.26226,
-0.53246
+0.20052,
+0.26067,
+0.53881
 ],
-"stufe": "mittel",
+"stufe": "niedrig",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 10 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 11 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 22 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge.",
 "Hull erspielt 1,1 xG pro Spiel, Leeds 1,6.",
 "Hull lässt 1,5 xG pro Spiel zu, Leeds 1,1."
 ],
@@ -412,23 +466,23 @@
 ],
 "quoten": {
 "quote": [
-4.45,
-3.52,
-1.79
+4.58,
+3.57,
+1.77
 ],
-"anbieter": 22,
-"stand": "2026-12-27T04:22+01:00",
+"anbieter": 23,
+"stand": "2026-12-27T11:05+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-7b8e9fbe2e01": {
 "id": "epl-7b8e9fbe2e01",
-"zeit": "2026-12-27T04:25+01:00",
+"zeit": "2026-12-27T11:09+01:00",
 "anstoss": "2026-12-29T20:30+01:00",
 "p": [
-0.34318,
-0.27458,
-0.38223
+0.34664,
+0.27365,
+0.3797
 ],
 "modell": [
 0.40991,
@@ -436,16 +490,16 @@
 0.30094
 ],
 "markt": [
-0.34318,
-0.27458,
-0.38223
+0.34664,
+0.27365,
+0.3797
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 8 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 22 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge.",
 "Tottenham erspielt 1,3 xG pro Spiel, Brighton 2,0.",
 "Tottenham lässt 1,1 xG pro Spiel zu, Brighton 1,3."
 ],
@@ -495,23 +549,23 @@
 ],
 "quoten": {
 "quote": [
-2.73,
-3.4,
-2.45
+2.71,
+3.39,
+2.49
 ],
-"anbieter": 22,
-"stand": "2026-12-27T04:22+01:00",
+"anbieter": 23,
+"stand": "2026-12-27T11:05+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-bcbe960e6a5b": {
 "id": "epl-bcbe960e6a5b",
-"zeit": "2026-12-27T04:25+01:00",
+"zeit": "2026-12-27T11:09+01:00",
 "anstoss": "2026-12-29T21:15+01:00",
 "p": [
-0.19367,
-0.22458,
-0.58175
+0.19363,
+0.22455,
+0.58183
 ],
 "modell": [
 0.25835,
@@ -519,16 +573,16 @@
 0.48009
 ],
 "markt": [
-0.19367,
-0.22458,
-0.58175
+0.19363,
+0.22455,
+0.58183
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 10 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 22 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge.",
 "Everton erspielt 1,3 xG pro Spiel, Man City 2,0.",
 "Everton lässt 1,7 xG pro Spiel zu, Man City 1,2."
 ],
@@ -578,23 +632,23 @@
 ],
 "quoten": {
 "quote": [
-4.65,
-4.09,
+4.68,
+4.11,
 1.65
 ],
-"anbieter": 22,
-"stand": "2026-12-27T04:22+01:00",
+"anbieter": 23,
+"stand": "2026-12-27T11:05+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-59173e89b34c": {
 "id": "epl-59173e89b34c",
-"zeit": "2026-12-27T04:25+01:00",
+"zeit": "2026-12-27T11:09+01:00",
 "anstoss": "2026-12-30T20:30+01:00",
 "p": [
-0.24376,
-0.23474,
-0.52149
+0.24412,
+0.23459,
+0.52128
 ],
 "modell": [
 0.29154,
@@ -602,9 +656,9 @@
 0.44465
 ],
 "markt": [
-0.24376,
-0.23474,
-0.52149
+0.24412,
+0.23459,
+0.52128
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -662,22 +716,22 @@
 "quoten": {
 "quote": [
 3.81,
-3.91,
-1.82
+3.92,
+1.83
 ],
 "anbieter": 21,
-"stand": "2026-12-27T04:22+01:00",
+"stand": "2026-12-27T11:05+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-614e16c3fea8": {
 "id": "epl-614e16c3fea8",
-"zeit": "2026-12-27T04:25+01:00",
+"zeit": "2026-12-27T11:09+01:00",
 "anstoss": "2026-12-30T20:30+01:00",
 "p": [
-0.25851,
-0.24782,
-0.49367
+0.25861,
+0.24784,
+0.49355
 ],
 "modell": [
 0.16732,
@@ -685,9 +739,9 @@
 0.6207
 ],
 "markt": [
-0.25851,
-0.24782,
-0.49367
+0.25861,
+0.24784,
+0.49355
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
@@ -744,18 +798,18 @@
 ],
 "quoten": {
 "quote": [
-3.56,
-3.71,
-1.92
+3.57,
+3.73,
+1.93
 ],
 "anbieter": 21,
-"stand": "2026-12-27T04:22+01:00",
+"stand": "2026-12-27T11:05+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-7173e037440d": {
 "id": "epl-7173e037440d",
-"zeit": "2026-12-27T04:25+01:00",
+"zeit": "2026-12-27T11:09+01:00",
 "anstoss": "2026-12-30T20:30+01:00",
 "p": [
 0.44853,
@@ -827,23 +881,23 @@
 ],
 "quoten": {
 "quote": [
-2.1,
-3.52,
-3.24
+2.11,
+3.53,
+3.25
 ],
 "anbieter": 21,
-"stand": "2026-12-27T04:22+01:00",
+"stand": "2026-12-27T11:05+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-dd26c58d8d16": {
 "id": "epl-dd26c58d8d16",
-"zeit": "2026-12-27T04:25+01:00",
+"zeit": "2026-12-27T11:09+01:00",
 "anstoss": "2026-12-30T20:30+01:00",
 "p": [
-0.1447,
-0.20684,
-0.64846
+0.14587,
+0.20711,
+0.64702
 ],
 "modell": [
 0.29612,
@@ -851,13 +905,13 @@
 0.42279
 ],
 "markt": [
-0.1447,
-0.20684,
-0.64846
+0.14587,
+0.20711,
+0.64702
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 23 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 22 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 21 Anbietern, ohne deren Marge.",
@@ -911,22 +965,22 @@
 "quoten": {
 "quote": [
 6.15,
-4.37,
+4.39,
 1.48
 ],
 "anbieter": 21,
-"stand": "2026-12-27T04:22+01:00",
+"stand": "2026-12-27T11:05+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-f75d58e41afc": {
 "id": "epl-f75d58e41afc",
-"zeit": "2026-12-27T04:25+01:00",
+"zeit": "2026-12-27T11:09+01:00",
 "anstoss": "2026-12-30T20:30+01:00",
 "p": [
-0.5931,
-0.22563,
-0.18128
+0.59631,
+0.22405,
+0.17963
 ],
 "modell": [
 0.55021,
@@ -934,9 +988,9 @@
 0.21548
 ],
 "markt": [
-0.5931,
-0.22563,
-0.18128
+0.59631,
+0.22405,
+0.17963
 ],
 "stufe": "hoch",
 "stufe_gruende": [
@@ -994,22 +1048,22 @@
 "quoten": {
 "quote": [
 1.61,
-4.04,
-4.99
+4.08,
+5.05
 ],
 "anbieter": 21,
-"stand": "2026-12-27T04:22+01:00",
+"stand": "2026-12-27T11:05+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-3a22512dccf1": {
 "id": "epl-3a22512dccf1",
-"zeit": "2026-12-27T04:25+01:00",
+"zeit": "2026-12-27T11:09+01:00",
 "anstoss": "2026-12-30T21:15+01:00",
 "p": [
-0.3589,
-0.23905,
-0.40206
+0.35873,
+0.23952,
+0.40174
 ],
 "modell": [
 0.32224,
@@ -1017,16 +1071,16 @@
 0.40666
 ],
 "markt": [
-0.3589,
-0.23905,
-0.40206
+0.35873,
+0.23952,
+0.40174
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 21 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 22 Anbietern, ohne deren Marge.",
 "Aston Villa erspielt 1,6 xG pro Spiel, Liverpool 1,8.",
 "Aston Villa lässt 1,5 xG pro Spiel zu, Liverpool 1,3."
 ],
@@ -1080,19 +1134,19 @@
 3.84,
 2.34
 ],
-"anbieter": 21,
-"stand": "2026-12-27T04:22+01:00",
+"anbieter": 22,
+"stand": "2026-12-27T11:05+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-9c2249676e25": {
 "id": "epl-9c2249676e25",
-"zeit": "2026-12-27T04:25+01:00",
+"zeit": "2026-12-27T11:09+01:00",
 "anstoss": "2026-12-30T21:15+01:00",
 "p": [
-0.20426,
-0.21928,
-0.57646
+0.20382,
+0.21738,
+0.5788
 ],
 "modell": [
 0.25037,
@@ -1100,9 +1154,9 @@
 0.49921
 ],
 "markt": [
-0.20426,
-0.21928,
-0.57646
+0.20382,
+0.21738,
+0.5788
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -1159,23 +1213,23 @@
 ],
 "quoten": {
 "quote": [
-4.45,
-4.18,
-1.66
+4.49,
+4.21,
+1.65
 ],
 "anbieter": 21,
-"stand": "2026-12-27T04:22+01:00",
+"stand": "2026-12-27T11:05+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-ffc65ae8ead9": {
 "id": "epl-ffc65ae8ead9",
-"zeit": "2026-12-27T04:25+01:00",
+"zeit": "2026-12-27T11:09+01:00",
 "anstoss": "2027-01-02T16:00+01:00",
 "p": [
-0.46986,
-0.2805,
-0.24963
+0.47077,
+0.28076,
+0.24847
 ],
 "modell": [
 0.40807,
@@ -1183,16 +1237,16 @@
 0.30033
 ],
 "markt": [
-0.46986,
-0.2805,
-0.24963
+0.47077,
+0.28076,
+0.24847
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 11 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 13 Anbietern, ohne deren Marge.",
 "Sunderland erspielt 1,4 xG pro Spiel, Hull 1,1.",
 "Sunderland lässt 1,6 xG pro Spiel zu, Hull 1,5."
 ],
@@ -1244,10 +1298,757 @@
 "quote": [
 1.99,
 3.26,
-3.65
+3.68
 ],
-"anbieter": 11,
-"stand": "2026-12-27T04:24+01:00",
+"anbieter": 13,
+"stand": "2026-12-27T11:05+01:00",
+"quelle": "The Odds API"
+}
+},
+"epl-13207f9928ae": {
+"id": "epl-13207f9928ae",
+"zeit": "2026-12-27T11:09+01:00",
+"anstoss": "2027-01-01T21:00+01:00",
+"p": [
+0.5237,
+0.26384,
+0.21246
+],
+"modell": [
+0.54147,
+0.26185,
+0.19667
+],
+"markt": [
+0.5237,
+0.26384,
+0.21246
+],
+"stufe": "hoch",
+"stufe_gruende": [
+"Eigenes Modell und Markt liegen nah beieinander."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 14 Anbietern, ohne deren Marge.",
+"Leeds erspielt 1,6 xG pro Spiel, Everton 1,3.",
+"Leeds lässt 1,1 xG pro Spiel zu, Everton 1,7."
+],
+"lam": [
+1.71,
+0.95
+],
+"teams": [
+{
+"spiele": 16,
+"tore": 1.38,
+"gegentore": 0.75,
+"tore_heim": 1.88,
+"gegentore_heim": 0.5,
+"tore_ausw": 0.88,
+"gegentore_ausw": 1.0,
+"xg": 1.59,
+"xg_gegen": 1.11,
+"ecken": 0.38,
+"form": [
+"S",
+"N",
+"S",
+"U",
+"S"
+]
+},
+{
+"spiele": 16,
+"tore": 1.12,
+"gegentore": 1.44,
+"tore_heim": 1.57,
+"gegentore_heim": 1.14,
+"tore_ausw": 0.78,
+"gegentore_ausw": 1.67,
+"xg": 1.3,
+"xg_gegen": 1.68,
+"ecken": -0.5,
+"form": [
+"U",
+"N",
+"U",
+"N",
+"N"
+]
+}
+],
+"quoten": {
+"quote": [
+1.81,
+3.47,
+4.22
+],
+"anbieter": 14,
+"stand": "2026-12-27T11:05+01:00",
+"quelle": "The Odds API"
+}
+},
+"epl-463e4b62d1ce": {
+"id": "epl-463e4b62d1ce",
+"zeit": "2026-12-27T11:09+01:00",
+"anstoss": "2027-01-02T13:30+01:00",
+"p": [
+0.5882,
+0.21772,
+0.19408
+],
+"modell": [
+0.55701,
+0.22727,
+0.21572
+],
+"markt": [
+0.5882,
+0.21772,
+0.19408
+],
+"stufe": "hoch",
+"stufe_gruende": [
+"Eigenes Modell und Markt liegen nah beieinander."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 13 Anbietern, ohne deren Marge.",
+"Brighton erspielt 2,0 xG pro Spiel, Man United 1,9.",
+"Brighton lässt 1,3 xG pro Spiel zu, Man United 1,9."
+],
+"lam": [
+2.1,
+1.26
+],
+"teams": [
+{
+"spiele": 16,
+"tore": 2.0,
+"gegentore": 0.69,
+"tore_heim": 2.62,
+"gegentore_heim": 0.38,
+"tore_ausw": 1.38,
+"gegentore_ausw": 1.0,
+"xg": 1.96,
+"xg_gegen": 1.34,
+"ecken": 0.69,
+"form": [
+"N",
+"U",
+"U",
+"S",
+"S"
+]
+},
+{
+"spiele": 16,
+"tore": 1.31,
+"gegentore": 2.19,
+"tore_heim": 1.86,
+"gegentore_heim": 2.29,
+"tore_ausw": 0.89,
+"gegentore_ausw": 2.11,
+"xg": 1.85,
+"xg_gegen": 1.92,
+"ecken": 1.56,
+"form": [
+"N",
+"N",
+"S",
+"N",
+"N"
+]
+}
+],
+"quoten": {
+"quote": [
+1.62,
+4.09,
+4.57
+],
+"anbieter": 13,
+"stand": "2026-12-27T11:05+01:00",
+"quelle": "The Odds API"
+}
+},
+"epl-0adfaae378e6": {
+"id": "epl-0adfaae378e6",
+"zeit": "2026-12-27T11:09+01:00",
+"anstoss": "2027-01-02T16:00+01:00",
+"p": [
+0.75913,
+0.14602,
+0.09485
+],
+"modell": [
+0.69514,
+0.19282,
+0.11205
+],
+"markt": [
+0.75913,
+0.14602,
+0.09485
+],
+"stufe": "mittel",
+"stufe_gruende": [
+"Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 14 Anbietern, ohne deren Marge.",
+"Liverpool erspielt 1,8 xG pro Spiel, Coventry 1,1.",
+"Liverpool lässt 1,3 xG pro Spiel zu, Coventry 1,8."
+],
+"lam": [
+2.31,
+0.84
+],
+"teams": [
+{
+"spiele": 16,
+"tore": 1.44,
+"gegentore": 1.0,
+"tore_heim": 1.33,
+"gegentore_heim": 0.89,
+"tore_ausw": 1.57,
+"gegentore_ausw": 1.14,
+"xg": 1.82,
+"xg_gegen": 1.28,
+"ecken": 2.31,
+"form": [
+"U",
+"S",
+"N",
+"U",
+"S"
+]
+},
+{
+"spiele": 16,
+"tore": 1.06,
+"gegentore": 2.12,
+"tore_heim": 1.5,
+"gegentore_heim": 2.12,
+"tore_ausw": 0.62,
+"gegentore_ausw": 2.12,
+"xg": 1.1,
+"xg_gegen": 1.76,
+"ecken": -2.0,
+"form": [
+"N",
+"S",
+"N",
+"N",
+"U"
+]
+}
+],
+"quoten": {
+"quote": [
+1.26,
+5.93,
+8.73
+],
+"anbieter": 14,
+"stand": "2026-12-27T11:05+01:00",
+"quelle": "The Odds API"
+}
+},
+"epl-65fb374c9824": {
+"id": "epl-65fb374c9824",
+"zeit": "2026-12-27T11:09+01:00",
+"anstoss": "2027-01-02T16:00+01:00",
+"p": [
+0.60653,
+0.21809,
+0.17538
+],
+"modell": [
+0.67488,
+0.18916,
+0.13597
+],
+"markt": [
+0.60653,
+0.21809,
+0.17538
+],
+"stufe": "mittel",
+"stufe_gruende": [
+"Eigenes Modell und Markt liegen bis zu 7 Punkte auseinander."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 14 Anbietern, ohne deren Marge.",
+"Brentford erspielt 1,7 xG pro Spiel, Crystal Palace 1,3.",
+"Brentford lässt 1,6 xG pro Spiel zu, Crystal Palace 2,1."
+],
+"lam": [
+2.46,
+1.05
+],
+"teams": [
+{
+"spiele": 16,
+"tore": 1.81,
+"gegentore": 1.06,
+"tore_heim": 1.89,
+"gegentore_heim": 1.0,
+"tore_ausw": 1.71,
+"gegentore_ausw": 1.14,
+"xg": 1.67,
+"xg_gegen": 1.64,
+"ecken": -1.12,
+"form": [
+"S",
+"U",
+"U",
+"S",
+"N"
+]
+},
+{
+"spiele": 16,
+"tore": 1.38,
+"gegentore": 2.38,
+"tore_heim": 1.57,
+"gegentore_heim": 2.43,
+"tore_ausw": 1.22,
+"gegentore_ausw": 2.33,
+"xg": 1.32,
+"xg_gegen": 2.06,
+"ecken": -4.56,
+"form": [
+"N",
+"N",
+"U",
+"S",
+"U"
+]
+}
+],
+"quoten": {
+"quote": [
+1.57,
+4.11,
+5.01
+],
+"anbieter": 14,
+"stand": "2026-12-27T11:05+01:00",
+"quelle": "The Odds API"
+}
+},
+"epl-b8a1f873d395": {
+"id": "epl-b8a1f873d395",
+"zeit": "2026-12-27T11:09+01:00",
+"anstoss": "2027-01-02T16:00+01:00",
+"p": [
+0.82854,
+0.11429,
+0.05717
+],
+"modell": [
+0.70311,
+0.18712,
+0.10978
+],
+"markt": [
+0.82854,
+0.11429,
+0.05717
+],
+"stufe": "niedrig",
+"stufe_gruende": [
+"Eigenes Modell und Markt liegen bis zu 13 Punkte auseinander."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 14 Anbietern, ohne deren Marge.",
+"Arsenal erspielt 1,8 xG pro Spiel, Ipswich 1,1.",
+"Arsenal lässt 1,1 xG pro Spiel zu, Ipswich 2,0."
+],
+"lam": [
+2.38,
+0.86
+],
+"teams": [
+{
+"spiele": 16,
+"tore": 1.75,
+"gegentore": 0.88,
+"tore_heim": 2.38,
+"gegentore_heim": 0.88,
+"tore_ausw": 1.12,
+"gegentore_ausw": 0.88,
+"xg": 1.77,
+"xg_gegen": 1.12,
+"ecken": 0.69,
+"form": [
+"U",
+"U",
+"U",
+"S",
+"S"
+]
+},
+{
+"spiele": 16,
+"tore": 1.12,
+"gegentore": 2.19,
+"tore_heim": 1.14,
+"gegentore_heim": 1.71,
+"tore_ausw": 1.11,
+"gegentore_ausw": 2.56,
+"xg": 1.12,
+"xg_gegen": 1.99,
+"ecken": -2.25,
+"form": [
+"U",
+"N",
+"N",
+"N",
+"N"
+]
+}
+],
+"quoten": {
+"quote": [
+1.16,
+7.36,
+12.92
+],
+"anbieter": 14,
+"stand": "2026-12-27T11:05+01:00",
+"quelle": "The Odds API"
+}
+},
+"epl-cada5c8a52a6": {
+"id": "epl-cada5c8a52a6",
+"zeit": "2026-12-27T11:09+01:00",
+"anstoss": "2027-01-02T16:00+01:00",
+"p": [
+0.49768,
+0.26595,
+0.23637
+],
+"modell": [
+0.45131,
+0.27663,
+0.27206
+],
+"markt": [
+0.49768,
+0.26595,
+0.23637
+],
+"stufe": "hoch",
+"stufe_gruende": [
+"Eigenes Modell und Markt liegen nah beieinander."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 14 Anbietern, ohne deren Marge.",
+"Nottingham erspielt 1,7 xG pro Spiel, Fulham 1,4.",
+"Nottingham lässt 1,4 xG pro Spiel zu, Fulham 1,6."
+],
+"lam": [
+1.54,
+1.15
+],
+"teams": [
+{
+"spiele": 16,
+"tore": 1.06,
+"gegentore": 1.31,
+"tore_heim": 1.0,
+"gegentore_heim": 0.88,
+"tore_ausw": 1.12,
+"gegentore_ausw": 1.75,
+"xg": 1.66,
+"xg_gegen": 1.36,
+"ecken": -0.44,
+"form": [
+"S",
+"U",
+"U",
+"U",
+"S"
+]
+},
+{
+"spiele": 16,
+"tore": 0.94,
+"gegentore": 1.44,
+"tore_heim": 1.14,
+"gegentore_heim": 1.71,
+"tore_ausw": 0.78,
+"gegentore_ausw": 1.22,
+"xg": 1.35,
+"xg_gegen": 1.62,
+"ecken": 0.38,
+"form": [
+"N",
+"U",
+"U",
+"N",
+"N"
+]
+}
+],
+"quoten": {
+"quote": [
+1.89,
+3.44,
+3.87
+],
+"anbieter": 14,
+"stand": "2026-12-27T11:05+01:00",
+"quelle": "The Odds API"
+}
+},
+"epl-abc1f8407d11": {
+"id": "epl-abc1f8407d11",
+"zeit": "2026-12-27T11:09+01:00",
+"anstoss": "2027-01-02T18:30+01:00",
+"p": [
+0.42886,
+0.25455,
+0.31659
+],
+"modell": [
+0.50152,
+0.25146,
+0.24702
+],
+"markt": [
+0.42886,
+0.25455,
+0.31659
+],
+"stufe": "mittel",
+"stufe_gruende": [
+"Eigenes Modell und Markt liegen bis zu 7 Punkte auseinander."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 12 Anbietern, ohne deren Marge.",
+"Bournemouth erspielt 1,8 xG pro Spiel, Aston Villa 1,6.",
+"Bournemouth lässt 1,4 xG pro Spiel zu, Aston Villa 1,5."
+],
+"lam": [
+1.81,
+1.22
+],
+"teams": [
+{
+"spiele": 16,
+"tore": 1.38,
+"gegentore": 1.38,
+"tore_heim": 1.11,
+"gegentore_heim": 0.78,
+"tore_ausw": 1.71,
+"gegentore_ausw": 2.14,
+"xg": 1.82,
+"xg_gegen": 1.37,
+"ecken": 1.75,
+"form": [
+"S",
+"U",
+"N",
+"N",
+"U"
+]
+},
+{
+"spiele": 16,
+"tore": 1.81,
+"gegentore": 1.44,
+"tore_heim": 1.38,
+"gegentore_heim": 1.38,
+"tore_ausw": 2.25,
+"gegentore_ausw": 1.5,
+"xg": 1.59,
+"xg_gegen": 1.53,
+"ecken": -0.06,
+"form": [
+"U",
+"S",
+"U",
+"S",
+"S"
+]
+}
+],
+"quoten": {
+"quote": [
+2.19,
+3.56,
+2.9
+],
+"anbieter": 12,
+"stand": "2026-12-27T11:05+01:00",
+"quelle": "The Odds API"
+}
+},
+"epl-6776264263d5": {
+"id": "epl-6776264263d5",
+"zeit": "2026-12-27T11:09+01:00",
+"anstoss": "2027-01-03T15:00+01:00",
+"p": [
+0.51071,
+0.23931,
+0.24997
+],
+"modell": [
+0.43104,
+0.26807,
+0.30089
+],
+"markt": [
+0.51071,
+0.23931,
+0.24997
+],
+"stufe": "mittel",
+"stufe_gruende": [
+"Eigenes Modell und Markt liegen bis zu 8 Punkte auseinander."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 12 Anbietern, ohne deren Marge.",
+"Chelsea erspielt 1,4 xG pro Spiel, Newcastle 1,3.",
+"Chelsea lässt 1,6 xG pro Spiel zu, Newcastle 1,5."
+],
+"lam": [
+1.59,
+1.3
+],
+"teams": [
+{
+"spiele": 16,
+"tore": 1.88,
+"gegentore": 1.81,
+"tore_heim": 2.11,
+"gegentore_heim": 1.67,
+"tore_ausw": 1.57,
+"gegentore_ausw": 2.0,
+"xg": 1.41,
+"xg_gegen": 1.6,
+"ecken": 1.19,
+"form": [
+"N",
+"S",
+"S",
+"U",
+"N"
+]
+},
+{
+"spiele": 16,
+"tore": 1.56,
+"gegentore": 1.31,
+"tore_heim": 1.25,
+"gegentore_heim": 1.38,
+"tore_ausw": 1.88,
+"gegentore_ausw": 1.25,
+"xg": 1.28,
+"xg_gegen": 1.52,
+"ecken": 1.06,
+"form": [
+"S",
+"S",
+"N",
+"S",
+"S"
+]
+}
+],
+"quoten": {
+"quote": [
+1.84,
+3.78,
+3.64
+],
+"anbieter": 12,
+"stand": "2026-12-27T11:05+01:00",
+"quelle": "The Odds API"
+}
+},
+"epl-71ae98755d91": {
+"id": "epl-71ae98755d91",
+"zeit": "2026-12-27T11:09+01:00",
+"anstoss": "2027-01-03T17:30+01:00",
+"p": [
+0.60197,
+0.20903,
+0.189
+],
+"modell": [
+0.44438,
+0.27861,
+0.27701
+],
+"markt": [
+0.60197,
+0.20903,
+0.189
+],
+"stufe": "niedrig",
+"stufe_gruende": [
+"Eigenes Modell und Markt liegen bis zu 16 Punkte auseinander."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 12 Anbietern, ohne deren Marge.",
+"Man City erspielt 2,0 xG pro Spiel, Tottenham 1,3.",
+"Man City lässt 1,2 xG pro Spiel zu, Tottenham 1,1."
+],
+"lam": [
+1.52,
+1.16
+],
+"teams": [
+{
+"spiele": 16,
+"tore": 2.0,
+"gegentore": 1.31,
+"tore_heim": 2.11,
+"gegentore_heim": 1.33,
+"tore_ausw": 1.86,
+"gegentore_ausw": 1.29,
+"xg": 2.0,
+"xg_gegen": 1.24,
+"ecken": 1.75,
+"form": [
+"U",
+"S",
+"U",
+"U",
+"S"
+]
+},
+{
+"spiele": 16,
+"tore": 1.06,
+"gegentore": 1.06,
+"tore_heim": 1.38,
+"gegentore_heim": 1.0,
+"tore_ausw": 0.75,
+"gegentore_ausw": 1.12,
+"xg": 1.34,
+"xg_gegen": 1.12,
+"ecken": 3.06,
+"form": [
+"S",
+"U",
+"U",
+"N",
+"N"
+]
+}
+],
+"quoten": {
+"quote": [
+1.57,
+4.27,
+4.65
+],
+"anbieter": 12,
+"stand": "2026-12-27T11:05+01:00",
 "quelle": "The Odds API"
 }
 }
@@ -1308,19 +2109,55 @@
 "epl-ffc65ae8ead9": [
 "Sunderland",
 "Hull City"
+],
+"epl-13207f9928ae": [
+"Leeds United",
+"Everton"
+],
+"epl-463e4b62d1ce": [
+"Brighton and Hove Albion",
+"Manchester United"
+],
+"epl-0adfaae378e6": [
+"Liverpool",
+"Coventry City"
+],
+"epl-65fb374c9824": [
+"Brentford",
+"Crystal Palace"
+],
+"epl-b8a1f873d395": [
+"Arsenal",
+"Ipswich Town"
+],
+"epl-cada5c8a52a6": [
+"Nottingham Forest",
+"Fulham"
+],
+"epl-abc1f8407d11": [
+"Bournemouth",
+"Aston Villa"
+],
+"epl-6776264263d5": [
+"Chelsea",
+"Newcastle United"
+],
+"epl-71ae98755d91": [
+"Manchester City",
+"Tottenham Hotspur"
 ]
 },
 "auswertung": [],
 "fehler": null,
-"statistik": "2026-12-27T04:25+01:00",
+"statistik": "2026-12-27T11:09+01:00",
 "credits": {
-"rest": 462,
-"stand": "2026-12-27T03:25+00:00"
+"rest": 427,
+"stand": "2026-12-27T10:09+00:00"
 },
 "spaeter": null
 },
 "laliga": {
-"letzte": "2026-12-27T04:25+01:00",
+"letzte": "2026-12-27T11:09+01:00",
 "abruf": "2026-12-27T01:00+01:00",
 "termine": [
 {
@@ -3190,7 +4027,7 @@
 },
 "auswertung": [],
 "fehler": null,
-"statistik": "2026-12-27T04:25+01:00",
+"statistik": "2026-12-27T11:09+01:00",
 "credits": {
 "rest": 494,
 "stand": "2026-12-27T00:00+00:00"
@@ -7938,7 +8775,7 @@ false
 }
 },
 "elc": {
-"letzte": "2026-12-27T04:25+01:00",
+"letzte": "2026-12-27T11:09+01:00",
 "abruf": "2026-12-27T02:39+01:00",
 "termine": [
 {
@@ -10180,7 +11017,7 @@ false
 },
 "auswertung": [],
 "fehler": null,
-"statistik": "2026-12-27T04:25+01:00",
+"statistik": "2026-12-27T11:09+01:00",
 "spaeter": null,
 "credits": {
 "rest": 473,
@@ -10188,7 +11025,7 @@ false
 }
 },
 "laliga2": {
-"letzte": "2026-12-27T04:25+01:00",
+"letzte": "2026-12-27T11:09+01:00",
 "abruf": "2026-12-27T02:39+01:00",
 "termine": [
 {
@@ -11221,7 +12058,7 @@ false
 },
 "auswertung": [],
 "fehler": null,
-"statistik": "2026-12-27T04:25+01:00",
+"statistik": "2026-12-27T11:09+01:00",
 "spaeter": null,
 "credits": {
 "rest": 472,
