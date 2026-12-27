@@ -6933,15 +6933,15 @@
 ],
 "quellen": {
 "openligadb": {
-"stand": "2026-12-27T01:00+01:00",
+"stand": "2026-12-27T02:08+01:00",
 "fehler": null
 },
 "football_data": {
-"stand": "2026-12-27T01:00+01:00",
+"stand": "2026-12-27T02:08+01:00",
 "fehler": null
 },
 "quoten": {
-"stand": "2026-12-27T01:00+01:00",
+"stand": "2026-12-27T02:08+01:00",
 "fehler": null
 },
 "ersatz": {
@@ -6952,10 +6952,10 @@
 },
 "letzte": {
 "stuendlich": {
-"bl2": "2026-12-27T01:00+01:00",
-"bl1": "2026-12-27T01:00+01:00"
+"bl2": "2026-12-27T02:08+01:00",
+"bl1": "2026-12-27T02:08+01:00"
 },
-"taeglich": "2026-12-27T01:00+01:00"
+"taeglich": "2026-12-27T02:08+01:00"
 },
 "final": {},
 "modell": {
@@ -7286,22 +7286,79 @@
 },
 "teams": {
 "bl1": {
-"FC Bayern München": {
+"Borussia Mönchengladbach": {
 "spiele": 14,
-"tore": 2.43,
-"gegentore": 0.93,
-"tore_heim": 3.43,
-"gegentore_heim": 0.71,
-"tore_ausw": 1.43,
-"gegentore_ausw": 1.14,
-"xg": 2.78,
-"xg_gegen": 1.28,
-"ecken": 4.36,
+"tore": 1.36,
+"gegentore": 2.57,
+"tore_heim": 1.5,
+"gegentore_heim": 2.17,
+"tore_ausw": 1.25,
+"gegentore_ausw": 2.88,
+"xg": 1.6,
+"xg_gegen": 2.21,
+"ecken": -1.86,
 "form": [
+"N",
 "U",
+"N",
+"U",
+"N"
+]
+},
+"SC Paderborn 07": {
+"spiele": 14,
+"tore": 1.36,
+"gegentore": 1.71,
+"tore_heim": 2.14,
+"gegentore_heim": 1.57,
+"tore_ausw": 0.57,
+"gegentore_ausw": 1.86,
+"xg": 1.44,
+"xg_gegen": 2.01,
+"ecken": -2.14,
+"form": [
+"N",
+"S",
+"N",
+"N",
+"N"
+]
+},
+"1. FC Köln": {
+"spiele": 14,
+"tore": 1.57,
+"gegentore": 1.43,
+"tore_heim": 2.29,
+"gegentore_heim": 1.0,
+"tore_ausw": 0.86,
+"gegentore_ausw": 1.86,
+"xg": 1.81,
+"xg_gegen": 1.64,
+"ecken": -2.21,
+"form": [
 "U",
 "S",
 "N",
+"S",
+"U"
+]
+},
+"TSG Hoffenheim": {
+"spiele": 14,
+"tore": 1.79,
+"gegentore": 1.79,
+"tore_heim": 2.0,
+"gegentore_heim": 1.86,
+"tore_ausw": 1.57,
+"gegentore_ausw": 1.71,
+"xg": 2.04,
+"xg_gegen": 1.53,
+"ecken": 0.79,
+"form": [
+"N",
+"N",
+"U",
+"S",
 "S"
 ]
 },
@@ -7324,21 +7381,40 @@
 "S"
 ]
 },
-"TSG Hoffenheim": {
+"Hamburger SV": {
 "spiele": 14,
-"tore": 1.79,
-"gegentore": 1.79,
-"tore_heim": 2.0,
-"gegentore_heim": 1.86,
-"tore_ausw": 1.57,
-"gegentore_ausw": 1.71,
-"xg": 2.04,
-"xg_gegen": 1.53,
-"ecken": 0.79,
+"tore": 1.0,
+"gegentore": 2.07,
+"tore_heim": 1.17,
+"gegentore_heim": 1.67,
+"tore_ausw": 0.88,
+"gegentore_ausw": 2.38,
+"xg": 1.25,
+"xg_gegen": 1.82,
+"ecken": -0.07,
 "form": [
 "N",
-"N",
 "U",
+"S",
+"N",
+"U"
+]
+},
+"Bayer 04 Leverkusen": {
+"spiele": 14,
+"tore": 2.57,
+"gegentore": 1.43,
+"tore_heim": 3.0,
+"gegentore_heim": 1.0,
+"tore_ausw": 2.14,
+"gegentore_ausw": 1.86,
+"xg": 2.39,
+"xg_gegen": 1.46,
+"ecken": 4.21,
+"form": [
+"S",
+"S",
+"S",
 "S",
 "S"
 ]
@@ -7381,42 +7457,23 @@
 "N"
 ]
 },
-"1. FC Köln": {
+"SC Freiburg": {
 "spiele": 14,
-"tore": 1.57,
-"gegentore": 1.43,
-"tore_heim": 2.29,
-"gegentore_heim": 1.0,
-"tore_ausw": 0.86,
-"gegentore_ausw": 1.86,
-"xg": 1.81,
-"xg_gegen": 1.64,
-"ecken": -2.21,
+"tore": 2.14,
+"gegentore": 1.07,
+"tore_heim": 2.38,
+"gegentore_heim": 1.12,
+"tore_ausw": 1.83,
+"gegentore_ausw": 1.0,
+"xg": 1.79,
+"xg_gegen": 1.19,
+"ecken": 0.21,
 "form": [
+"S",
+"U",
 "U",
 "S",
-"N",
-"S",
-"U"
-]
-},
-"Borussia Mönchengladbach": {
-"spiele": 14,
-"tore": 1.36,
-"gegentore": 2.57,
-"tore_heim": 1.5,
-"gegentore_heim": 2.17,
-"tore_ausw": 1.25,
-"gegentore_ausw": 2.88,
-"xg": 1.6,
-"xg_gegen": 2.21,
-"ecken": -1.86,
-"form": [
-"N",
-"U",
-"N",
-"U",
-"N"
+"S"
 ]
 },
 "1. FSV Mainz 05": {
@@ -7438,61 +7495,23 @@
 "U"
 ]
 },
-"SV 07 Elversberg": {
+"VfB Stuttgart": {
 "spiele": 14,
-"tore": 1.93,
-"gegentore": 2.0,
-"tore_heim": 2.57,
-"gegentore_heim": 1.71,
-"tore_ausw": 1.29,
-"gegentore_ausw": 2.29,
-"xg": 1.81,
-"xg_gegen": 1.94,
-"ecken": -1.21,
+"tore": 1.57,
+"gegentore": 1.79,
+"tore_heim": 1.83,
+"gegentore_heim": 1.33,
+"tore_ausw": 1.38,
+"gegentore_ausw": 2.12,
+"xg": 2.01,
+"xg_gegen": 2.18,
+"ecken": 0.43,
 "form": [
+"U",
+"U",
 "N",
-"N",
 "S",
-"S",
-"U"
-]
-},
-"Bayer 04 Leverkusen": {
-"spiele": 14,
-"tore": 2.57,
-"gegentore": 1.43,
-"tore_heim": 3.0,
-"gegentore_heim": 1.0,
-"tore_ausw": 2.14,
-"gegentore_ausw": 1.86,
-"xg": 2.39,
-"xg_gegen": 1.46,
-"ecken": 4.21,
-"form": [
-"S",
-"S",
-"S",
-"S",
-"S"
-]
-},
-"FC Augsburg": {
-"spiele": 14,
-"tore": 2.43,
-"gegentore": 1.93,
-"tore_heim": 2.12,
-"gegentore_heim": 1.25,
-"tore_ausw": 2.83,
-"gegentore_ausw": 2.83,
-"xg": 2.11,
-"xg_gegen": 2.03,
-"ecken": 0.86,
-"form": [
-"S",
-"S",
-"S",
-"N",
-"S"
+"N"
 ]
 },
 "SV Werder Bremen": {
@@ -7514,61 +7533,42 @@
 "N"
 ]
 },
-"SC Paderborn 07": {
+"FC Bayern München": {
 "spiele": 14,
-"tore": 1.36,
-"gegentore": 1.71,
-"tore_heim": 2.14,
-"gegentore_heim": 1.57,
-"tore_ausw": 0.57,
-"gegentore_ausw": 1.86,
-"xg": 1.44,
-"xg_gegen": 2.01,
-"ecken": -2.14,
+"tore": 2.43,
+"gegentore": 0.93,
+"tore_heim": 3.43,
+"gegentore_heim": 0.71,
+"tore_ausw": 1.43,
+"gegentore_ausw": 1.14,
+"xg": 2.78,
+"xg_gegen": 1.28,
+"ecken": 4.36,
 "form": [
-"N",
-"S",
-"N",
-"N",
-"N"
-]
-},
-"SC Freiburg": {
-"spiele": 14,
-"tore": 2.14,
-"gegentore": 1.07,
-"tore_heim": 2.38,
-"gegentore_heim": 1.12,
-"tore_ausw": 1.83,
-"gegentore_ausw": 1.0,
-"xg": 1.79,
-"xg_gegen": 1.19,
-"ecken": 0.21,
-"form": [
-"S",
 "U",
 "U",
 "S",
+"N",
 "S"
 ]
 },
-"Hamburger SV": {
+"Eintracht Frankfurt": {
 "spiele": 14,
-"tore": 1.0,
+"tore": 1.64,
 "gegentore": 2.07,
-"tore_heim": 1.17,
-"gegentore_heim": 1.67,
-"tore_ausw": 0.88,
-"gegentore_ausw": 2.38,
-"xg": 1.25,
-"xg_gegen": 1.82,
-"ecken": -0.07,
+"tore_heim": 1.67,
+"gegentore_heim": 1.33,
+"tore_ausw": 1.62,
+"gegentore_ausw": 2.62,
+"xg": 1.79,
+"xg_gegen": 1.86,
+"ecken": 1.93,
 "form": [
-"N",
+"S",
 "U",
 "S",
-"N",
-"U"
+"U",
+"N"
 ]
 },
 "FC Schalke 04": {
@@ -7590,80 +7590,80 @@
 "S"
 ]
 },
-"VfB Stuttgart": {
+"SV 07 Elversberg": {
 "spiele": 14,
-"tore": 1.57,
-"gegentore": 1.79,
-"tore_heim": 1.83,
-"gegentore_heim": 1.33,
-"tore_ausw": 1.38,
-"gegentore_ausw": 2.12,
-"xg": 2.01,
-"xg_gegen": 2.18,
-"ecken": 0.43,
+"tore": 1.93,
+"gegentore": 2.0,
+"tore_heim": 2.57,
+"gegentore_heim": 1.71,
+"tore_ausw": 1.29,
+"gegentore_ausw": 2.29,
+"xg": 1.81,
+"xg_gegen": 1.94,
+"ecken": -1.21,
 "form": [
-"U",
-"U",
+"N",
 "N",
 "S",
-"N"
+"S",
+"U"
 ]
 },
-"Eintracht Frankfurt": {
+"FC Augsburg": {
 "spiele": 14,
-"tore": 1.64,
-"gegentore": 2.07,
-"tore_heim": 1.67,
-"gegentore_heim": 1.33,
-"tore_ausw": 1.62,
-"gegentore_ausw": 2.62,
-"xg": 1.79,
-"xg_gegen": 1.86,
-"ecken": 1.93,
+"tore": 2.43,
+"gegentore": 1.93,
+"tore_heim": 2.12,
+"gegentore_heim": 1.25,
+"tore_ausw": 2.83,
+"gegentore_ausw": 2.83,
+"xg": 2.11,
+"xg_gegen": 2.03,
+"ecken": 0.86,
 "form": [
 "S",
-"U",
 "S",
-"U",
-"N"
+"S",
+"N",
+"S"
 ]
 }
 },
 "bl2": {
-"VfL Bochum": {
+"VfL Osnabrück": {
 "spiele": 16,
-"tore": 1.38,
-"gegentore": 1.31,
-"tore_heim": 1.44,
-"gegentore_heim": 1.33,
-"tore_ausw": 1.29,
-"gegentore_ausw": 1.29,
-"xg": 1.48,
-"xg_gegen": 1.46,
-"ecken": 0.0,
+"tore": 1.06,
+"gegentore": 1.44,
+"tore_heim": 1.0,
+"gegentore_heim": 1.25,
+"tore_ausw": 1.12,
+"gegentore_ausw": 1.62,
+"xg": 1.49,
+"xg_gegen": 1.59,
+"ecken": -1.44,
 "form": [
+"U",
 "N",
-"S",
-"S",
-"S",
-"N"
+"N",
+"U",
+"U"
 ]
 },
-"Hertha BSC": {
+"SV Darmstadt 98": {
 "spiele": 16,
-"tore": 2.56,
-"gegentore": 0.88,
-"tore_heim": 2.29,
-"gegentore_heim": 0.71,
-"tore_ausw": 2.78,
-"gegentore_ausw": 1.0,
-"xg": 2.15,
-"xg_gegen": 1.16,
-"ecken": 1.56,
+"tore": 1.0,
+"gegentore": 1.56,
+"tore_heim": 1.56,
+"gegentore_heim": 0.78,
+"tore_ausw": 0.29,
+"gegentore_ausw": 2.57,
+"xg": 1.08,
+"xg_gegen": 1.5,
+"ecken": -3.19,
 "form": [
 "S",
+"N",
 "S",
-"U",
 "U",
 "S"
 ]
@@ -7687,120 +7687,6 @@
 "U"
 ]
 },
-"Hannover 96": {
-"spiele": 16,
-"tore": 1.31,
-"gegentore": 1.69,
-"tore_heim": 1.88,
-"gegentore_heim": 1.38,
-"tore_ausw": 0.75,
-"gegentore_ausw": 2.0,
-"xg": 1.59,
-"xg_gegen": 1.54,
-"ecken": -0.81,
-"form": [
-"S",
-"S",
-"U",
-"N",
-"S"
-]
-},
-"Eintracht Braunschweig": {
-"spiele": 16,
-"tore": 1.56,
-"gegentore": 1.62,
-"tore_heim": 1.62,
-"gegentore_heim": 1.38,
-"tore_ausw": 1.5,
-"gegentore_ausw": 1.88,
-"xg": 1.51,
-"xg_gegen": 1.54,
-"ecken": -0.56,
-"form": [
-"S",
-"U",
-"N",
-"S",
-"N"
-]
-},
-"Holstein Kiel": {
-"spiele": 16,
-"tore": 1.19,
-"gegentore": 1.12,
-"tore_heim": 2.0,
-"gegentore_heim": 0.88,
-"tore_ausw": 0.38,
-"gegentore_ausw": 1.38,
-"xg": 1.61,
-"xg_gegen": 1.5,
-"ecken": -0.38,
-"form": [
-"N",
-"S",
-"S",
-"S",
-"N"
-]
-},
-"Energie Cottbus": {
-"spiele": 16,
-"tore": 1.38,
-"gegentore": 1.88,
-"tore_heim": 1.5,
-"gegentore_heim": 1.75,
-"tore_ausw": 1.25,
-"gegentore_ausw": 2.0,
-"xg": 1.51,
-"xg_gegen": 2.17,
-"ecken": -1.06,
-"form": [
-"N",
-"N",
-"S",
-"N",
-"S"
-]
-},
-"DSC Arminia Bielefeld": {
-"spiele": 16,
-"tore": 1.38,
-"gegentore": 1.31,
-"tore_heim": 1.88,
-"gegentore_heim": 1.25,
-"tore_ausw": 0.88,
-"gegentore_ausw": 1.38,
-"xg": 1.19,
-"xg_gegen": 1.24,
-"ecken": 0.69,
-"form": [
-"N",
-"U",
-"U",
-"U",
-"U"
-]
-},
-"FC St. Pauli": {
-"spiele": 16,
-"tore": 1.19,
-"gegentore": 1.44,
-"tore_heim": 1.38,
-"gegentore_heim": 1.38,
-"tore_ausw": 1.0,
-"gegentore_ausw": 1.5,
-"xg": 1.66,
-"xg_gegen": 1.32,
-"ecken": 1.62,
-"form": [
-"S",
-"N",
-"S",
-"U",
-"N"
-]
-},
 "1. FC Magdeburg": {
 "spiele": 16,
 "tore": 2.25,
@@ -7815,120 +7701,6 @@
 "form": [
 "S",
 "S",
-"S",
-"U",
-"S"
-]
-},
-"VfL Osnabrück": {
-"spiele": 16,
-"tore": 1.06,
-"gegentore": 1.44,
-"tore_heim": 1.0,
-"gegentore_heim": 1.25,
-"tore_ausw": 1.12,
-"gegentore_ausw": 1.62,
-"xg": 1.49,
-"xg_gegen": 1.59,
-"ecken": -1.44,
-"form": [
-"U",
-"N",
-"N",
-"U",
-"U"
-]
-},
-"Karlsruher SC": {
-"spiele": 16,
-"tore": 1.25,
-"gegentore": 2.31,
-"tore_heim": 1.44,
-"gegentore_heim": 1.78,
-"tore_ausw": 1.0,
-"gegentore_ausw": 3.0,
-"xg": 1.28,
-"xg_gegen": 1.91,
-"ecken": 0.75,
-"form": [
-"U",
-"N",
-"N",
-"N",
-"N"
-]
-},
-"1. FC Kaiserslautern": {
-"spiele": 16,
-"tore": 1.12,
-"gegentore": 1.19,
-"tore_heim": 1.57,
-"gegentore_heim": 1.0,
-"tore_ausw": 0.78,
-"gegentore_ausw": 1.33,
-"xg": 1.5,
-"xg_gegen": 1.43,
-"ecken": -0.44,
-"form": [
-"U",
-"N",
-"S",
-"U",
-"N"
-]
-},
-"Dynamo Dresden": {
-"spiele": 16,
-"tore": 1.62,
-"gegentore": 1.62,
-"tore_heim": 1.86,
-"gegentore_heim": 0.71,
-"tore_ausw": 1.44,
-"gegentore_ausw": 2.33,
-"xg": 1.6,
-"xg_gegen": 1.64,
-"ecken": 0.31,
-"form": [
-"U",
-"S",
-"U",
-"S",
-"S"
-]
-},
-"VfL Wolfsburg": {
-"spiele": 16,
-"tore": 2.06,
-"gegentore": 1.31,
-"tore_heim": 2.25,
-"gegentore_heim": 1.25,
-"tore_ausw": 1.88,
-"gegentore_ausw": 1.38,
-"xg": 1.87,
-"xg_gegen": 1.42,
-"ecken": 0.38,
-"form": [
-"S",
-"U",
-"N",
-"S",
-"U"
-]
-},
-"SV Darmstadt 98": {
-"spiele": 16,
-"tore": 1.0,
-"gegentore": 1.56,
-"tore_heim": 1.56,
-"gegentore_heim": 0.78,
-"tore_ausw": 0.29,
-"gegentore_ausw": 2.57,
-"xg": 1.08,
-"xg_gegen": 1.5,
-"ecken": -3.19,
-"form": [
-"S",
-"N",
 "S",
 "U",
 "S"
@@ -7953,6 +7725,101 @@
 "S"
 ]
 },
+"Dynamo Dresden": {
+"spiele": 16,
+"tore": 1.62,
+"gegentore": 1.62,
+"tore_heim": 1.86,
+"gegentore_heim": 0.71,
+"tore_ausw": 1.44,
+"gegentore_ausw": 2.33,
+"xg": 1.6,
+"xg_gegen": 1.64,
+"ecken": 0.31,
+"form": [
+"U",
+"S",
+"U",
+"S",
+"S"
+]
+},
+"Hertha BSC": {
+"spiele": 16,
+"tore": 2.56,
+"gegentore": 0.88,
+"tore_heim": 2.29,
+"gegentore_heim": 0.71,
+"tore_ausw": 2.78,
+"gegentore_ausw": 1.0,
+"xg": 2.15,
+"xg_gegen": 1.16,
+"ecken": 1.56,
+"form": [
+"S",
+"S",
+"U",
+"U",
+"S"
+]
+},
+"1. FC Kaiserslautern": {
+"spiele": 16,
+"tore": 1.12,
+"gegentore": 1.19,
+"tore_heim": 1.57,
+"gegentore_heim": 1.0,
+"tore_ausw": 0.78,
+"gegentore_ausw": 1.33,
+"xg": 1.5,
+"xg_gegen": 1.43,
+"ecken": -0.44,
+"form": [
+"U",
+"N",
+"S",
+"U",
+"N"
+]
+},
+"FC St. Pauli": {
+"spiele": 16,
+"tore": 1.19,
+"gegentore": 1.44,
+"tore_heim": 1.38,
+"gegentore_heim": 1.38,
+"tore_ausw": 1.0,
+"gegentore_ausw": 1.5,
+"xg": 1.66,
+"xg_gegen": 1.32,
+"ecken": 1.62,
+"form": [
+"S",
+"N",
+"S",
+"U",
+"N"
+]
+},
+"Hannover 96": {
+"spiele": 16,
+"tore": 1.31,
+"gegentore": 1.69,
+"tore_heim": 1.88,
+"gegentore_heim": 1.38,
+"tore_ausw": 0.75,
+"gegentore_ausw": 2.0,
+"xg": 1.59,
+"xg_gegen": 1.54,
+"ecken": -0.81,
+"form": [
+"S",
+"S",
+"U",
+"N",
+"S"
+]
+},
 "SpVgg Greuther Fürth": {
 "spiele": 16,
 "tore": 1.0,
@@ -7971,6 +7838,139 @@
 "N",
 "N"
 ]
+},
+"VfL Bochum": {
+"spiele": 16,
+"tore": 1.38,
+"gegentore": 1.31,
+"tore_heim": 1.44,
+"gegentore_heim": 1.33,
+"tore_ausw": 1.29,
+"gegentore_ausw": 1.29,
+"xg": 1.48,
+"xg_gegen": 1.46,
+"ecken": 0.0,
+"form": [
+"N",
+"S",
+"S",
+"S",
+"N"
+]
+},
+"DSC Arminia Bielefeld": {
+"spiele": 16,
+"tore": 1.38,
+"gegentore": 1.31,
+"tore_heim": 1.88,
+"gegentore_heim": 1.25,
+"tore_ausw": 0.88,
+"gegentore_ausw": 1.38,
+"xg": 1.19,
+"xg_gegen": 1.24,
+"ecken": 0.69,
+"form": [
+"N",
+"U",
+"U",
+"U",
+"U"
+]
+},
+"Holstein Kiel": {
+"spiele": 16,
+"tore": 1.19,
+"gegentore": 1.12,
+"tore_heim": 2.0,
+"gegentore_heim": 0.88,
+"tore_ausw": 0.38,
+"gegentore_ausw": 1.38,
+"xg": 1.61,
+"xg_gegen": 1.5,
+"ecken": -0.38,
+"form": [
+"N",
+"S",
+"S",
+"S",
+"N"
+]
+},
+"Karlsruher SC": {
+"spiele": 16,
+"tore": 1.25,
+"gegentore": 2.31,
+"tore_heim": 1.44,
+"gegentore_heim": 1.78,
+"tore_ausw": 1.0,
+"gegentore_ausw": 3.0,
+"xg": 1.28,
+"xg_gegen": 1.91,
+"ecken": 0.75,
+"form": [
+"U",
+"N",
+"N",
+"N",
+"N"
+]
+},
+"Eintracht Braunschweig": {
+"spiele": 16,
+"tore": 1.56,
+"gegentore": 1.62,
+"tore_heim": 1.62,
+"gegentore_heim": 1.38,
+"tore_ausw": 1.5,
+"gegentore_ausw": 1.88,
+"xg": 1.51,
+"xg_gegen": 1.54,
+"ecken": -0.56,
+"form": [
+"S",
+"U",
+"N",
+"S",
+"N"
+]
+},
+"Energie Cottbus": {
+"spiele": 16,
+"tore": 1.38,
+"gegentore": 1.88,
+"tore_heim": 1.5,
+"gegentore_heim": 1.75,
+"tore_ausw": 1.25,
+"gegentore_ausw": 2.0,
+"xg": 1.51,
+"xg_gegen": 2.17,
+"ecken": -1.06,
+"form": [
+"N",
+"N",
+"S",
+"N",
+"S"
+]
+},
+"VfL Wolfsburg": {
+"spiele": 16,
+"tore": 2.06,
+"gegentore": 1.31,
+"tore_heim": 2.25,
+"gegentore_heim": 1.25,
+"tore_ausw": 1.88,
+"gegentore_ausw": 1.38,
+"xg": 1.87,
+"xg_gegen": 1.42,
+"ecken": 0.38,
+"form": [
+"S",
+"U",
+"N",
+"S",
+"U"
+]
 }
 }
 },
@@ -7987,7 +7987,7 @@
 4.6
 ],
 "anbieter": 18,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:05+01:00",
 "quelle": "The Odds API"
 },
 "83288": {
@@ -8002,7 +8002,7 @@
 2.21
 ],
 "anbieter": 18,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:05+01:00",
 "quelle": "The Odds API"
 },
 "83283": {
@@ -8017,7 +8017,7 @@
 3.41
 ],
 "anbieter": 18,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:05+01:00",
 "quelle": "The Odds API"
 },
 "83285": {
@@ -8032,7 +8032,7 @@
 4.77
 ],
 "anbieter": 18,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:05+01:00",
 "quelle": "The Odds API"
 },
 "83284": {
@@ -8047,7 +8047,7 @@
 4.25
 ],
 "anbieter": 18,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:05+01:00",
 "quelle": "The Odds API"
 },
 "83290": {
@@ -8062,7 +8062,7 @@
 1.47
 ],
 "anbieter": 18,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:05+01:00",
 "quelle": "The Odds API"
 },
 "83286": {
@@ -8077,7 +8077,7 @@
 1.31
 ],
 "anbieter": 18,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:05+01:00",
 "quelle": "The Odds API"
 },
 "83289": {
@@ -8092,7 +8092,7 @@
 4.98
 ],
 "anbieter": 18,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:05+01:00",
 "quelle": "The Odds API"
 },
 "83287": {
@@ -8107,7 +8107,7 @@
 1.45
 ],
 "anbieter": 18,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:05+01:00",
 "quelle": "The Odds API"
 },
 "83292": {
@@ -8122,7 +8122,7 @@
 3.8
 ],
 "anbieter": 12,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:06+01:00",
 "quelle": "The Odds API"
 },
 "83297": {
@@ -8137,7 +8137,7 @@
 1.95
 ],
 "anbieter": 12,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:06+01:00",
 "quelle": "The Odds API"
 },
 "83294": {
@@ -8152,7 +8152,7 @@
 3.99
 ],
 "anbieter": 12,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:06+01:00",
 "quelle": "The Odds API"
 },
 "83295": {
@@ -8167,7 +8167,7 @@
 2.48
 ],
 "anbieter": 12,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:06+01:00",
 "quelle": "The Odds API"
 },
 "83299": {
@@ -8182,7 +8182,7 @@
 2.42
 ],
 "anbieter": 12,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:06+01:00",
 "quelle": "The Odds API"
 },
 "83291": {
@@ -8197,7 +8197,7 @@
 4.02
 ],
 "anbieter": 12,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:06+01:00",
 "quelle": "The Odds API"
 },
 "83293": {
@@ -8212,22 +8212,22 @@
 6.54
 ],
 "anbieter": 12,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:06+01:00",
 "quelle": "The Odds API"
 },
 "83296": {
 "p": [
-0.40279,
-0.25239,
-0.34482
+0.40202,
+0.25271,
+0.34526
 ],
 "quote": [
 2.31,
-3.6,
-2.7
+3.59,
+2.69
 ],
 "anbieter": 12,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:06+01:00",
 "quelle": "The Odds API"
 },
 "83298": {
@@ -8242,7 +8242,7 @@
 2.56
 ],
 "anbieter": 12,
-"stand": "2026-12-27T00:58+01:00",
+"stand": "2026-12-27T02:06+01:00",
 "quelle": "The Odds API"
 },
 "83774": {
@@ -8257,7 +8257,7 @@
 3.12
 ],
 "anbieter": 10,
-"stand": "2026-12-27T00:59+01:00",
+"stand": "2026-12-27T02:04+01:00",
 "quelle": "The Odds API"
 },
 "83777": {
@@ -8272,7 +8272,7 @@
 3.11
 ],
 "anbieter": 10,
-"stand": "2026-12-27T00:59+01:00",
+"stand": "2026-12-27T02:04+01:00",
 "quelle": "The Odds API"
 },
 "83775": {
@@ -8287,7 +8287,7 @@
 3.52
 ],
 "anbieter": 10,
-"stand": "2026-12-27T00:59+01:00",
+"stand": "2026-12-27T02:04+01:00",
 "quelle": "The Odds API"
 },
 "83776": {
@@ -8302,7 +8302,7 @@
 2.04
 ],
 "anbieter": 10,
-"stand": "2026-12-27T00:59+01:00",
+"stand": "2026-12-27T02:04+01:00",
 "quelle": "The Odds API"
 },
 "83773": {
@@ -8317,7 +8317,7 @@
 2.69
 ],
 "anbieter": 10,
-"stand": "2026-12-27T00:59+01:00",
+"stand": "2026-12-27T02:04+01:00",
 "quelle": "The Odds API"
 },
 "83771": {
@@ -8332,7 +8332,7 @@
 4.93
 ],
 "anbieter": 10,
-"stand": "2026-12-27T00:59+01:00",
+"stand": "2026-12-27T02:04+01:00",
 "quelle": "The Odds API"
 },
 "83770": {
@@ -8347,7 +8347,7 @@
 4.8
 ],
 "anbieter": 10,
-"stand": "2026-12-27T00:59+01:00",
+"stand": "2026-12-27T02:04+01:00",
 "quelle": "The Odds API"
 },
 "83778": {
@@ -8362,14 +8362,14 @@
 2.93
 ],
 "anbieter": 10,
-"stand": "2026-12-27T00:59+01:00",
+"stand": "2026-12-27T02:04+01:00",
 "quelle": "The Odds API"
 }
 },
 "letzter": {
 "83282": {
 "id": 83282,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-08T20:30:00+01:00",
 "p": [
 0.5872,
@@ -8397,14 +8397,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:58+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:05+01:00"
 }
 },
 "83283": {
 "id": 83283,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-09T15:30:00+01:00",
 "p": [
 0.5246,
@@ -8432,14 +8432,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:58+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:05+01:00"
 }
 },
 "83284": {
 "id": 83284,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-09T15:30:00+01:00",
 "p": [
 0.58968,
@@ -8467,14 +8467,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:58+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:05+01:00"
 }
 },
 "83285": {
 "id": 83285,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-09T15:30:00+01:00",
 "p": [
 0.60742,
@@ -8502,14 +8502,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:58+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:05+01:00"
 }
 },
 "83288": {
 "id": 83288,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-09T15:30:00+01:00",
 "p": [
 0.31114,
@@ -8537,14 +8537,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:58+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:05+01:00"
 }
 },
 "83290": {
 "id": 83290,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-09T15:30:00+01:00",
 "p": [
 0.16566,
@@ -8572,14 +8572,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:58+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:05+01:00"
 }
 },
 "83286": {
 "id": 83286,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-09T18:30:00+01:00",
 "p": [
 0.11663,
@@ -8607,14 +8607,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:58+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:05+01:00"
 }
 },
 "83289": {
 "id": 83289,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-10T15:30:00+01:00",
 "p": [
 0.61435,
@@ -8642,14 +8642,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:58+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:05+01:00"
 }
 },
 "83287": {
 "id": 83287,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-10T17:30:00+01:00",
 "p": [
 0.1537,
@@ -8677,14 +8677,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:58+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:05+01:00"
 }
 },
 "83292": {
 "id": 83292,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-12T18:30:00+01:00",
 "p": [
 0.57321,
@@ -8712,14 +8712,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:58+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:06+01:00"
 }
 },
 "83294": {
 "id": 83294,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-12T20:30:00+01:00",
 "p": [
 0.56535,
@@ -8747,14 +8747,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:58+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:06+01:00"
 }
 },
 "83295": {
 "id": 83295,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-12T20:30:00+01:00",
 "p": [
 0.38304,
@@ -8782,14 +8782,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:58+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:06+01:00"
 }
 },
 "83297": {
 "id": 83297,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-12T20:30:00+01:00",
 "p": [
 0.281,
@@ -8817,14 +8817,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:58+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:06+01:00"
 }
 },
 "83299": {
 "id": 83299,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-13T18:30:00+01:00",
 "p": [
 0.38132,
@@ -8852,14 +8852,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:58+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:06+01:00"
 }
 },
 "83291": {
 "id": 83291,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-13T20:30:00+01:00",
 "p": [
 0.58305,
@@ -8887,14 +8887,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:58+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:06+01:00"
 }
 },
 "83293": {
 "id": 83293,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-13T20:30:00+01:00",
 "p": [
 0.67291,
@@ -8922,19 +8922,19 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:58+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:06+01:00"
 }
 },
 "83296": {
 "id": 83296,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-13T20:30:00+01:00",
 "p": [
-0.40279,
-0.25239,
-0.34482
+0.40202,
+0.25271,
+0.34526
 ],
 "modell": [
 0.33644,
@@ -8942,9 +8942,9 @@
 0.4082
 ],
 "markt": [
-0.40279,
-0.25239,
-0.34482
+0.40202,
+0.25271,
+0.34526
 ],
 "lam": [
 1.5,
@@ -8957,14 +8957,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:58+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:06+01:00"
 }
 },
 "83298": {
 "id": 83298,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-14T20:30:00+01:00",
 "p": [
 0.38832,
@@ -8992,14 +8992,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:58+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:06+01:00"
 }
 },
 "83774": {
 "id": 83774,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-15T18:30:00+01:00",
 "p": [
 0.45823,
@@ -9027,14 +9027,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:59+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:04+01:00"
 }
 },
 "83777": {
 "id": 83777,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-15T18:30:00+01:00",
 "p": [
 0.46577,
@@ -9062,14 +9062,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:59+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:04+01:00"
 }
 },
 "83301": {
 "id": 83301,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-15T20:30:00+01:00",
 "p": [
 0.43594,
@@ -9094,14 +9094,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
 "quoten": null
 }
 },
 "83773": {
 "id": 83773,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-16T13:00:00+01:00",
 "p": [
 0.40796,
@@ -9129,14 +9129,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:59+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:04+01:00"
 }
 },
 "83775": {
 "id": 83775,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-16T13:00:00+01:00",
 "p": [
 0.52823,
@@ -9164,14 +9164,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:59+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:04+01:00"
 }
 },
 "83776": {
 "id": 83776,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-16T13:00:00+01:00",
 "p": [
 0.29393,
@@ -9199,14 +9199,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:59+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:04+01:00"
 }
 },
 "83300": {
 "id": 83300,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-16T15:30:00+01:00",
 "p": [
 0.37898,
@@ -9231,14 +9231,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
 "quoten": null
 }
 },
 "83302": {
 "id": 83302,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-16T15:30:00+01:00",
 "p": [
 0.4084,
@@ -9263,14 +9263,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
 "quoten": null
 }
 },
 "83305": {
 "id": 83305,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-16T15:30:00+01:00",
 "p": [
 0.56278,
@@ -9295,14 +9295,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
 "quoten": null
 }
 },
 "83306": {
 "id": 83306,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-16T15:30:00+01:00",
 "p": [
 0.3298,
@@ -9327,14 +9327,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
 "quoten": null
 }
 },
 "83308": {
 "id": 83308,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-16T15:30:00+01:00",
 "p": [
 0.38789,
@@ -9359,14 +9359,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
 "quoten": null
 }
 },
 "83304": {
 "id": 83304,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-16T18:30:00+01:00",
 "p": [
 0.25001,
@@ -9391,14 +9391,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
 "quoten": null
 }
 },
 "83771": {
 "id": 83771,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-16T20:30:00+01:00",
 "p": [
 0.64478,
@@ -9426,14 +9426,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:59+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:04+01:00"
 }
 },
 "83770": {
 "id": 83770,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-17T13:30:00+01:00",
 "p": [
 0.62234,
@@ -9461,14 +9461,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:59+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:04+01:00"
 }
 },
 "83772": {
 "id": 83772,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-17T13:30:00+01:00",
 "p": [
 0.40156,
@@ -9493,14 +9493,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
 "quoten": null
 }
 },
 "83778": {
 "id": 83778,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-17T13:30:00+01:00",
 "p": [
 0.43921,
@@ -9528,14 +9528,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
-"quoten": "2026-12-27T00:59+01:00"
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
+"quoten": "2026-12-27T02:04+01:00"
 }
 },
 "83307": {
 "id": 83307,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-17T15:30:00+01:00",
 "p": [
 0.41952,
@@ -9560,14 +9560,14 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
 "quoten": null
 }
 },
 "83303": {
 "id": 83303,
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-27T02:08+01:00",
 "anstoss": "2027-01-17T17:30:00+01:00",
 "p": [
 0.83909,
@@ -9592,8 +9592,8 @@
 ],
 "version": "1.0",
 "datenstand": {
-"spielplan": "2026-12-27T01:00+01:00",
-"statistik": "2026-12-27T01:00+01:00",
+"spielplan": "2026-12-27T02:08+01:00",
+"statistik": "2026-12-27T02:08+01:00",
 "quoten": null
 }
 }
@@ -9601,7 +9601,7 @@
 "auswertung": [],
 "meldungen": [],
 "credits": {
-"rest": 496,
-"stand": "2026-12-27T00:00+00:00"
+"rest": 489,
+"stand": "2026-12-27T01:08+00:00"
 }
 }
