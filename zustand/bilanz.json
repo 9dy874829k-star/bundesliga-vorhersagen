@@ -151,26 +151,6 @@
 "tipp": 0,
 "p": 0.91202
 },
-"nfl-8fd00347b6d7": {
-"id": "nfl-8fd00347b6d7",
-"liga": "nfl",
-"heim": "Saints",
-"gast": "Cardinals",
-"anstoss": "2026-12-27T19:00+01:00",
-"zeit": "2026-12-27T17:53+01:00",
-"tipp": 0,
-"p": 0.76072
-},
-"nfl-fe2eb511d4c2": {
-"id": "nfl-fe2eb511d4c2",
-"liga": "nfl",
-"heim": "Dolphins",
-"gast": "Chargers",
-"anstoss": "2026-12-27T19:00+01:00",
-"zeit": "2026-12-27T17:53+01:00",
-"tipp": 1,
-"p": 0.66865
-},
 "nfl-67d842cb7330": {
 "id": "nfl-67d842cb7330",
 "liga": "nfl",
@@ -385,9 +365,41 @@
 1,
 1
 ]
+},
+{
+"id": "nfl-8fd00347b6d7",
+"liga": "nfl",
+"heim": "Saints",
+"gast": "Cardinals",
+"anstoss": "2026-12-27T19:00+01:00",
+"zeit": "2026-12-27T17:53+01:00",
+"tipp": 0,
+"p": 0.76072,
+"y": 0,
+"richtig": true,
+"stand": [
+41,
+16
+]
+},
+{
+"id": "nfl-fe2eb511d4c2",
+"liga": "nfl",
+"heim": "Dolphins",
+"gast": "Chargers",
+"anstoss": "2026-12-27T19:00+01:00",
+"zeit": "2026-12-27T17:53+01:00",
+"tipp": 1,
+"p": 0.66865,
+"y": 1,
+"richtig": true,
+"stand": [
+20,
+22
+]
 }
 ],
 "ohne": [],
 "abrufe": {},
-"geprueft": "2026-12-27T22:04+01:00"
+"geprueft": "2026-12-27T22:44+01:00"
 }
