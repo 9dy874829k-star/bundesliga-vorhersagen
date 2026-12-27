@@ -25,6 +25,7 @@ from .texte import de
 HIER = Path(__file__).parent.parent
 OSTKUESTE = ZoneInfo("America/New_York")
 TAGE = dt.timedelta(days=21)
+LAEUFT = dt.timedelta(hours=12)
 EIGENES_MODELL = {k for k, l in LIGEN.items() if l.get("fd")} | {"nfl"}
 
 
@@ -81,7 +82,7 @@ def lies_quoten(liga, roh, jetzt):
 def _modell_fussball(liga, termine, quellen, jetzt):
     V, W = werte(); heute = jetzt.astimezone(BERLIN).date(); L = W[liga]["start"]
     sp = spiele_aus_fd(quellen.fussball(liga, saison(heute)))
-    ergebnis = {(s.heim, s.gast, str(s.anstoss.astimezone(BERLIN).date())): 0 if s.tore_h > s.tore_a else 1 if s.tore_h == s.tore_a else 2 for s in sp}
+    ergebnis = {(s.heim, s.gast, str(s.anstoss.astimezone(BERLIN).date())): (0 if s.tore_h > s.tore_a else 1 if s.tore_h == s.tore_a else 2, [s.tore_h, s.tore_a]) for s in sp}
     t = [x for x in termine if daten_name(liga, x["heim"]) and daten_name(liga, x["gast"])]; aus = {}
     if t:
         P = Parameter(V["halbwertszeit"], V["kappa"], V["kappa_heim"], V["rho"], L["mu0"], L["h0"]); tw = teamwerte(sp)
@@ -94,7 +95,8 @@ def _modell_fussball(liga, termine, quellen, jetzt):
 
 def _modell_nfl(termine, quellen, jetzt):
     heute = jetzt.astimezone(OSTKUESTE).date(); zeilen = [z for z in quellen.nfl() if int(z["season"]) >= heute.year - 3]; sp = nfl.lies(zeilen)
-    ergebnis = {(s.heim, s.gast, str(s.tag)): 0 if s.abstand > 0 else 1 for s in sp if s.abstand}
+    punkte = {(z["home_team"], z["away_team"], z["gameday"]): [int(float(z["home_score"])), int(float(z["away_score"]))] for z in zeilen if (z.get("home_score") or "NA") != "NA" and (z.get("away_score") or "NA") != "NA"}
+    ergebnis = {k: (0 if s.abstand > 0 else 1, punkte.get(k)) for s in sp if s.abstand and (k := (s.heim, s.gast, str(s.tag)))}
     neutral = {(z["home_team"], z["away_team"], z["gameday"]) for z in zeilen if z["location"] == "Neutral"}
     t = [x for x in termine if daten_name("nfl", x["heim"]) and daten_name("nfl", x["gast"])]; aus = {}
     if t:
@@ -170,9 +172,9 @@ def _auswerten(liga, z, ergebnis, jetzt):
             continue
         h, g = (daten_name(liga, n) for n in paar.get(k, (None, None)))
         ort = t.astimezone(OSTKUESTE if liga == "nfl" else BERLIN).date()
-        y = ergebnis.get((h, g, str(ort)))
+        y, tore = ergebnis.get((h, g, str(ort)), (None, None))
         if y is not None and p["markt"]:
-            z["auswertung"].append({"id": k, "tag": str(ort), "y": y, "p": p["p"], "modell": p["modell"], "markt": p["markt"]})
+            z["auswertung"].append({"id": k, "tag": str(ort), "y": y, "p": p["p"], "modell": p["modell"], "markt": p["markt"], "tore": tore})
         if y is not None or jetzt - t > dt.timedelta(days=10):
             del z["letzter"][k]
 
@@ -183,20 +185,22 @@ def _eine_liga(liga, z, jetzt, quellen, rest, offen, meldungen=()):
         if liga == "ufc":
             _ufc_termine(z, quellen, jetzt, fehler); roh = []
         else:
-            roh = quellen.termine(liga); z["termine"] = lies_termine(liga, roh, jetzt)
+            roh = quellen.termine(liga); neue = lies_termine(liga, roh, jetzt); kennt = {t["id"] for t in neue}
+            # Begonnene Spiele bleiben für den Live-Bereich stehen, ihre Vorhersage ändert sich nicht mehr.
+            z["termine"] = [t for t in z["termine"] if t["id"] not in kennt and t["id"] in z["letzter"] and dt.timedelta(0) <= jetzt - zeit(t["anstoss"]) < LAEUFT] + neue
         z["spaeter"] = min((_iso(t) for e in roh if (t := _zeit(e["commence_time"])) > jetzt + TAGE), default=None)
     except QuellenFehler as f:
-        fehler.append(str(f)); z["termine"] = [t for t in z["termine"] if zeit(t["anstoss"]) > jetzt]
+        fehler.append(str(f)); z["termine"] = [t for t in z["termine"] if zeit(t["anstoss"]) > jetzt - LAEUFT]
     z["paare"] |= {t["id"]: [t["heim"], t["gast"]] for t in z["termine"]}
-    modell = {}
+    modell, kommend = {}, [t for t in z["termine"] if zeit(t["anstoss"]) > jetzt]
     if liga in EIGENES_MODELL:
         try:
-            modell, ergebnis = _modell_nfl(z["termine"], quellen, jetzt) if liga == "nfl" else _modell_fussball(liga, z["termine"], quellen, jetzt)
+            modell, ergebnis = _modell_nfl(kommend, quellen, jetzt) if liga == "nfl" else _modell_fussball(liga, kommend, quellen, jetzt)
             z["statistik"] = _iso(jetzt); _auswerten(liga, z, ergebnis, jetzt)
         except (QuellenFehler, DatenFehler, KeyError, ValueError) as f:
             fehler.append(str(f) if isinstance(f, QuellenFehler) else f"Statistik: unerwartetes Format ({type(f).__name__})")
     q = {}
-    gelistet = [t for t in z["termine"] if liga != "ufc" or t["quote"]]
+    gelistet = [t for t in kommend if liga != "ufc" or t["quote"]]
     # Neu gelistete UFC-Kämpfe gleich abfragen, sonst stünden sie bis zu drei Tage ohne Werte da.
     neue = liga == "ufc" and {t["id"] for t in gelistet} - set(z.get("abgefragt", []))
     if quoten_noetig(liga, gelistet, None if neue else z["abruf"], jetzt):
@@ -205,13 +209,13 @@ def _eine_liga(liga, z, jetzt, quellen, rest, offen, meldungen=()):
         else:
             try:
                 roh, neu = quellen.quoten_roh(liga); q = lies_quoten(liga, roh, jetzt); z["abruf"] = _iso(jetzt)
-                if liga == "ufc": q = ufc.quoten_zuordnen(z["termine"], q); z["abgefragt"] = [t["id"] for t in gelistet]
+                if liga == "ufc": q = ufc.quoten_zuordnen(kommend, q); z["abgefragt"] = [t["id"] for t in gelistet]
                 if neu is not None:
                     rest = neu; z["credits"] = {"rest": neu, "stand": jetzt.astimezone(dt.timezone.utc).isoformat(timespec="minutes")}
             except QuellenFehler as f:
                 fehler.append(str(f))
     punkte = []
-    for t in z["termine"]:
+    for t in kommend:
         w, m, alt = q.get(t["id"]), modell.get(t["id"]), z["letzter"].get(t["id"])
         # Ohne neue Quoten bleibt ein früherer Marktwert stehen, mit seinem alten Zeitstempel.
         if (w or m) and not (alt and alt["markt"] and not w):
@@ -302,7 +306,7 @@ def speichern(wurzel, alles, neu, jetzt):
         behalten = {f"{s['id']}.json" for s in spiele}
         for f in (daten / liga).glob("*.json"):
             if f.name not in behalten: f.unlink()
-        ohne = sum(1 for t in z.get("termine", []) if t["id"] not in z["letzter"])
+        ohne = sum(1 for t in z.get("termine", []) if t["id"] not in z["letzter"] and zeit(t["anstoss"]) > jetzt)
         _schreibe(daten / f"{liga}.json", {**kopf, "quoten": z.get("abruf"), "statistik": z.get("statistik"), "ohne_werte": ohne, "spaeter": z.get("spaeter"), "live": _live(z) if z else None, "spiele": spiele,
                                            **({"events": _events(z)} if liga == "ufc" else {})})
     _schreibe(wurzel / "zustand/weitere.json", alles, indent=0)

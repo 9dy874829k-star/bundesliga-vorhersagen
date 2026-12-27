@@ -1,0 +1,39 @@
+name: Live-Spielstände
+on:
+  schedule:
+    # Prüft viermal je Stunde, ob ein Spiel läuft oder gleich beginnt. Ein Lauf bleibt aktiv, solange gespielt wird.
+    - cron: "8,23,38,53 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:                       # eigene Gruppe, damit die Vorhersagen nie warten müssen
+  group: live
+  cancel-in-progress: false
+jobs:
+  live:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Zweig live bereitstellen
+        run: |
+          git config --global user.name "Vorhersage-Lauf"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --quiet --depth 1 origin live; then
+            git worktree add --quiet --detach "$RUNNER_TEMP/live" FETCH_HEAD
+          else
+            git worktree add --quiet --detach "$RUNNER_TEMP/live"
+            cd "$RUNNER_TEMP/live"
+            git checkout --quiet --orphan live
+            git rm -rfq .
+            git commit --quiet --allow-empty -m "Neuester Spielstand"
+          fi
+      - name: Spielstände abfragen, solange gespielt wird
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python3 -u -m betrieb.live "$RUNNER_TEMP/live"

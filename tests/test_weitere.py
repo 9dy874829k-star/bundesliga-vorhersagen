@@ -107,3 +107,19 @@ def test_naechster_termin_nach_21_tagen_wird_genannt(tmp_path):
     z, neu = weitere.laufen({}, J, q, ["ucl"], None, 0); weitere.speichern(tmp_path, z, neu, J)
     d = json.loads((tmp_path / "site/daten/ligen/ucl.json").read_text())
     assert d["spiele"] == [] and d["spaeter"][:10] == "2027-01-19" and ("quoten", "ucl") not in q.abrufe
+
+
+def test_laufendes_spiel_bleibt_mit_unveraenderter_vorhersage_sichtbar(tmp_path):
+    d = {"nba": [ereignis("Houston Rockets", "Utah Jazz", .1, (1.5, 2.6))]}
+    z, neu = weitere.laufen({}, J, Q(d), ["nba"], None, 0); spaeter = J + dt.timedelta(hours=4)
+    d["nba"][0]["bookmakers"][0]["markets"][0]["outcomes"][0]["price"] = 9.0
+    z2, neu2 = weitere.laufen(z, spaeter, Q(d), ["nba"], None, 0)
+    assert neu2 == [] and [t["id"] for t in z2["nba"]["termine"]] == [neu[0]["id"]] and z2["nba"]["letzter"][neu[0]["id"]]["p"] == neu[0]["p"]
+    z3, _ = weitere.laufen(z2, J + dt.timedelta(hours=20), Q({}), ["nba"], None, 0)
+    assert z3["nba"]["termine"] == []
+
+
+def test_auswertung_enthaelt_den_endstand():
+    t = J - dt.timedelta(hours=5); z = {"paare": {"nfl-1": ["Minnesota Vikings", "Washington Commanders"]}, "letzter": {"nfl-1": {"anstoss": t.isoformat(), "p": [.7, .3], "modell": None, "markt": [.7, .3]}}, "auswertung": []}
+    weitere._auswerten("nfl", z, {("MIN", "WAS", str(t.astimezone(weitere.OSTKUESTE).date())): (1, [10, 17])}, J)
+    assert z["auswertung"][0]["y"] == 1 and z["auswertung"][0]["tore"] == [10, 17]

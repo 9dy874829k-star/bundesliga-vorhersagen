@@ -6,7 +6,7 @@
 """
 import argparse, datetime as dt, json, os, sys
 from pathlib import Path
-from betrieb import aufstellung, ligen, transfers, weitere
+from betrieb import aufstellung, bilanz, ligen, transfers, weitere
 from betrieb.ablage import laden, speichern
 from betrieb.ablauf import laufen
 from betrieb.namen import KURZ
@@ -97,6 +97,12 @@ def main():
             mehr |= startelf(q, jetzt, aus, a.alles)
         except Exception as f:
             print("Hinweis: Startelf nicht aktualisiert:", type(f).__name__, f, file=sys.stderr)
+        try:
+            if e or mehr or not (HIER / "zustand/bilanz.json").exists():
+                b = bilanz.aktualisiere(HIER, laden(HIER), weitere.laden(HIER), jetzt, lambda n: KURZ[n][0], weitere.kurz); mehr = True
+                print(f"Trefferbilanz: {len(b['fertig'])} gewertet, {len(b['offen'])} offen")
+        except Exception as f:
+            print("Hinweis: Trefferbilanz nicht aktualisiert:", type(f).__name__, f, file=sys.stderr)
     except (DatenFehler, QuellenFehler) as f:
         print("ABGEBROCHEN, die letzte Version bleibt online:", f, file=sys.stderr); return 1
     print("nichts fällig" if not e else f"{len(e.punkte)} Vorhersagen berechnet, davon {sum(x['final'] for x in e.punkte)} Endwerte")
