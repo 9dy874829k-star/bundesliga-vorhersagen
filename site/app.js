@@ -19,16 +19,20 @@ function el(name, eigenschaften, ...kinder) {
   return e;
 }
 
-const SPORT = { bundesliga: "Bundesliga", epl: "Premier League", laliga: "La Liga", ucl: "Champions League", nfl: "NFL", nba: "NBA", ufc: "UFC", f1: "Formel 1", transfers: "Transfer-News", rechner: "Payout-Rechner" };
+const SPORT = { bundesliga: "Bundesliga", epl: "Premier League", laliga: "La Liga", ucl: "Champions League", nfl: "NFL", nba: "NBA", ufc: "UFC", f1: "Formel 1", transfers: "Transfer-News", rechner: "Payout-Rechner", live: "Live-Spiele", start: "Startseite" };
 // Zweite Leiste: Auswahl in der Adresse -> Liga. Ohne Auswahl sind beide Ligen zu sehen
 const LIGA = { bl1: ["bundesliga", "bl1"], bl2: ["bundesliga", "bl2"], epl1: ["epl", "epl"], elc: ["epl", "elc"], laliga1: ["laliga", "laliga"], laliga2: ["laliga", "laliga2"],
   tnba: ["transfers", "nba"], tnfl: ["transfers", "nfl"], tf1: ["transfers", "f1"] };
 const NAME = { bl1: "Bundesliga", bl2: "2. Bundesliga", nfl: "NFL", epl: "Premier League", elc: "Championship", laliga: "La Liga", laliga2: "La Liga 2" };
-const suche = new URLSearchParams(location.search).get("liga") || "";
-let sport = SPORT[suche] ? suche : LIGA[suche]?.[0] || "bundesliga", liga = LIGA[suche] ? suche : "", offen = (location.hash.match(/^#spiel-([a-z0-9-]+)$/) || [])[1] || null;
-let daten = null, art = new URLSearchParams(location.search).get("art") === "vollzogen" ? "vollzogen" : "geruechte";      // zweite Leiste der Transfer-News
+const BEREICHE = ["start", "live", "transfers", "rechner"];      // alles andere gehört zu den Wettwahrscheinlichkeiten
+let sport = "start", liga = "", offen = null, daten = null, art = "geruechte";      // art: zweite Leiste der Transfer-News
+function ausAdresse(neuGeladen) {
+  const q = new URLSearchParams(location.search), suche = q.get("liga") || "start";
+  sport = SPORT[suche] ? suche : LIGA[suche]?.[0] || "start"; offen = null;
+  liga = LIGA[suche] && !neuGeladen ? suche : ""; art = q.get("art") === "vollzogen" && !neuGeladen ? "vollzogen" : "geruechte";
+}
 const geladen = new Map(), verlauf = new Map();
-const dateien = (s) => s === "epl" ? ["epl", "elc"] : s === "laliga" ? ["laliga", "laliga2"] : s === "rechner" ? ["bundesliga", "epl", "elc", "laliga", "laliga2", "nfl"] : [s];
+const dateien = (s) => s === "epl" ? ["epl", "elc"] : s === "laliga" ? ["laliga", "laliga2"] : s === "rechner" ? ["bundesliga", "epl", "elc", "laliga", "laliga2", "nfl"] : s === "live" ? ["bundesliga", "epl", "elc", "laliga", "laliga2", "ucl", "nfl", "nba", "ufc"] : s === "start" ? [...dateien("live"), "transfers"] : [s];
 const pfad = (d) => d === "bundesliga" ? "daten/spiele.json" : d === "transfers" ? "daten/transfers.json" : `daten/ligen/${d}.json`;
 // Daten der Auswahl. Bei zwei Ligen werden die Spiele nach Anstoß gemischt
 function auswahl() {
@@ -40,7 +44,16 @@ function auswahl() {
 }
 const zwei = (s) => s.vorhersage.prozent.length === 2;
 const ausgaenge = (s) => zwei(s) ? [AUSGANG[0], AUSGANG[2]] : AUSGANG;
-const adresse = () => history.replaceState(null, "", location.pathname + (liga || sport !== "bundesliga" ? "?liga=" + (liga || sport) : "") + (sport === "transfers" && art === "vollzogen" ? "&art=vollzogen" : "") + (offen ? "#spiel-" + offen : ""));
+const adresse = (neu) => history[neu ? "pushState" : "replaceState"](null, "", location.pathname + (sport === "start" ? "" : "?liga=" + (liga || sport)) + (sport === "transfers" && art === "vollzogen" ? "&art=vollzogen" : ""));
+const nachOben = () => { for (const x of [window, document.body]) x.scrollTo({ top: 0, behavior: "instant" }); };
+
+// Das wahrscheinlichere Team steht immer links in Grün. Liegt das Auswärtsteam vorn, werden alle Paare gespiegelt
+function dreh(s) {
+  const p = s.vorhersage.prozent; if (p.at(-1) <= p[0]) return s;
+  const um = (l) => l && [...l].reverse();
+  return { ...s, gedreht: true, heim: s.gast, gast: s.heim, vorhersage: { ...s.vorhersage, prozent: um(p) }, modell: um(s.modell), markt: s.markt && { ...s.markt, prozent: um(s.markt.prozent), quote: um(s.markt.quote) },
+    erwartete_tore: um(s.erwartete_tore), teams: um(s.teams), ruhetage: um(s.ruhetage) };
+}
 
 /* ---------- Übersicht ---------- */
 function sichtbar(s) {
@@ -48,10 +61,11 @@ function sichtbar(s) {
 }
 
 // kampf: nur bei UFC, Angaben aus der Kampfkarte
-function zeile(s, kampf) {
+function zeile(roh, kampf) {
+  const s = dreh(roh), daheim = kampf ? null : s.gedreht ? "gast" : "heim", heimrecht = (k) => k === daheim && el("small", {}, "Heim");
   const v = s.vorhersage, p = v.prozent, d = new Date(s.anstoss), laeuft = Date.now() >= d, auf = offen === String(s.id);
   const paarweise = zwei(s), mitte = Math.min(76, Math.max(24, p[0] + p[1] / 2));
-  const ansage = paarweise ? `${s.heim.name} ${prozent(p[0], v.art)}, ${s.gast.name} ${prozent(p[1], v.art)}` : `Heimsieg ${prozent(p[0], v.art)}, Unentschieden ${prozent(p[1], v.art)}, Auswärtssieg ${prozent(p[2], v.art)}`;
+  const ansage = paarweise ? `${s.heim.name} ${prozent(p[0], v.art)}, ${s.gast.name} ${prozent(p[1], v.art)}` : `Sieg ${s.heim.name} ${prozent(p[0], v.art)}, Unentschieden ${prozent(p[1], v.art)}, Sieg ${s.gast.name} ${prozent(p[2], v.art)}`;
   const stufen = ["niedrig", "mittel", "hoch"], n = stufen.indexOf(s.sicherheit.stufe);
   const stand = v.final ? `Final, berechnet ${v.minuten_vor_anpfiff} Minuten vor Anpfiff` : (laeuft ? "Letzter Stand, berechnet " : "Berechnet ") + wann(new Date(v.berechnet));
   return el("li", { class: "spiel" + (paarweise ? " zweiwege" : "") + (v.art === "ungefähr" ? " ungefaehr" : "") + (kampf?.haupt ? " haupt" : ""), id: "spiel-" + s.id },
@@ -59,7 +73,7 @@ function zeile(s, kampf) {
       "aria-label": `${s.heim.name} gegen ${s.gast.name}, ${kampf ? rang(kampf) : wann(d)}. ${ansage}. Sicherheit ${s.sicherheit.stufe}. ${stand}. Verlauf und Details` },
       kampf ? portraet(s.heim.name) : logo(s.heim.kurz) || el("span"),
       el("span", { class: "inhalt" }, kampf && klasse(kampf),
-      el("span", { class: "paarung" }, el("span", { class: "team", title: s.heim.name }, s.heim.kurz), el("span", { class: "zeit" }, kampf ? "gegen" : laeuft ? "läuft seit " + F.uhr.format(d) : F.uhr.format(d) + " Uhr"), el("span", { class: "team", title: s.gast.name }, s.gast.kurz)),
+      el("span", { class: "paarung" }, el("span", { class: "team", title: s.heim.name }, s.heim.kurz, heimrecht("heim")), el("span", { class: "zeit" }, kampf ? "gegen" : laeuft ? "läuft seit " + F.uhr.format(d) : F.uhr.format(d) + " Uhr"), el("span", { class: "team", title: s.gast.name }, s.gast.kurz, heimrecht("gast"))),
       el("span", { class: "werte" }, el("span", {}, prozent(p[0], v.art)), !paarweise && el("span", { class: "mitte", style: `--x:${mitte}%`, title: "Unentschieden" }, prozent(p[1], v.art)), el("span", {}, prozent(p.at(-1), v.art))),
       el("span", { class: "balken" }, p.map((x, k) => el("i", { style: `flex:${x} 0 0;background:var(${ausgaenge(s)[k][1]})` }))),
       el("span", { class: "fuss" },
@@ -81,7 +95,7 @@ function abschnitt(titel, text, spiele) {
 }
 
 function erklaerung(s) {
-  return `Aus Sicht des ${sport === "ufc" ? "links genannten Kämpfers" : "Heimteams links"}: Grün ist der Sieg, ${zwei(s) ? "" : "Grau das Unentschieden, "}Rot die Niederlage.`;
+  return `Links in Grün steht immer ${sport === "ufc" ? "der wahrscheinlichere Sieger" : "das Team mit der höheren Siegchance"}, rechts in Rot ${sport === "ufc" ? "der andere Kämpfer" : "das andere"}.${zwei(s) ? "" : " Grau ist das Unentschieden."}`;
 }
 
 /* ---------- UFC: eine Karte je Veranstaltung ---------- */
@@ -143,7 +157,7 @@ function logo(name, gruppe = sport === "nfl" || sport === "nba" ? sport : sport 
 
 // Die Markierungen der beiden Leisten gleiten zur Auswahl
 function markieren(gleiten = true) {
-  for (const leiste of document.querySelectorAll(".sportarten, .extras, .filter:not([hidden])")) {
+  for (const leiste of document.querySelectorAll(".sportarten:not([hidden]), .filter:not([hidden])")) {
     const m = leiste.querySelector(".marke"), b = leiste.querySelector("[aria-pressed=true]");
     if (!b) { m.classList.remove("gleitet"); m.style.width = "0"; continue; }      // Auswahl liegt in der anderen Leiste
     m.classList.toggle("gleitet", gleiten && m.offsetWidth > 0);      // beim ersten Zeigen ohne Bewegung
@@ -236,10 +250,19 @@ function rechner(spiele) {
 }
 
 function zeichnen() {
+  const mitLeiste = !BEREICHE.includes(sport);
+  document.getElementById("sportarten").hidden = !mitLeiste; document.getElementById("zurueck").hidden = sport === "start";
+  document.documentElement.dataset.bereich = mitLeiste ? "wetten" : sport;
+  document.documentElement.dataset.stadion = sport === "transfers" ? LIGA[liga]?.[1] || "fussball" : ["nfl", "nba", "ufc", "f1"].includes(sport) ? sport : "fussball";
+  document.title = sport === "start" ? "Sportvorhersagen" : `${SPORT[sport]} | Sportvorhersagen`;
   for (const b of document.querySelectorAll("[data-sport]")) b.setAttribute("aria-pressed", String(b.dataset.sport === sport));
   for (const b of document.querySelectorAll(".filter button")) b.setAttribute("aria-pressed", String(b.dataset.art ? b.dataset.art === art : b.dataset.liga === liga));
   for (const f of document.querySelectorAll(".filter")) f.hidden = f.dataset.gruppe !== sport;
   markieren();
+  if (sport === "start" || sport === "live") {
+    document.getElementById("stand").textContent = sport === "live" && abgefragt ? `Spielstände abgefragt um ${F.uhr.format(abgefragt)} Uhr` : "";
+    return document.getElementById("inhalt").replaceChildren(...(sport === "start" ? startseite() : live()));
+  }
   if (!daten) return;
   const fokus = document.activeElement?.closest?.(".spiel")?.id, s = (daten.spiele || []).filter(sichtbar);
   const genau = s.filter((x) => x.vorhersage.art === "genau"), ungefaehr = s.filter((x) => x.vorhersage.art !== "genau");
@@ -270,7 +293,6 @@ function zeichnen() {
 function umschalten(nr) {
   const id = String(nr);
   offen = offen === id ? null : id;
-  adresse();
   const oben = document.getElementById("spiel-" + id).getBoundingClientRect().top;
   zeichnen();
   (getComputedStyle(document.body).overflowY === "auto" ? document.body : window).scrollBy({ top: document.getElementById("spiel-" + id).getBoundingClientRect().top - oben, behavior: "instant" });
@@ -283,10 +305,11 @@ function tabelle(kopf, zeilen, haupt) {
 }
 
 async function details(id) {
-  const s = (daten.spiele || []).find((x) => String(x.id) === id), ziel = document.getElementById("details-" + id);
+  const roh = (daten.spiele || []).find((x) => String(x.id) === id), s = roh && dreh(roh), ziel = document.getElementById("details-" + id);
   if (!s || !ziel) return;
   const [h, g] = s.teams || [], v = s.vorhersage, art = v.art, m = s.markt, namen = zwei(s) ? [`Sieg ${s.heim.kurz}`, `Sieg ${s.gast.kurz}`] : [`Sieg ${s.heim.kurz}`, "Unentschieden", `Sieg ${s.gast.kurz}`];
   const graph = el("div", { class: "graph" }, el("p", { class: "leise" }, "Verlauf wird geladen."));
+  const elf = FUSSBALL.includes(s.liga) ? el("div", {}, el("p", { class: "leise" }, "Startelf wird geladen.")) : null; if (elf) startelf(elf, s);
   const form = (t) => t?.form?.length ? el("span", { class: "form" }, t.form.map((f) => el("span", { title: { S: "Sieg", U: "Unentschieden", N: "Niederlage" }[f] }, f))) : null;
   const paar = (t, a, b) => t && t[a] != null ? `${zahl(t[a])} : ${zahl(t[b])}` : null;
   const ruhe = (n) => n == null ? null : n === 1 ? "1 Tag" : n + " Tage";
@@ -302,6 +325,7 @@ async function details(id) {
       ...(s.ruhetage ? [["Tage seit dem letzten Ligaspiel", ruhe(s.ruhetage[0]), ruhe(s.ruhetage[1])]] : [])];
   ziel.replaceChildren(...[
     el("h4", {}, "Verlauf der Wahrscheinlichkeiten"), graph,
+    elf && el("h4", {}, "Wahrscheinliche Startelf"), elf,
     el("div", { class: "zwei" },
       el("div", {}, el("h4", {}, "Worauf die Prozente beruhen"), el("ul", {}, s.gruende.map((x) => el("li", {}, x)))),
       el("div", {}, el("h4", {}, `Sicherheit ${s.sicherheit.stufe}`), el("ul", {}, s.sicherheit.gruende.map((x) => el("li", {}, x))))),
@@ -314,15 +338,15 @@ async function details(id) {
     !s.ausfaelle ? el("p", { class: "leise", style: "margin-top:1.5rem" }, "Ausfälle werden für diese Liga nicht erfasst. In den Quoten sind bekannte Ausfälle in der Regel schon enthalten.") : s.ausfaelle.length ? el("ul", {}, s.ausfaelle.map((a) => el("li", {}, `${a.spieler} (${a.team}): ${a.grund}, gemeldet am ${F.key.format(new Date(a.datum))}` + (a.rueckkehr ? `, Rückkehr voraussichtlich ${F.key.format(new Date(a.rueckkehr))}` : "") + ". ", /^https:\/\//.test(a.quelle) && el("a", { href: a.quelle, rel: "noreferrer" }, "Quelle")))) : el("p", { class: "leise" }, "Keine Ausfälle eingetragen. Die Liste wird von Hand gepflegt und ist nicht vollständig.")].filter(Boolean));
   try {
     if (!verlauf.has(id)) verlauf.set(id, (await hole(sport === "bundesliga" ? `daten/verlauf/${id}.json` : `daten/ligen/${s.liga}/${id}.json`)).punkte);
-    if (graph.isConnected) verlaufsgraph(graph, verlauf.get(id), s, namen);
+    if (graph.isConnected) verlaufsgraph(graph, s.gedreht ? verlauf.get(id).map((p) => ({ ...p, prozent: [...p.prozent].reverse() })) : verlauf.get(id), s, namen);
   } catch { graph.replaceChildren(el("p", {}, "Der Verlauf konnte nicht geladen werden. In fünf Minuten folgt ein neuer Versuch.")); }
 }
 
 /* ---------- Verlaufsgraph: Stufenlinien, weil ein Wert bis zur nächsten Berechnung gilt ---------- */
 function verlaufsgraph(ziel, punkte, s, namen) {
-  const P = punkte.map((p) => ({ ...p, t: Date.parse(p.zeit) })), letzter = P.length - 1, W = ausgaenge(s);
+  const P = punkte.map((p) => ({ ...p, t: Date.parse(p.zeit) })), letzter = P.length - 1, [fa, fb] = teamfarben(s), W = zwei(s) ? [fa, fb] : [fa, "var(--remis)", fb], strich = (k) => W.length === 3 && k === 1 ? "5 4" : null;
   const legende = el("dl", { class: "legende" }), ablesung = el("p", { class: "ablesung leise", "aria-live": "polite" });
-  const werte = (zwei(s) ? [s.heim.kurz, s.gast.kurz] : [s.heim.kurz, "Unentschieden", s.gast.kurz]).map((n, k) => { const dd = el("dd"); legende.append(el("div", {}, el("dt", { style: `--f:var(${W[k][1]})` }, n), dd)); return dd; });
+  const werte = (zwei(s) ? [s.heim.kurz, s.gast.kurz] : [s.heim.kurz, "Unentschieden", s.gast.kurz]).map((n, k) => { const dd = el("dd"); legende.append(el("div", {}, el("dt", { style: `--f:${W[k]}` }, n), dd)); return dd; });
   const B = Math.max(280, ziel.clientWidth - 32), H = B < 500 ? 220 : 280, L = 44, R = 14, O = 10, U = 28;
   let t0 = P[0].t, t1 = P[letzter].t; if (t1 - t0 < 36e5) { t0 -= 18e5; t1 += 18e5; }
   const x = (t) => L + (t - t0) / (t1 - t0) * (B - L - R), y = (v) => O + (100 - v) / 100 * (H - O - U);
@@ -333,22 +357,23 @@ function verlaufsgraph(ziel, punkte, s, namen) {
     const t = t0 + (t1 - t0) * i / (n - 1), text = kurz ? `${F.uhr.format(t)} Uhr` : F.kurz.format(t);
     if (!gesehen.has(text)) svg.append(el("text", { class: "achse", x: x(t), y: H - 8, "text-anchor": i ? (i === n - 1 ? "end" : "middle") : "start" }, text)); gesehen.add(text);
   }
-  W.forEach(([, f], k) => {
-    if (P.length > 1) svg.append(el("path", { fill: "none", stroke: `var(${f})`, "stroke-width": 2, "stroke-linejoin": "round", d: P.map((p, i) => i ? `H${x(p.t).toFixed(1)}V${y(p.prozent[k]).toFixed(1)}` : `M${x(p.t).toFixed(1)} ${y(p.prozent[k]).toFixed(1)}`).join("") }));
-    if (P.every((p, i) => !i || x(p.t) - x(P[i - 1].t) >= 12)) P.forEach((p) => p.final || svg.append(el("circle", { cx: x(p.t), cy: y(p.prozent[k]), r: 4, fill: `var(${f})`, stroke: "var(--flaeche)", "stroke-width": 2 })));
+  W.forEach((f, k) => {
+    if (P.length > 1) svg.append(el("path", { fill: "none", stroke: f, "stroke-dasharray": strich(k), "stroke-width": 2, "stroke-linejoin": "round", d: P.map((p, i) => i ? `H${x(p.t).toFixed(1)}V${y(p.prozent[k]).toFixed(1)}` : `M${x(p.t).toFixed(1)} ${y(p.prozent[k]).toFixed(1)}`).join("") }));
+    if (P.every((p, i) => !i || x(p.t) - x(P[i - 1].t) >= 12)) P.forEach((p) => p.final || svg.append(el("circle", { cx: x(p.t), cy: y(p.prozent[k]), r: 4, fill: f, stroke: "var(--flaeche)", "stroke-width": 2 })));
   });
   P.forEach((p) => { if (!p.final) return;
-    W.forEach(([, f], k) => svg.append(el("circle", { cx: x(p.t), cy: y(p.prozent[k]), r: 6, fill: "var(--flaeche)", stroke: `var(${f})`, "stroke-width": 3 })));
+    W.forEach((f, k) => svg.append(el("circle", { cx: x(p.t), cy: y(p.prozent[k]), r: 6, fill: "var(--flaeche)", stroke: f, "stroke-width": 3 })));
     svg.append(el("text", { class: "achse", x: x(p.t) + 6, y: O + 10, "text-anchor": "end", style: "font-weight:650;fill:var(--tinte)" }, "Endwert")); });
-  const faden = el("line", { class: "faden", y1: O, y2: H - U, visibility: "hidden" }), marken = W.map(([, f]) => el("circle", { r: 5, fill: `var(${f})`, stroke: "var(--flaeche)", "stroke-width": 2, visibility: "hidden" }));
+  const faden = el("line", { class: "faden", y1: O, y2: H - U, visibility: "hidden" }), marken = W.map((f) => el("circle", { r: 5, fill: f, stroke: "var(--flaeche)", "stroke-width": 2, visibility: "hidden" }));
   svg.append(faden, ...marken);
   const popup = el("div", { class: "popup", hidden: true, "aria-hidden": "true" }), buehne = el("div", { class: "buehne" }, svg, popup);
-  // Was sich gegenüber der Berechnung davor geändert hat
+  // Warum sich die Prozente seit der Berechnung davor geändert haben. Den Grund ermittelt betrieb/ursache.py
+  const grund = (p) => p.grund || { titel: "Grund nicht verfügbar", text: [] };
   const aenderung = (i) => {
-    const p = P[i], v = P[i - 1], d = p.prozent.map((x, k) => v ? Math.round(10 * (x - v.prozent[k])) / 10 : null), still = v && d.every((x) => !x);
-    popup.replaceChildren(el("b", {}, wann(new Date(p.t)) + (p.final ? ", Endwert" : "")),
-      ...namen.map((n, k) => el("span", { class: "reihe" }, el("i", { style: `background:var(${W[k][1]})` }), el("span", {}, n), el("b", {}, prozent(p.prozent[k], p.art)), el("em", { class: d[k] > 0 ? "hoch" : d[k] < 0 ? "runter" : null }, d[k] == null ? "" : d[k] ? `${d[k] > 0 ? "+" : "\u2212"}${zahl(Math.abs(d[k]))}` : "\u00b10"))),
-      el("small", {}, !v ? "Erste Berechnung" : still ? "Unverändert seit der Berechnung davor" : p.art !== v.art ? "Punkte seit der Berechnung davor, erstmals genau statt gerundet" : "Punkte seit der Berechnung davor"));
+    const p = P[i], g = grund(p);
+    popup.replaceChildren(el("small", {}, wann(new Date(p.t)) + (p.final ? ", Endwert" : "")), el("b", {}, g.titel), ...g.text.map((t) => el("span", {}, t)));
+    const davor = g.titel === "Nichts Neues" && P.slice(0, i).findLast((q) => q.grund && !q.grund.titel.startsWith("Nichts Neues"));      // sonst bliebe das Fenster oft ohne Aussage
+    if (davor) popup.append(el("span", {}, `Letzte Änderung ${wann(new Date(davor.t))}: ${davor.grund.titel}.`));
     popup.hidden = false;
     const f = svg.clientWidth / B, links = x(p.t) * f, w = popup.offsetWidth, rechts = links + 14 + w <= svg.clientWidth;
     popup.style.left = `${rechts ? links + 14 : Math.max(0, links - 14 - w)}px`;
@@ -370,7 +395,7 @@ function verlaufsgraph(ziel, punkte, s, namen) {
   zeige(letzter, false);
   ziel.replaceChildren(legende, ablesung, buehne,
     P.length === 1 ? el("p", { class: "leise", style: "margin:.5rem 0 0" }, "Bisher gibt es eine Berechnung. Die Linien entstehen mit den nächsten.") : "",
-    el("details", {}, el("summary", {}, P.length === 1 ? "Als Tabelle" : `Alle ${P.length} Berechnungen als Tabelle`), tabelle(["Zeitpunkt", ...namen], [...P].reverse().map((p) => [wann(new Date(p.t)) + (p.final ? ", Endwert" : ""), ...p.prozent.map((v) => prozent(v, p.art))]))));
+    el("details", {}, el("summary", {}, P.length === 1 ? "Als Tabelle" : `Alle ${P.length} Berechnungen als Tabelle`), tabelle(["Zeitpunkt", "Grund", ...namen], [...P].reverse().map((p) => [wann(new Date(p.t)) + (p.final ? ", Endwert" : ""), grund(p).titel, ...p.prozent.map((v) => prozent(v, p.art))]))));
 }
 
 /* ---------- Laden ---------- */
@@ -385,6 +410,8 @@ async function laden() {
     const namen = dateien(fuer), neu = await Promise.allSettled(namen.map((d) => hole(pfad(d))));
     neu.forEach((n, i) => { if (n.status !== "fulfilled") return; if (geladen.get(namen[i])?.stand !== n.value.stand) verlauf.clear(); geladen.set(namen[i], n.value); });
     if (fuer !== sport) return;      // inzwischen wurde die Liga gewechselt
+    if (sport === "start" || sport === "live") await frageAb().catch(() => { abfrageFehler = true; });
+    if (fuer !== sport) return;
     daten = auswahl(); if (daten) zeichnen();
     if (neu.some((n) => n.status !== "fulfilled")) throw new Error("unvollständig");
   } catch {
@@ -397,16 +424,26 @@ for (const f of document.querySelectorAll(".filter")) f.addEventListener("click"
   if (b.dataset.art) art = b.dataset.art; else liga = b.dataset.liga;
   daten = auswahl(); adresse(); zeichnen();
 });
-for (const leiste of document.querySelectorAll("#sportarten, #extras")) leiste.addEventListener("click", (e) => {
-  const b = e.target.closest("button"); if (!b || b.dataset.sport === sport) return;
-  sport = b.dataset.sport; liga = ""; offen = null; daten = auswahl(); adresse();
-  if (!daten) { document.getElementById("inhalt").replaceChildren(); document.getElementById("stand").textContent = "Vorhersagen werden geladen."; }
-  b.scrollIntoView({ block: "nearest", inline: "center" }); zeichnen(); laden();
-});
+// Zeigt den Bereich aus sport und lädt dessen Daten
+function oeffne() {
+  daten = auswahl(); document.getElementById("inhalt").replaceChildren(); document.getElementById("stand").textContent = "Daten werden geladen.";
+  zeichnen(); nachOben();
+  document.querySelector(`[data-sport="${sport}"]`)?.scrollIntoView({ block: "nearest", inline: "center" });
+  return laden();
+}
+function gehe(ziel) {
+  const vonStart = BEREICHE.includes(sport) || BEREICHE.includes(ziel);      // Wechsel zwischen Sportarten soll die Zurück-Taste nicht füllen
+  sport = ziel; liga = ""; offen = null; art = "geruechte"; adresse(vonStart); oeffne();
+}
+document.getElementById("sportarten").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && b.dataset.sport !== sport) gehe(b.dataset.sport); });
+for (const id of ["heim", "zurueck"]) document.getElementById(id).addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); if (sport === "start") nachOben(); else gehe("start"); });
+addEventListener("popstate", () => { ausAdresse(false); oeffne(); });
+addEventListener("pageshow", (e) => { if (e.persisted) { offen = null; zeichnen(); nachOben(); } });
 let breite = innerWidth;
-{ const r = new ResizeObserver(() => markieren(false)); for (const l of document.querySelectorAll(".sportarten, .extras, .filter")) r.observe(l.querySelector("button")); }      // andere Schriftgröße oder nachgeladene Schrift
+{ const r = new ResizeObserver(() => markieren(false)); for (const l of document.querySelectorAll(".sportarten, .filter")) r.observe(l.querySelector("button")); }      // andere Schriftgröße oder nachgeladene Schrift
 addEventListener("resize", () => { markieren(false); if (innerWidth !== breite) { breite = innerWidth; if (offen) details(offen); } });
-zeichnen();
-document.querySelector(`[data-sport="${sport}"]`).scrollIntoView({ block: "nearest", inline: "center" });
-laden().then(() => { if (offen) document.getElementById("spiel-" + offen)?.scrollIntoView(); });
+// Neu laden beginnt den Bereich von vorn: ganz oben, alles eingeklappt, erste Auswahl
+history.scrollRestoration = "manual";
+ausAdresse(performance.getEntriesByType("navigation")[0]?.type === "reload"); adresse(); oeffne();
 setInterval(laden, 5 * MINUTE);
+setInterval(() => { if (sport === "live" && !document.hidden) frageAb().catch(() => { abfrageFehler = true; }).then(() => sport === "live" && zeichnen()); }, MINUTE);

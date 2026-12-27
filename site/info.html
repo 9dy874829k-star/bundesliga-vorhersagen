@@ -10,13 +10,13 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='11' width='15' height='10' rx='2' fill='%2334b564'/%3E%3Crect x='17' y='11' width='5' height='10' rx='2' fill='%238b93a1'/%3E%3Crect x='24' y='11' width='8' height='10' rx='2' fill='%23d92d3a'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0c0f16">
 <meta name="color-scheme" content="dark">
-<link rel="stylesheet" href="stil.css?v=71acd4208a">
+<link rel="stylesheet" href="stil.css?v=430262eb65">
 </head>
 <body>
 <div class="rahmen">
 <header class="kopf">
-  <h1>Sportvorhersagen</h1>
-  <nav class="extras" aria-label="Bereiche"><a href="index.html">Spiele</a><a href="index.html?liga=transfers">Transfer-News</a><a href="index.html?liga=rechner">Payout-Rechner</a><a href="info.html" aria-current="page">So wird gerechnet</a></nav>
+  <h1><a href="./">Sportvorhersagen</a></h1>
+  <a class="zurueck" href="./"><svg viewBox="0 0 12 20" width="9" height="15" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Startseite</a>
 </header>
 <main class="text">
   <h2>Woher die Prozente der Bundesliga kommen</h2>
@@ -35,6 +35,14 @@
   <p id="live"></p>
   <h3>Trifft 60 % auch in 60 % der Fälle zu?</h3>
   <div class="rollen"><table id="kalibrierung"></table></div>
+  <h2>Darstellung</h2>
+  <p>Links in Grün steht immer das Team mit der höheren Siegchance, rechts in Rot das andere. Das Heimteam trägt das Kennzeichen „Heim“. Die Linien im Verlauf haben die Farben der Vereine. Sehr dunkle Farben sind aufgehellt, bei zwei ähnlichen Farben nimmt ein Team seine Zweitfarbe.</p>
+  <h2>Warum sich Prozente ändern</h2>
+  <p>Das Fenster im Verlauf nennt, was sich zwischen zwei Berechnungen in den Daten geändert hat: neue Quoten, neue Ergebnisse der beiden Teams oder eingetragene Ausfälle. Bewegen sich nur die Quoten, ist der Anlass der Wettanbieter nicht bekannt. Dazu passende Schlagzeilen aus derselben Zeit werden genannt, sind aber kein Beleg für die Ursache.</p>
+  <h2>Wahrscheinliche Startelf</h2>
+  <p>Eine eigene Schätzung für Fußballspiele, keine offizielle Aufstellung. Grundlage sind die Startelfeinsätze je Spieler aus den Saisonartikeln der englischen Wikipedia (Lizenz CC BY-SA 4.0). Am meisten zählen die letzten Spiele, wenn ein älterer Stand zum Vergleich vorliegt. Im Rückblick auf 1.120 Aufstellungen der Premier League stimmten dann im Schnitt 8 bis 9 von 11 Spielern, ohne diesen Vergleich 7 bis 8. Verletzte und Gesperrte kennt die Quelle nicht. Fehlt ein Verein oder ist seine Tabelle veraltet, steht dort „nicht verfügbar“.</p>
+  <h2>Live-Spiele</h2>
+  <p>Spielstände gibt es für 1. und 2. Bundesliga, Premier League und Champions League. Sie kommen von OpenLigaDB, werden dort von Freiwilligen eingetragen und können sich verzögern. Für die anderen Ligen gibt es keine kostenlose Quelle, deshalb zeigt „Live“ dort nur, dass die Startzeit erreicht ist.</p>
   <h2>Die anderen Ligen</h2>
   <p>Auch dort zeigen die Prozente die Quoten von mindestens drei Anbietern ohne Marge. Unterschiede zur Bundesliga:</p>
   <ul>
@@ -56,6 +64,8 @@
   <p>Die Prozente sind eine eigene Trefferquote. Gezählt wurde, wie oft Spieler nach vergleichbaren Meldungen früherer Jahre tatsächlich gewechselt sind, im Fußball bis zum Ende des Winterfensters, in der NBA bis zur Trade-Frist. Berücksichtigt werden die Zahl der Meldungen zum Spieler in den 14 Tagen davor und im Fußball auch der Wortlaut der Überschrift, zum Beispiel „Interesse“ oder „Einigung“. Den Inhalt der Artikel, die Quelle des Gerüchts und den genannten neuen Verein kennt die Rechnung nicht.</p>
   <div class="rollen"><table id="geruechte"></table></div>
   <p id="geruechtetext"></p>
+  <h2>Hintergrundbilder</h2>
+  <p>Die Stadien im Hintergrund sind freie Fotos aus Wikimedia Commons, weichgezeichnet und abgedunkelt. Urheber und Lizenzen stehen in den <a href="bilder.html">Bildnachweisen</a>.</p>
   <h2>Logos</h2>
   <p>Die Logos sind Marken ihrer Inhaber und dienen nur zur Kennzeichnung. Die Bilddateien stammen aus <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> und Wikipedia, <a href="https://github.com/luukhopman/football-logos">football-logos</a>, <a href="https://github.com/FCLOGO/fclogo.top">fclogo</a> und <a href="https://github.com/klunn91/team-logos">team-logos</a>. Einige sind auf das Teamzeichen zugeschnitten oder für den dunklen Hintergrund aufgehellt.</p>
   <h2>Fotos der Kämpfer</h2>
@@ -68,7 +78,7 @@
   <p>Kostenlose und anonyme Hilfe gibt es beim Beratungstelefon des Bundesinstituts für Öffentliche Gesundheit unter <a href="tel:+498001372700">0800 1 37 27 00</a> und auf <a href="https://www.check-dein-spiel.de/">check-dein-spiel.de</a>.</p>
   <h2>Daten und Datenschutz</h2>
   <p>Spielplan und Ergebnisse: <a href="https://www.openligadb.de/">OpenLigaDB</a>, Lizenz <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>. Statistiken und Ersatzquoten: <a href="https://www.football-data.co.uk/">Football-Data.co.uk</a>. Quoten: <a href="https://the-odds-api.com/">The Odds API</a>. NFL-Ergebnisse: <a href="https://github.com/nflverse/nfldata">nflverse</a>. Formel 1: <a href="https://github.com/f1db/f1db">f1db</a>, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>. Schrift: Archivo, <a href="schrift/LIZENZ.txt">SIL Open Font License</a>.</p>
-  <p>Diese Seite setzt keine Cookies, zeigt keine Werbung und lädt nichts von fremden Servern.</p>
+  <p>Diese Seite setzt keine Cookies, zeigt keine Werbung und lädt nichts von fremden Servern, mit einer Ausnahme: Läuft gerade ein Spiel, fragt dein Browser auf der Startseite und bei den Live-Spielen die Spielstände direkt bei OpenLigaDB ab. Dabei wird deine IP-Adresse dorthin übertragen.</p>
 </main>
 </div>
 <script src="info.js?v=b7b376a73f"></script>

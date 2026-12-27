@@ -168,3 +168,12 @@ def test_verfehlter_endwert_heisst_letzter_stand(tmp_path):
 def test_oeffentliche_dateien_enthalten_keine_einzelnen_anbieter_oder_rohstatistiken(tmp_path):
     q, e = tageslauf(); ablage.speichern(tmp_path, e, t("2027-01-07T17:47"), V, [])
     alles = "".join(p.read_text() for p in tmp_path.rglob("*.json*")); assert not any(w in alles for w in ("bookmakers", "B365", "HxG", "FTHG"))
+
+
+def test_verlauf_nennt_den_grund_je_punkt(tmp_path):
+    from betrieb.ablage import mit_grund
+    a = {"zeit": "2027-01-05T18:00+01:00", "anstoss": "x", "p": [.6, .2, .2], "modell": [.6, .2, .2], "markt": [.6, .2, .2], "final": False}
+    b = a | {"zeit": "2027-01-06T18:00+01:00", "p": [.5, .2, .3], "markt": [.5, .2, .3]}
+    v = mit_grund([a, b], ("Dortmund", "Mainz")); assert [x["grund"]["titel"] for x in v] == ["Erste Berechnung", "Wettanbieter trauen Mainz mehr zu"]
+    b["anlass"] = {"ereignisse": ["Mainz hat 2:0 gegen Köln gewonnen"], "meldungen": []}
+    assert mit_grund([a, b], ("Dortmund", "Mainz"))[1]["grund"]["titel"] == "Mainz hat 2:0 gegen Köln gewonnen"

@@ -18,6 +18,7 @@ from . import ufc
 from .ligen import LIGEN, credits_erlaubt, quoten_noetig
 from .planung import zeit
 from .quellen import BOERSEN, FRISCH, QuellenFehler, _zeit
+from .ursache import mit_grund, neue_formen, schlagzeilen
 from .teams import daten_name, kurz
 from .texte import de
 
@@ -176,7 +177,7 @@ def _auswerten(liga, z, ergebnis, jetzt):
             del z["letzter"][k]
 
 
-def _eine_liga(liga, z, jetzt, quellen, rest, offen):
+def _eine_liga(liga, z, jetzt, quellen, rest, offen, meldungen=()):
     fehler = []
     try:
         if liga == "ufc":
@@ -214,7 +215,11 @@ def _eine_liga(liga, z, jetzt, quellen, rest, offen):
         w, m, alt = q.get(t["id"]), modell.get(t["id"]), z["letzter"].get(t["id"])
         # Ohne neue Quoten bleibt ein früherer Marktwert stehen, mit seinem alten Zeitstempel.
         if (w or m) and not (alt and alt["markt"] and not w):
-            p = _punkt(liga, t, w, m, jetzt); punkte.append(p); z["letzter"][t["id"]] = p
+            p = _punkt(liga, t, w, m, jetzt); namen = (kurz(liga, t["heim"]), kurz(liga, t["gast"]))
+            if alt:
+                a = {"ereignisse": neue_formen(alt["teams"], p["teams"], namen), "meldungen": schlagzeilen(meldungen, namen, alt["zeit"], p["zeit"])[:1] if LIGEN[liga]["remis"] else []}
+                if any(a.values()): p["anlass"] = a
+            punkte.append(p); z["letzter"][t["id"]] = p
     z["paare"] = {k: v for k, v in z["paare"].items() if k in z["letzter"] or k in {t["id"] for t in z["termine"]}}
     if liga not in EIGENES_MODELL:
         z["letzter"] = {k: p for k, p in z["letzter"].items() if zeit(p["anstoss"]) > jetzt - dt.timedelta(days=1)}
@@ -222,7 +227,7 @@ def _eine_liga(liga, z, jetzt, quellen, rest, offen):
     return punkte, rest
 
 
-def laufen(zustand, jetzt, quellen, ligen, rest, offen):
+def laufen(zustand, jetzt, quellen, ligen, rest, offen, meldungen=()):
     """rest = verbleibende Credits, offen = für Bundesliga-Endwerte reservierte Abrufe."""
     alles, neu = copy.deepcopy(zustand), []
     for liga in ligen:
@@ -236,7 +241,7 @@ def laufen(zustand, jetzt, quellen, ligen, rest, offen):
             except (QuellenFehler, KeyError, ValueError, IndexError) as f:
                 z["fehler"] = str(f) if isinstance(f, QuellenFehler) else f"f1db: unerwartetes Format ({type(f).__name__})"
         else:
-            p, rest = _eine_liga(liga, z, jetzt, quellen, rest, offen); neu += p
+            p, rest = _eine_liga(liga, z, jetzt, quellen, rest, offen, meldungen); neu += p
         z["letzte"] = _iso(jetzt)
     return alles, neu
 
@@ -273,7 +278,7 @@ def speichern(wurzel, alles, neu, jetzt):
     for p in neu:
         f = wurzel / "archiv/weitere" / p["id"].split("-")[0] / f"{p['id']}.jsonl"; f.parent.mkdir(parents=True, exist_ok=True)
         with open(f, "a", encoding="utf-8") as d:      # nur anhängen, nie ändern
-            d.write(json.dumps({k: p[k] for k in ("id", "zeit", "anstoss", "p", "modell", "markt", "stufe")}, ensure_ascii=False) + "\n")
+            d.write(json.dumps({k: p[k] for k in ("id", "zeit", "anstoss", "p", "modell", "markt", "stufe", "anlass") if k in p}, ensure_ascii=False) + "\n")
     test = werte()[1]
     for liga, l in LIGEN.items():
         z = alles.get(liga, {}); kopf = {"liga": liga, "name": l["name"], "stand": z.get("letzte"), "fehler": z.get("fehler"), "test": test.get(liga, {}).get("test")}
@@ -293,7 +298,7 @@ def speichern(wurzel, alles, neu, jetzt):
                            "modell": _prozente(p["modell"], tag, bezug, liga)["prozent"] if p["modell"] else None,
                            "markt": {"prozent": _prozente(p["markt"], tag, bezug, liga)["prozent"], **p["quoten"]} if p["markt"] else None, "erwartete_tore": p["lam"], "teams": p["teams"]})
             v = [json.loads(x) for x in (wurzel / "archiv/weitere" / liga / f"{t['id']}.jsonl").read_text(encoding="utf-8").splitlines()]
-            _schreibe(daten / liga / f"{t['id']}.json", {"id": t["id"], "punkte": [{"zeit": x["zeit"], **b, "final": False} for x in v if (b := _prozente(x["p"], zeit(x["anstoss"]).date(), zeit(x["zeit"]).date(), liga))]})
+            _schreibe(daten / liga / f"{t['id']}.json", {"id": t["id"], "punkte": [{"zeit": x["zeit"], **b, "final": False, "grund": x["grund"]} for x in mit_grund(v, (kurz(liga, t["heim"]), kurz(liga, t["gast"]))) if (b := _prozente(x["p"], zeit(x["anstoss"]).date(), zeit(x["zeit"]).date(), liga))]})
         behalten = {f"{s['id']}.json" for s in spiele}
         for f in (daten / liga).glob("*.json"):
             if f.name not in behalten: f.unlink()

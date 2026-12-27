@@ -30,6 +30,15 @@ Premier League, Championship, La Liga, La Liga 2, Champions League, NFL, NBA, UF
 - Payout-Rechner (nur `site/app.js`): Ausgänge ab 50 % mit der Sicherheit hoch und vorhandener Quote. Gerechnet wird im Browser, nichts wird gespeichert, es gibt keine Links zu Wettanbietern.
 - Nur Fälliges von Hand starten, ohne zusätzliche Quotenabrufe: bei „Run workflow“ den Haken „Alles neu berechnen“ entfernen.
 
+## Startseite, Live, Startelf und Gründe
+
+- Bereiche: `site/` ohne Parameter zeigt die Startseite, `?liga=` öffnet einen Bereich oder eine Liga. Neu laden klappt alles ein und springt nach oben.
+- Seitentausch (`dreh` in `site/app.js`): Das wahrscheinlichere Team steht links. Die Dateien in `site/daten` bleiben in der Reihenfolge Heim, Remis, Auswärts.
+- Live (`site/live.js`): Der Browser fragt OpenLigaDB etwa jede Minute ab, nur auf der Startseite und bei den Live-Spielen und nur, wenn dort ein Spiel fällig ist.
+- Gründe im Verlauf (`betrieb/ursache.py`): vergleicht zwei Berechnungen und schreibt `grund` je Punkt.
+- Startelf (`betrieb/aufstellung.py`): einmal täglich aus der englischen Wikipedia, geprüft auf 11 Startplätze je Spiel. Stände in `zustand/aufstellungen.json`.
+- Vereinsfarben: `site/farben.js`. Stadionbilder: `site/stadion/`, Urheber in `site/bilder.html`.
+
 ## Logos
 
 Dateien liegen in `site/logos/<gruppe>/<name>.webp` (Gruppen `fussball`, `nfl`, `nba`, `f1`, `ufc`), der Name ist der angezeigte Kurzname klein, ohne Akzente und mit Bindestrichen (`Union Berlin` wird `union-berlin`). Fehlt eine Datei, steht dort nur der Name. Nach dem Hinzufügen oder Löschen `python3 versionen.py` aufrufen.

@@ -9,6 +9,7 @@ from .ablauf import saison
 from .namen import KURZ
 from .planung import zeit
 from .texte import gruende
+from .ursache import meldungen_fussball, mit_grund, neue_ergebnisse, schlagzeilen
 
 QUELLEN = {"openligadb": "Spielplan und Ergebnisse (OpenLigaDB)", "football_data": "Statistiken (Football-Data.co.uk)",
            "quoten": "Quoten (The Odds API)", "ersatz": "Ersatzquoten (Football-Data.co.uk)"}
@@ -75,10 +76,22 @@ def _live(z, V):
                                "minuten_im_mittel": round(float(np.mean([x for x in m if x is not None])), 0) if any(x is not None for x in m) else None}}
 
 
+def _anlass(f, p, z, ausfaelle, meldungen):
+    """Was seit der vorigen Berechnung geschehen ist. Wird mitgespeichert, weil es später nicht mehr feststellbar wäre."""
+    s = next((s for s in z["spielplan"] if s["id"] == p["id"]), None)
+    if not s or not f.exists():
+        return None
+    von = json.loads(f.read_text(encoding="utf-8").splitlines()[-1])["zeit"]; v = (s["heim"], s["gast"]); kurz = lambda n: KURZ[n][0]
+    fehlt = [f"{x['spieler']} ({kurz(x['team'])}) fällt aus: {x['grund']}" for x in ausfaelle if x["team"] in v and von[:10] < x["datum"] <= p["zeit"][:10]]
+    a = {"ereignisse": neue_ergebnisse(z["spielplan"], v, von, p["zeit"], kurz) + fehlt, "meldungen": schlagzeilen(meldungen, [kurz(n) for n in v], von, p["zeit"])[:1]}
+    return a if any(a.values()) else None
+
+
 def speichern(wurzel, e, jetzt, V, ausfaelle):
-    wurzel, z = Path(wurzel), e.zustand
+    wurzel, z = Path(wurzel), e.zustand; meldungen = meldungen_fussball(wurzel)
     for p in e.punkte:
         f = _archiv(wurzel, p); f.parent.mkdir(parents=True, exist_ok=True)
+        if a := _anlass(f, p, z, ausfaelle, meldungen): p = p | {"anlass": a}
         with open(f, "a", encoding="utf-8") as d:      # nur anhängen, nie ändern
             d.write(json.dumps(p, ensure_ascii=False) + "\n")
     heute, spiele = jetzt.astimezone(BERLIN).date(), []
@@ -90,7 +103,7 @@ def speichern(wurzel, e, jetzt, V, ausfaelle):
     for x in spiele:
         punkte = [json.loads(r) for r in _archiv(wurzel, z["letzter"][str(x["id"])]).read_text(encoding="utf-8").splitlines()]
         _schreibe(daten / "verlauf" / f"{x['id']}.json", {"id": x["id"], "punkte": [
-            {"zeit": p["zeit"], **a, "final": p["final"] and p["anstoss"] == x["anstoss"]} for p in punkte if (a := anzeige(np.array(p["p"]), _tage(p)))]})
+            {"zeit": p["zeit"], **a, "final": p["final"] and p["anstoss"] == x["anstoss"], "grund": p["grund"]} for p in mit_grund(punkte, (x["heim"]["kurz"], x["gast"]["kurz"])) if (a := anzeige(np.array(p["p"]), _tage(p)))]})
     behalten = {f"{x['id']}.json" for x in spiele}
     for f in (daten / "verlauf").glob("*.json"):
         if f.name not in behalten:

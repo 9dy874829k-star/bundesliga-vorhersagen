@@ -7,7 +7,7 @@ SITE = Path(__file__).parent / "site"
 
 
 def mit_version(html):
-    return re.sub(r'(src|href)="(app\.js|logos\.js|rollen\.js|info\.js|stil\.css)(?:\?v=\w+)?"', lambda m: f'{m[1]}="{m[2]}?v={hashlib.sha256((SITE / m[2]).read_bytes()).hexdigest()[:10]}"', html)
+    return re.sub(r'(src|href)="(app\.js|farben\.js|live\.js|logos\.js|rollen\.js|info\.js|stil\.css)(?:\?v=\w+)?"', lambda m: f'{m[1]}="{m[2]}?v={hashlib.sha256((SITE / m[2]).read_bytes()).hexdigest()[:10]}"', html)
 
 
 def logoliste():
