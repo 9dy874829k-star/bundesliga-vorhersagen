@@ -59,12 +59,9 @@ body::after { bottom: 0; height: 5.5rem; background: linear-gradient(transparent
 .gerollt .filter { background: rgb(20 24 34 / .72); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); box-shadow: var(--vertieft), var(--schweben); }
 .filter button[aria-pressed=true] { color: var(--tinte); font-weight: 600; }
 .filter .marke { top: .25rem; bottom: .25rem; background: linear-gradient(180deg, #3d4454, #2c3240); box-shadow: var(--erhaben); }
-/* Logos schweben neben dem Balken: heller Saum, damit dunkle sichtbar bleiben, darunter Schatten für die Tiefe */
-.logo { position: relative; display: block; }
-.logo::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / .17), transparent); }
-.logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 1px rgb(255 255 255 / .85)) drop-shadow(0 2px 2px rgb(0 0 0 / .4)) drop-shadow(0 9px 11px rgb(0 0 0 / .5)); transition: transform .35s cubic-bezier(.3, 1.25, .4, 1); }
-.logo.nfl::before { display: none; } .logo.nfl img { margin: auto; height: auto; aspect-ratio: 1; border-radius: 18%; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .4)) drop-shadow(0 9px 11px rgb(0 0 0 / .5)); }
-.zeile:hover .logo img { transform: translateY(-2px) scale(1.04); }
+/* Logos mit fester Größe, damit kein Browser sie zusammenfallen lässt. Heller Saum für dunkle Logos, darunter Schatten für die Tiefe */
+.logo { display: block; flex: none; width: 2.75rem; height: 2.75rem; }
+.logo img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 1px rgb(255 255 255 / .85)) drop-shadow(0 2px 2px rgb(0 0 0 / .4)) drop-shadow(0 9px 11px rgb(0 0 0 / .5)); }
 .stand { margin: 0; font-size: .875rem; color: var(--leise); transition: opacity .2s; } .gerollt .stand { opacity: 0; }
 .hinweis { margin: 0 0 1.75rem; padding: 1rem 1.2rem; max-width: 72ch; border-radius: 18px; color: #f7e3b4; background: linear-gradient(160deg, rgb(255 196 64 / .17), rgb(255 196 64 / .07)); box-shadow: inset 0 1px 0 rgb(255 230 170 / .22), inset 0 0 0 1px rgb(255 205 90 / .14), 0 10px 24px -12px rgb(0 0 0 / .5); font-size: .9375rem; }
 
@@ -81,7 +78,7 @@ body::after { bottom: 0; height: 5.5rem; background: linear-gradient(transparent
 .spiel + .spiel::before { content: ""; position: absolute; left: 1.4rem; right: 1.4rem; top: 0; height: 1px; background: var(--linie); }
 
 /* Ein Spiel: der Balken liegt wie eine Lichtleiste in einer Rinne */
-.zeile { display: grid; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.zeile { display: grid; align-items: center; justify-items: stretch; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
 .inhalt { display: block; min-width: 0; padding: 1.15rem 0 1.2rem; }
 .paarung { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1rem; align-items: center; font-size: 1.125rem; font-weight: 600; letter-spacing: -.017em; }
 .paarung > :last-child { text-align: right; }
@@ -152,8 +149,10 @@ div.zeile { cursor: default; } .balken.leer { margin-top: .6rem; opacity: .55; }
   .sportarten { max-width: calc(100% - 16rem); margin-bottom: .75rem; }
   .rahmen:has(.sportarten) > .kopf { position: absolute; top: 1rem; right: 1.25rem; min-height: 3.45rem; padding: 0; flex-wrap: nowrap; }
   .spiel { padding: 0 1rem; }
-  .zeile { grid-template-columns: clamp(6rem, 11vw, 8.5rem) minmax(0, 1fr) clamp(6rem, 11vw, 8.5rem); gap: 1.4rem; } .zeile.ohnelogo { grid-template-columns: minmax(0, 1fr); padding: 0 .4rem; }
-  .logo { margin: .6rem 0; }
+  .zeile { grid-template-columns: clamp(6rem, 11vw, 8.5rem) minmax(0, 1fr) clamp(6rem, 11vw, 8.5rem); gap: 1.1rem; } .zeile.ohnelogo { grid-template-columns: minmax(0, 1fr); padding: 0 .4rem; }
+  /* Logo mittig zum Balken und direkt daneben */
+  .zeile:not(.ohnelogo) .inhalt { padding: 1rem 0 2rem; } .zeile:not(.ohnelogo) .fuss { margin-top: .9rem; }
+  .logo { position: relative; top: .3rem; width: 100%; height: 8.75rem; } .logo img { object-position: right center; } .logo:last-child img { object-position: left center; }
   .tag { display: block; } .tag > h3 { position: static; margin: 0 0 .7rem .25rem; } .tag > h3 span { display: inline; margin-left: .5rem; }
 }
 @media (min-width: 90rem) { .sportarten { max-width: calc(100% - 29rem); } }
@@ -164,7 +163,7 @@ div.zeile { cursor: default; } .balken.leer { margin-top: .6rem; opacity: .55; }
   .sportarten { margin: 0 -.5rem 1.25rem; max-width: calc(100% + 1rem); } .sportarten button { padding: 0 .95rem; }
   .zeile { grid-template-columns: 1fr 1fr; } .zeile.ohnelogo { grid-template-columns: minmax(0, 1fr); }
   .inhalt { grid-row: 2; grid-column: 1 / -1; padding: .4rem 0 1.1rem; } .ohnelogo .inhalt { grid-row: 1; padding-top: 1.1rem; }
-  .logo { width: 2.75rem; height: 2.75rem; margin-top: 1rem; } .logo:last-child { justify-self: end; }
+  .logo { margin-top: 1rem; } .logo:last-child { justify-self: end; }
   .tag { display: block; margin-bottom: 1.5rem; } .tag > h3 { position: static; margin: 0 0 .6rem .4rem; } .tag > h3 span { display: inline; }
   .abschnitt > h2 { font-size: 1.75rem; }
   .spiele, .feld { border-radius: 22px; } .spiel { padding: 0 1rem; } .spiel + .spiel::before { left: 1rem; right: 1rem; } .feld { padding: .4rem 1rem; }

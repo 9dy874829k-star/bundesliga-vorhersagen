@@ -63,7 +63,7 @@ function abschnitt(titel, text, spiele) {
   return el("section", { class: "abschnitt" }, el("h2", {}, titel), el("p", {}, text),
     [...tage.values()].map((t) => { const d = new Date(t[0].anstoss);
       const st = sport !== "bundesliga" ? [] : [...new Set(t.map((s) => `${s.liga === "bl1" ? "1." : "2."} Liga, ${s.spieltag}. Spieltag`))].sort();
-      return el("div", { class: "tag" }, el("h3", {}, `${F.wochentag.format(d)}, ${F.tag.format(d)} `, st.map((x) => el("span", {}, x + " "))), el("ul", { class: "spiele" }, t.map(zeile))); }));
+      return el("div", { class: "tag" }, el("h3", {}, `${F.wochentag.format(d)}, ${F.tag.format(d)} `, st.map((x) => el("span", {}, x + " "))), el("ul", { class: "spiele" }, t.map((s) => zeile(s)))); }));
 }
 
 function erklaerung(s) {
@@ -121,7 +121,7 @@ function formel1() {
 const dateiname = (n) => n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replaceAll("ß", "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 function logo(name, gruppe = sport === "nfl" || sport === "nba" ? sport : sport === "f1" ? "f1" : "fussball") {
   const datei = dateiname(name);
-  return LOGOS[gruppe]?.includes(datei) ? el("span", { class: `logo ${gruppe}` }, el("img", { src: `logos/${gruppe}/${datei}.webp`, alt: "", loading: "lazy", decoding: "async" })) : null;
+  return LOGOS[gruppe]?.includes(datei) ? el("span", { class: `logo ${gruppe}` }, el("img", { src: `logos/${gruppe}/${datei}.webp`, alt: "" })) : null;
 }
 
 // Die Markierungen der beiden Leisten gleiten zur Auswahl
