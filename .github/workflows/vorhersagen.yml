@@ -24,7 +24,7 @@ jobs:
     # Privat: keine Website im kostenlosen Tarif, und die Läufe würden das Freikontingent verbrauchen.
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 90
     permissions:
       contents: write
     steps:
@@ -34,23 +34,21 @@ jobs:
       - name: Ist etwas fällig?
         id: pruefung
         run: python3 -m betrieb.faellig | tee -a "$GITHUB_OUTPUT"
-      - name: Fälliges berechnen
-        id: lauf
+      - name: Fälliges berechnen und sichern
         if: steps.pruefung.outputs.faellig == 'true' || github.event_name == 'workflow_dispatch'
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           ALLES: ${{ inputs.alles && '--alles' || '' }}
+        run: bash .github/skripte/lauf.sh $ALLES
+      # GitHub startet geplante Läufe oft nur alle 30 bis 65 Minuten. Steht bald ein Anpfiff an, wartet dieser Lauf auf das Endwert-Fenster.
+      - name: Auf das nächste Endwert-Fenster warten
+        id: warten
+        run: python3 -m betrieb.warten | tee -a "$GITHUB_OUTPUT"
+      - name: Endwert berechnen und sichern
+        if: steps.warten.outputs.endwert == 'true'
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
-          python3 -m venv "$RUNNER_TEMP/umgebung"
-          "$RUNNER_TEMP/umgebung/bin/pip" install --quiet -r requirements.txt
-          "$RUNNER_TEMP/umgebung/bin/python" lauf.py $ALLES
-      - name: Ergebnis sichern
-        if: steps.lauf.outputs.geaendert == 'true'
-        run: |
-          git config user.name "Vorhersage-Lauf"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add zustand archiv site/daten
-          git commit --quiet -m "Vorhersagen $(TZ=Europe/Berlin date '+%d.%m.%Y %H:%M')"
           git pull --quiet --rebase origin main
-          git push --quiet origin HEAD:main
+          bash .github/skripte/lauf.sh
       # GitHub Pages (Source: Deploy from a branch, main) veröffentlicht jeden neuen Stand von selbst.

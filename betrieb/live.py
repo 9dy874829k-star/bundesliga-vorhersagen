@@ -1,4 +1,4 @@
-"""Laufende Spielstände aus The Odds API für die Ligen, die OpenLigaDB nicht führt. Ohne Zusatzpakete.
+"""Laufende Spielstände aus The Odds API für alle Ligen außer der Bundesliga. OpenLigaDB führt sie nicht oder erst Stunden später. Ohne Zusatzpakete.
 
   python3 -m betrieb.live ORDNER    läuft, solange gespielt wird, und schreibt ORDNER/live.json
 
@@ -10,10 +10,11 @@ from .ligen import BERLIN, LIGEN, RESERVE
 
 HIER = Path(__file__).parent.parent
 UTC = dt.timezone.utc
-LAENGE = {"nfl": 200, "nba": 155, "elc": 120, "laliga": 120, "laliga2": 120}      # übliche Dauer in Minuten
+LAENGE = {"nfl": 200, "nba": 155, "elc": 120, "laliga": 120, "laliga2": 120, "epl": 120, "ucl": 120}      # übliche Dauer in Minuten
 NACHSPIEL = 75        # so lange danach wird noch auf das Ende gewartet
 TAEGLICH = 6          # Credits je Tag für die Quoten der weiteren Ligen
 MINDEST, HOECHST = 5, 60
+VORAUS = 70           # Minuten, GitHub startet geplante Läufe oft nur alle 30 bis 65 Minuten
 SCHLUSS = 320         # Minuten, danach übernimmt der nächste geplante Lauf
 
 
@@ -148,8 +149,8 @@ def main():
     while (jetzt := dt.datetime.now(UTC)) - beginn < dt.timedelta(minutes=SCHLUSS):
         if not laufend(termine, z.get("spiele", {}), jetzt, z.get("aus", ())):
             kommt = min((zeit(t["anstoss"]) for t in termine if liga_von(t["id"]) in LAENGE and zeit(t["anstoss"]) > jetzt), default=None)
-            if kommt is None or kommt - jetzt > dt.timedelta(minutes=25):
-                print("Kein Spiel in den nächsten 25 Minuten"); break
+            if kommt is None or kommt - jetzt > dt.timedelta(minutes=VORAUS):
+                print(f"Kein Spiel in den nächsten {VORAUS} Minuten"); break
             time.sleep((kommt - jetzt).total_seconds() + 60); continue
         rest = restcredits(z, jetzt); heute = z.get("verbraucht", 0) if z.get("tag") == jetzt.date().isoformat() else 0
         abstand = takt(minuten(termine, z.get("spiele", {}), jetzt), tagesbudget(rest, bedarf(plan, jetzt), heute, jetzt))

@@ -40,7 +40,7 @@ function ticker(s) {
   return l.find((m) => String(m.matchID) === String(s.id)) || l.find((m) => Math.abs(Date.parse(m.matchDateTimeUTC) - Date.parse(s.anstoss)) < 36e5 * 3 && gleich(m.team1.teamName, s.heim.name) && gleich(m.team2.teamName, s.gast.name)) || null;
 }
 // Für die übrigen Ligen fragt ein Lauf auf GitHub The Odds API ab (betrieb/live.py). Der neueste Stand liegt im Zweig live
-const ABGELEGT = "https://raw.githubusercontent.com/9dy874829k-star/bundesliga-vorhersagen/live/live.json", PUNKTE = ["nfl", "nba", "elc", "laliga", "laliga2"];
+const ABGELEGT = "https://raw.githubusercontent.com/9dy874829k-star/bundesliga-vorhersagen/live/live.json", PUNKTE = ["nfl", "nba", "elc", "laliga", "laliga2", "epl", "ucl"];
 let ablage = null;
 const abgelegt = (s) => ablage?.spiele?.[s.id];
 const vorbei = (s) => !!ticker(s)?.matchIsFinished || !!abgelegt(s)?.ende;
@@ -55,6 +55,8 @@ function spielstand(m) {
   return tor ? [tor.scoreTeam1, tor.scoreTeam2] : null;
 }
 
+// Zwei Quellen: Der abgelegte Stand gilt, außer OpenLigaDB kennt schon mehr Tore
+const neuer = (m, l) => !l || m && !l.ende && m[0] + m[1] > l.p[0] + l.p[1] ? m : l.p;
 async function frageAb() {
   const jetzt = Date.now(), faellig = new Set(alleSpiele().filter((s) => TICKER[s.liga] && Date.parse(s.anstoss) - jetzt < 10 * MINUTE && jetzt - Date.parse(s.anstoss) < 12 * 60 * MINUTE).map((s) => TICKER[s.liga]));
   const punkte = alleSpiele().some((s) => PUNKTE.includes(s.liga) && Date.parse(s.anstoss) < jetzt && jetzt - Date.parse(s.anstoss) < 12 * 60 * MINUTE);
@@ -65,11 +67,11 @@ async function frageAb() {
 
 const jetztSeit = (s) => (Date.now() - Date.parse(s.anstoss)) / MINUTE;
 function livezeile(s) {
-  const m = ticker(s), l = abgelegt(s), e = spielstand(m) || l?.p, an = laeuftGerade(s), d = new Date(s.anstoss), v = s.vorhersage, g = s.liga === "nfl" || s.liga === "nba" ? s.liga : "fussball";
+  const m = ticker(s), l = abgelegt(s), e = neuer(spielstand(m), l), an = laeuftGerade(s), d = new Date(s.anstoss), v = s.vorhersage, g = s.liga === "nfl" || s.liga === "nba" ? s.liga : "fussball";
   const seite = (t) => el("span", { class: "seite" }, s.liga === "ufc" ? portraet(t.name) : logo(t.kurz, g) || el("span"), el("b", {}, t.kurz));
   const tore = m && [...m.goals].sort((a, b) => a.scoreTeam1 + a.scoreTeam2 - b.scoreTeam1 - b.scoreTeam2).filter((t) => t.goalGetterName).map((t) => `${t.scoreTeam1}:${t.scoreTeam2} ${t.goalGetterName}${t.matchMinute ? ` (${t.matchMinute}.)` : ""}`);
   const text = vorbei(s) ? "Beendet" : an ? `läuft seit ${F.uhr.format(d)} Uhr` : `${F.uhr.format(d)} Uhr`;
-  const hinweis = an && l ? `Stand von ${F.uhr.format(new Date(l.stand))} Uhr` : !an || e ? null : m ? "Noch kein Tor gemeldet" : s.liga === "ufc" ? "Bei Kämpfen gibt es keinen Zwischenstand"
+  const hinweis = an && l && e === l.p ? `Stand von ${F.uhr.format(new Date(l.stand))} Uhr` : !an || e ? null : m && Date.parse(m.lastUpdateDateTime) > d ? "Noch kein Tor gemeldet" : s.liga === "ufc" ? "Bei Kämpfen gibt es keinen Zwischenstand"
     : ablage?.pause && PUNKTE.includes(s.liga) ? "Spielstand nicht verfügbar: Die kostenlosen Abrufe sind für heute verplant" : jetztSeit(s) < 15 ? "Der erste Spielstand kommt in wenigen Minuten" : "Spielstand nicht verfügbar";
   return el("li", { class: an ? "an" : null }, el("span", { class: "oben" }, an && liveZeichen(), el("span", {}, s.liga === "bl1" ? "1. Bundesliga" : NAME[s.liga] || SPORT[s.liga]), el("span", {}, text)),
     el("span", { class: "duell" }, seite(s.heim), el("span", { class: "ergebnisstand" }, e ? `${e[0]} : ${e[1]}` : an ? "– : –" : "gegen"), seite(s.gast)),
@@ -83,10 +85,10 @@ function live() {
   const teil = (h, text, l) => el("section", { class: "abschnitt" }, el("h2", {}, h), text && el("p", {}, text), l.length > 0 && el("ul", { class: "livefeld" }, l.map(livezeile)));
   const punkte = an.some((s) => PUNKTE.includes(s.liga));
   return [abfrageFehler && el("p", { class: "hinweis" }, "Die Spielstände konnten gerade nicht vollständig geladen werden. In einer Minute folgt ein neuer Versuch."),
-    teil(an.length ? "Läuft gerade" : "Gerade läuft kein Spiel", an.length ? "Diese Seite aktualisiert sich jede Minute. Spielstände können sich verzögern." + (punkte && !ablage?.pause ? ` Bei NFL, NBA, La Liga und Championship kommt ${ablage?.takt ? `etwa alle ${ablage.takt} Minuten` : "in größeren Abständen"} ein neuer Stand dazu.` : "") : "Sobald ein Spiel aus einer der Ligen beginnt, erscheint es hier von selbst.", an),
+    teil(an.length ? "Läuft gerade" : "Gerade läuft kein Spiel", an.length ? "Diese Seite aktualisiert sich jede Minute. Spielstände können sich verzögern." + (punkte && !ablage?.pause ? ` Außerhalb der Bundesliga kommt ${ablage?.takt ? `etwa alle ${ablage.takt} Minuten` : "in größeren Abständen"} ein neuer Stand dazu.` : "") : "Sobald ein Spiel aus einer der Ligen beginnt, erscheint es hier von selbst.", an),
     naechste.length > 0 && el("section", { class: "abschnitt" }, el("h2", {}, "Als Nächstes"), el("ul", { class: "feld naechste" }, naechste.map((s) => el("li", {}, el("time", { datetime: s.anstoss }, wann(new Date(s.anstoss))), el("b", {}, `${s.heim.kurz} gegen ${s.gast.kurz}`), el("span", { class: "leise" }, s.liga === "bl1" ? "1. Bundesliga" : NAME[s.liga] || SPORT[s.liga]))))),
     fertig.length > 0 && teil("Heute beendet", null, fertig),
-    el("p", { class: "leise" }, "Spielstände: ", extern("https://www.openligadb.de/", {}, "OpenLigaDB"), " (ODbL) für Bundesliga, Premier League und Champions League, von Freiwilligen gepflegt, sonst ", extern("https://the-odds-api.com/", {}, "The Odds API"), ". Dein Browser holt sie bei OpenLigaDB und GitHub ab, dabei wird deine IP-Adresse übertragen.")].filter(Boolean);
+    el("p", { class: "leise" }, "Spielstände: ", extern("https://www.openligadb.de/", {}, "OpenLigaDB"), " (ODbL) für die Bundesliga, von Freiwilligen gepflegt, sonst meist ", extern("https://the-odds-api.com/", {}, "The Odds API"), ". Dein Browser holt sie bei OpenLigaDB und GitHub ab, dabei wird deine IP-Adresse übertragen.")].filter(Boolean);
 }
 
 /* ---------- Trefferbilanz ---------- */

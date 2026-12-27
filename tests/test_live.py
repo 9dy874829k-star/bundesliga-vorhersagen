@@ -26,7 +26,7 @@ def test_punkte_werden_nach_namen_zugeordnet_nicht_nach_reihenfolge():
 
 def test_laufend_nur_begonnene_nicht_beendete_spiele():
     t = [{"id": "nba-1", "anstoss": vor(30)}, {"id": "nba-2", "anstoss": vor(-30)}, {"id": "nba-3", "anstoss": vor(600)}, {"id": "nfl-4", "anstoss": vor(100)}, {"id": "epl-5", "anstoss": vor(10)}]
-    assert live.laufend(t, {"nfl-4": {"ende": True}}, J) == {"nba": ["nba-1"]}      # die Premier League kommt kostenlos von OpenLigaDB
+    assert live.laufend(t, {"nfl-4": {"ende": True}}, J) == {"nba": ["nba-1"], "epl": ["epl-5"]}      # OpenLigaDB trägt die Premier League oft erst am nächsten Tag ein
 
 
 def test_takt_verteilt_das_tagesbudget_auf_die_spielminuten():
