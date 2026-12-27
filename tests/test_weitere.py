@@ -108,3 +108,10 @@ def test_speichern_schreibt_nur_eigene_werte(tmp_path):
 def test_namen_sind_vollstaendig():
     assert len(EPL) == len(LALIGA) == 20 and len(NFL) == 32
     assert kurz("nba", "Portland Trail Blazers") == "Trail Blazers" and daten_name("nfl", "Los Angeles Rams") == "LA" and daten_name("epl", "Neuling") is None
+
+
+def test_naechster_termin_nach_21_tagen_wird_genannt(tmp_path):
+    q = Q({"ucl": [ereignis("Lille", "Como", 23, (2, 3.5), remis=3.4), ereignis("Porto", "Slavia Praha", 24, (2, 3.5), remis=3.4, nr="2")]})
+    z, neu = weitere.laufen({}, J, q, ["ucl"], None, 0); weitere.speichern(tmp_path, z, neu, J)
+    d = json.loads((tmp_path / "site/daten/ligen/ucl.json").read_text())
+    assert d["spiele"] == [] and d["spaeter"][:10] == "2027-01-19" and ("quoten", "ucl") not in q.abrufe

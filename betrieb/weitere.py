@@ -167,7 +167,8 @@ def _auswerten(liga, z, ergebnis, jetzt):
 def _eine_liga(liga, z, jetzt, quellen, rest, offen):
     fehler = []
     try:
-        z["termine"] = lies_termine(liga, quellen.termine(liga), jetzt)
+        roh = quellen.termine(liga); z["termine"] = lies_termine(liga, roh, jetzt)
+        z["spaeter"] = None if liga == "ufc" else min((_iso(t) for e in roh if (t := _zeit(e["commence_time"])) > jetzt + TAGE), default=None)
     except QuellenFehler as f:
         fehler.append(str(f)); z["termine"] = [t for t in z["termine"] if zeit(t["anstoss"]) > jetzt]
     z["paare"] |= {t["id"]: [t["heim"], t["gast"]] for t in z["termine"]}
@@ -271,5 +272,5 @@ def speichern(wurzel, alles, neu, jetzt):
         for f in (daten / liga).glob("*.json"):
             if f.name not in behalten: f.unlink()
         ohne = sum(1 for t in z.get("termine", []) if t["id"] not in z["letzter"])
-        _schreibe(daten / f"{liga}.json", {**kopf, "quoten": z.get("abruf"), "statistik": z.get("statistik"), "ohne_werte": ohne, "live": _live(z) if z else None, "spiele": spiele})
+        _schreibe(daten / f"{liga}.json", {**kopf, "quoten": z.get("abruf"), "statistik": z.get("statistik"), "ohne_werte": ohne, "spaeter": z.get("spaeter"), "live": _live(z) if z else None, "spiele": spiele})
     _schreibe(wurzel / "zustand/weitere.json", alles, indent=0)

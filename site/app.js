@@ -102,7 +102,7 @@ function zeichnen() {
   if (HINWEIS[sport]) teile.push(el("p", { class: "hinweis" }, HINWEIS[sport]));
   if (sport !== "bundesliga" && daten.fehler) teile.push(el("p", { class: "hinweis" }, `Beim letzten Abruf gab es ein Problem: ${daten.fehler}. Gezeigt werden die letzten verfügbaren Werte.`));
   if (sport === "f1") teile.push(...formel1());
-  else if (!s.length) teile.push(el("section", { class: "abschnitt" }, el("h2", {}, daten.ohne_werte ? "Noch keine Quoten" : sport === "ufc" ? "Keine Kämpfe in den nächsten 21 Tagen" : "Keine Spiele in den nächsten 21 Tagen"), el("p", {}, daten.ohne_werte ? `${daten.ohne_werte} ${daten.ohne_werte === 1 ? "Termin steht" : "Termine stehen"} an, aber es gibt noch keine Quoten von mindestens drei Anbietern.` : "Sobald wieder etwas ansteht, erscheint es hier automatisch.")));
+  else if (!s.length) teile.push(el("section", { class: "abschnitt" }, el("h2", {}, daten.ohne_werte ? "Noch keine Quoten" : sport === "ufc" ? "Keine Kämpfe in den nächsten 21 Tagen" : "Keine Spiele in den nächsten 21 Tagen"), el("p", {}, daten.ohne_werte ? `${daten.ohne_werte} ${daten.ohne_werte === 1 ? "Termin steht" : "Termine stehen"} an, aber es gibt noch keine Quoten von mindestens drei Anbietern.` : daten.spaeter ? `Der nächste Termin ist am ${F.wochentag.format(new Date(daten.spaeter))}, ${F.tag.format(new Date(daten.spaeter))}. Vorhersagen erscheinen ab 21 Tage vorher.` : "Sobald wieder etwas ansteht, erscheint es hier automatisch.")));
   else {
     const n = ungefaehr[0];
     if (genau.length) teile.push(abschnitt("Die nächsten 7 Tage", "Genaue Werte. " + erklaerung(genau[0]), genau));
