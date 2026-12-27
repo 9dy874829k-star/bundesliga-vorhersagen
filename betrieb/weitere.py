@@ -2,6 +2,7 @@
 Getrennt von der Bundesliga: eigener Zustand, eigene Dateien. Fällt eine Liga aus, laufen die anderen weiter."""
 import copy, datetime as dt, json
 from pathlib import Path
+from zoneinfo import ZoneInfo
 import numpy as np
 from modell import f1, nfl
 from modell.daten import BERLIN, DatenFehler
@@ -21,6 +22,7 @@ from .teams import daten_name, kurz
 from .texte import de
 
 HIER = Path(__file__).parent.parent
+OSTKUESTE = ZoneInfo("America/New_York")
 TAGE = dt.timedelta(days=21)
 
 
