@@ -7,9 +7,9 @@
 "heim": "Gladbach",
 "gast": "Bayern",
 "anstoss": "2027-01-09T18:30:00+01:00",
-"zeit": "2026-12-27T04:25+01:00",
+"zeit": "2026-12-27T17:53+01:00",
 "tipp": 2,
-"p": 0.73623
+"p": 0.73471
 },
 "laliga-fc024ad509a9": {
 "id": "laliga-fc024ad509a9",
@@ -41,25 +41,15 @@
 "tipp": 2,
 "p": 0.77186
 },
-"nfl-cf5cefa5556b": {
-"id": "nfl-cf5cefa5556b",
-"liga": "nfl",
-"heim": "Vikings",
-"gast": "Commanders",
-"anstoss": "2026-12-27T02:10+01:00",
-"zeit": "2026-12-27T02:09+01:00",
-"tipp": 0,
-"p": 0.75426
-},
 "nfl-ca92c191ebf7": {
 "id": "nfl-ca92c191ebf7",
 "liga": "nfl",
 "heim": "Lions",
 "gast": "Giants",
 "anstoss": "2026-12-29T02:15+01:00",
-"zeit": "2026-12-27T04:25+01:00",
+"zeit": "2026-12-27T17:53+01:00",
 "tipp": 0,
-"p": 0.70871
+"p": 0.71412
 },
 "nfl-c96a3e9e4056": {
 "id": "nfl-c96a3e9e4056",
@@ -67,9 +57,9 @@
 "heim": "Jaguars",
 "gast": "Commanders",
 "anstoss": "2027-01-02T22:30+01:00",
-"zeit": "2026-12-27T02:10+01:00",
+"zeit": "2026-12-27T17:53+01:00",
 "tipp": 0,
-"p": 0.79872
+"p": 0.775
 },
 "elc-9ff1eae910f9": {
 "id": "elc-9ff1eae910f9",
@@ -82,6 +72,23 @@
 "p": 0.70246
 }
 },
-"fertig": [],
+"fertig": [
+{
+"id": "nfl-cf5cefa5556b",
+"liga": "nfl",
+"heim": "Vikings",
+"gast": "Commanders",
+"anstoss": "2026-12-27T02:10+01:00",
+"zeit": "2026-12-27T02:09+01:00",
+"tipp": 0,
+"p": 0.75426,
+"y": 1,
+"richtig": false,
+"stand": [
+10,
+17
+]
+}
+],
 "ohne": []
 }
