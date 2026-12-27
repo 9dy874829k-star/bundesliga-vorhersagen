@@ -86,6 +86,13 @@ def _zeile(x):
     return {**{k: x[k] for k in ("id", "liga", "heim", "gast", "anstoss", "tipp")}, "prozent": round(100 * x["p"], 1)}
 
 
+def faellig(jetzt, z):
+    """Kann ein offenes Spiel beendet sein? Bis 24 Stunden nach Beginn stündlich prüfen, danach alle acht Stunden."""
+    alter = [(jetzt - zeit(x["anstoss"])).total_seconds() / 3600 for x in z.get("offen", {}).values()]
+    alter = [a for a in alter if a >= 2]
+    return bool(alter) and ("geprueft" not in z or jetzt - zeit(z["geprueft"]) >= dt.timedelta(hours=1 if min(alter) < 24 else 8))
+
+
 def aktualisiere(wurzel, bundesliga, weitere, jetzt, kurz_bl, kurz, quellen=None, credits_frei=False):
     """Liest die letzten Vorhersagen und geprüften Ergebnisse aus den beiden Zuständen."""
     f = wurzel / "zustand/bilanz.json"; z = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
@@ -108,7 +115,7 @@ def aktualisiere(wurzel, bundesliga, weitere, jetzt, kurz_bl, kurz, quellen=None
                 erg = {**hole(), **erg}
             except QuellenFehler as f:
                 print("Hinweis: Trefferbilanz:", f)
-    z = auswerten(z, erg, jetzt)
+    z = auswerten(z, erg, jetzt); z["geprueft"] = jetzt.isoformat(timespec="minutes")
     f.write_text(json.dumps(z, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     (wurzel / "site/daten/bilanz.json").write_text(json.dumps(fuer_seite(z, jetzt), ensure_ascii=False) + "\n", encoding="utf-8")
     return z

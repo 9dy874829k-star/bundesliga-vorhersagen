@@ -98,7 +98,8 @@ def main():
         except Exception as f:
             print("Hinweis: Startelf nicht aktualisiert:", type(f).__name__, f, file=sys.stderr)
         try:
-            if e or mehr or not (HIER / "zustand/bilanz.json").exists():
+            f = HIER / "zustand/bilanz.json"
+            if e or mehr or not f.exists() or bilanz.faellig(jetzt, json.loads(f.read_text(encoding="utf-8"))):
                 bl, w = laden(HIER), weitere.laden(HIER); rest = live.restcredits({}, jetzt)
                 b = bilanz.aktualisiere(HIER, bl, w, jetzt, lambda n: KURZ[n][0], weitere.kurz, q, ligen.credits_erlaubt(rest, offene_endwerte(bl.get("spielplan", []), jetzt))); mehr = True
                 print(f"Trefferbilanz: {len(b['fertig'])} gewertet, {len(b['offen'])} offen")
