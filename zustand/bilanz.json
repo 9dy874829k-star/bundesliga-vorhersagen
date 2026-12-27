@@ -111,16 +111,6 @@
 "tipp": 0,
 "p": 0.83909
 },
-"epl-66cb0f1b125a": {
-"id": "epl-66cb0f1b125a",
-"liga": "epl",
-"heim": "Crystal Palace",
-"gast": "Arsenal",
-"anstoss": "2026-12-27T20:00+01:00",
-"zeit": "2026-12-27T19:59+01:00",
-"tipp": 2,
-"p": 0.6843
-},
 "epl-0adfaae378e6": {
 "id": "epl-0adfaae378e6",
 "liga": "epl",
@@ -379,9 +369,25 @@
 100,
 122
 ]
+},
+{
+"id": "epl-66cb0f1b125a",
+"liga": "epl",
+"heim": "Crystal Palace",
+"gast": "Arsenal",
+"anstoss": "2026-12-27T20:00+01:00",
+"zeit": "2026-12-27T19:59+01:00",
+"tipp": 2,
+"p": 0.6843,
+"y": 1,
+"richtig": false,
+"stand": [
+1,
+1
+]
 }
 ],
 "ohne": [],
 "abrufe": {},
-"geprueft": "2026-12-27T21:02+01:00"
+"geprueft": "2026-12-27T22:04+01:00"
 }
