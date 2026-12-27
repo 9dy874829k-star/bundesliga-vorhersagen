@@ -1,0 +1,109 @@
+{
+ "epl": {
+  "start": {
+   "mu0": 0.28933,
+   "h0": 0.19213,
+   "haeufigkeit": [
+    0.44474,
+    0.24079,
+    0.31447
+   ]
+  },
+  "test": {
+   "saison": "2025/26",
+   "spiele": 380,
+   "logloss": {
+    "gleichverteilung": 1.0986,
+    "ligahaeufigkeit": 1.0845,
+    "modell": 1.0327,
+    "markt": 1.0122
+   },
+   "modell_minus_markt": [
+    0.0206,
+    0.003,
+    0.0379
+   ]
+  }
+ },
+ "laliga": {
+  "start": {
+   "mu0": 0.11895,
+   "h0": 0.2808,
+   "haeufigkeit": [
+    0.46316,
+    0.25395,
+    0.28289
+   ]
+  },
+  "test": {
+   "saison": "2025/26",
+   "spiele": 379,
+   "logloss": {
+    "gleichverteilung": 1.0986,
+    "ligahaeufigkeit": 1.0481,
+    "modell": 0.9935,
+    "markt": 0.9622
+   },
+   "modell_minus_markt": [
+    0.0313,
+    0.0118,
+    0.0511
+   ]
+  }
+ },
+ "nfl": {
+  "test": {
+   "saison": "2023 bis 2025",
+   "spiele": 854,
+   "logloss": {
+    "gleichverteilung": 0.6931,
+    "ligahaeufigkeit": 0.6894,
+    "modell": 0.6367,
+    "markt": 0.6073
+   },
+   "modell_minus_markt": [
+    0.0295,
+    0.0175,
+    0.0414
+   ]
+  }
+ },
+ "f1": {
+  "test": {
+   "saison": "2024 bis 2026",
+   "spiele": 71,
+   "logloss": {
+    "gleichverteilung": 3.0259,
+    "modell": 1.8728
+   },
+   "favorit_gewann": 0.197,
+   "kalibrierung": [
+    {
+     "vorhergesagt": 0.008,
+     "eingetreten": 0.008,
+     "n": 1130
+    },
+    {
+     "vorhergesagt": 0.088,
+     "eingetreten": 0.104,
+     "n": 183
+    },
+    {
+     "vorhergesagt": 0.222,
+     "eingetreten": 0.303,
+     "n": 99
+    },
+    {
+     "vorhergesagt": 0.355,
+     "eingetreten": 0.154,
+     "n": 39
+    },
+    {
+     "vorhergesagt": 0.74,
+     "eingetreten": 0.5,
+     "n": 14
+    }
+   ]
+  }
+ }
+}

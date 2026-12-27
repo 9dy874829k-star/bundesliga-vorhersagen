@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<title>Bundesliga-Vorhersagen</title>
+<title>Sportvorhersagen</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='11' width='15' height='10' rx='2' fill='%231c64c8'/%3E%3Crect x='17' y='11' width='5' height='10' rx='2' fill='%237f8b97'/%3E%3Crect x='24' y='11' width='8' height='10' rx='2' fill='%23c65a00'/%3E%3C/svg%3E">
 <link rel="preload" href="schrift/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stil.css">
@@ -14,11 +14,14 @@
 <body>
 <div class="rahmen">
 <header class="kopf">
-  <h1>Bundesliga-Vorhersagen</h1>
+  <h1>Sportvorhersagen</h1>
   <nav aria-label="Seiten"><a href="index.html" aria-current="page">Spiele</a><a href="info.html">So wird gerechnet</a></nav>
 </header>
+<nav class="sportarten" aria-label="Liga wählen" id="sportarten">
+  <button type="button" data-sport="bundesliga">Bundesliga</button><button type="button" data-sport="epl">Premier League</button><button type="button" data-sport="laliga">La Liga</button><button type="button" data-sport="ucl">Champions League</button><button type="button" data-sport="nfl">NFL</button><button type="button" data-sport="nba">NBA</button><button type="button" data-sport="ufc">UFC</button><button type="button" data-sport="f1">Formel 1</button>
+</nav>
 <div class="leiste">
-  <div class="filter" role="group" aria-label="Liga auswählen">
+  <div class="filter" role="group" aria-label="Bundesliga auswählen">
     <button type="button" data-liga="" aria-pressed="true">Beide Ligen</button><button type="button" data-liga="bl1" aria-pressed="false">1. Bundesliga</button><button type="button" data-liga="bl2" aria-pressed="false">2. Bundesliga</button>
   </div>
   <p class="stand" id="stand" role="status">Vorhersagen werden geladen.</p>
@@ -27,7 +30,7 @@
 <noscript><p class="hinweis">Diese Seite braucht JavaScript, um die Vorhersagen zu laden.</p></noscript>
 <footer class="seitenfuss">
   <p>Wahrscheinlichkeiten sind Schätzungen und keine Gewinngarantie. Glücksspiel kann süchtig machen. Kostenlose und anonyme Beratung: <a href="tel:+498001372700">0800 1 37 27 00</a> oder <a href="https://www.check-dein-spiel.de/">check-dein-spiel.de</a>.</p>
-  <p>Daten: <a href="https://www.openligadb.de/">OpenLigaDB</a> (Lizenz <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>), <a href="https://www.football-data.co.uk/">Football-Data.co.uk</a>, <a href="https://the-odds-api.com/">The Odds API</a>.</p>
+  <p>Daten: <a href="https://www.openligadb.de/">OpenLigaDB</a> (Lizenz <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>), <a href="https://www.football-data.co.uk/">Football-Data.co.uk</a>, <a href="https://the-odds-api.com/">The Odds API</a>, <a href="https://github.com/nflverse/nfldata">nflverse</a>, <a href="https://github.com/f1db/f1db">f1db</a> (Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>).</p>
 </footer>
 </div>
 <script src="app.js"></script>

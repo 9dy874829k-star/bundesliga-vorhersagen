@@ -12,6 +12,16 @@ Wahrscheinlichkeiten für Heimsieg, Unentschieden und Auswärtssieg in der 1. un
 Die Website ist öffentlich. `noindex` hält nur Suchmaschinen fern.
 Scheitert ein Lauf, bleibt die letzte Version online. Der Grund steht unter *Actions* im roten Schritt.
 
+## Weitere Ligen
+
+Premier League, La Liga, Champions League, NFL, NBA, UFC und Formel 1 laufen getrennt von der Bundesliga (`betrieb/weitere.py`, Einstellungen in `betrieb/ligen.py`).
+
+- Höchstens ein Quotenabruf je Liga und Tag, ohne nahe Termine nur alle drei Tage. Wird das Kontingent knapp, geht die Bundesliga vor.
+- Vor jeder neuen Saison: Aufsteiger in `betrieb/teams.py` ergänzen, sonst fehlt für sie das eigene Modell.
+- UFC: Die Quelle nennt den Veranstalter nicht. Gezeigt werden nur Kämpfe am Wochenende (US-Ostküste) ohne doppelt angesetzte Kämpfer.
+- Formel 1: nur eigenes Modell, keine Quoten.
+- Test: `weitere_testen.py`, Ergebnis in `ergebnisse/weitere.json`. Für `rohdaten/`: `E0_*.csv` und `SP1_*.csv` von Football-Data.co.uk, `nfl.csv` von nflverse (games.csv), `f1db-*.csv` von f1db.
+
 ## Ausfälle eintragen (`ausfaelle.json`)
 
     [{"spieler": "Name", "team": "Borussia Dortmund", "grund": "Muskelverletzung", "quelle": "https://…",

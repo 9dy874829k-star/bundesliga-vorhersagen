@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<title>So wird gerechnet – Bundesliga-Vorhersagen</title>
+<title>So wird gerechnet – Sportvorhersagen</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='11' width='15' height='10' rx='2' fill='%231c64c8'/%3E%3Crect x='17' y='11' width='5' height='10' rx='2' fill='%237f8b97'/%3E%3Crect x='24' y='11' width='8' height='10' rx='2' fill='%23c65a00'/%3E%3C/svg%3E">
 <link rel="preload" href="schrift/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stil.css">
@@ -14,11 +14,11 @@
 <body>
 <div class="rahmen">
 <header class="kopf">
-  <h1>Bundesliga-Vorhersagen</h1>
+  <h1>Sportvorhersagen</h1>
   <nav aria-label="Seiten"><a href="index.html">Spiele</a><a href="info.html" aria-current="page">So wird gerechnet</a></nav>
 </header>
 <main class="text">
-  <h2>Woher die Prozente kommen</h2>
+  <h2>Woher die Prozente der Bundesliga kommen</h2>
   <p id="gewicht">Die Prozente beruhen auf den Quoten mehrerer Wettanbieter und einem eigenen Tormodell.</p>
   <ol>
     <li>Aus den Quoten jedes Anbieters wird die Marge herausgerechnet (Methode von Shin). Danach zählt der Median aller Anbieter, mindestens drei müssen vorliegen.</li>
@@ -34,6 +34,18 @@
   <p id="live"></p>
   <h3>Trifft 60 % auch in 60 % der Fälle zu?</h3>
   <div class="rollen"><table id="kalibrierung"></table></div>
+  <h2>Die anderen Ligen</h2>
+  <p>Auch dort zeigen die Prozente die Quoten von mindestens drei Anbietern ohne Marge. Unterschiede zur Bundesliga:</p>
+  <ul>
+    <li><strong>Premier League und La Liga:</strong> daneben steht dasselbe Tormodell wie in der Bundesliga. Die Ergebnisse stammen aus einer einzigen Quelle und werden nicht gegengeprüft.</li>
+    <li><strong>NFL:</strong> das eigene Modell nutzt die Punktabstände früherer Spiele. Ein Unentschieden ist sehr selten und wird nicht ausgewiesen.</li>
+    <li><strong>Champions League, NBA und UFC:</strong> nur Quoten, kein eigenes Modell und keine Auswertung der Treffer.</li>
+    <li><strong>Formel 1:</strong> keine kostenlosen Quoten, deshalb nur das eigene Modell. Es kennt die Ergebnisse und Startplätze früherer Rennen, aber nicht das aktuelle Qualifying.</li>
+  </ul>
+  <p>Diese Ligen werden höchstens einmal am Tag aktualisiert, weil die Zahl der kostenlosen Quotenabrufe begrenzt ist. Einen Endwert kurz vor Beginn gibt es dort nicht.</p>
+  <h3>Test des eigenen Modells in diesen Ligen</h3>
+  <div class="rollen"><table id="ligentest"></table></div>
+  <p>Log-Loss, je kleiner, desto besser. Die Zeilen lassen sich nicht untereinander vergleichen, weil es verschieden viele Ausgänge gibt. Das Formel-1-Modell hat klare Favoriten überschätzt: Bei Werten über 50 % sagte es im Mittel 74 % voraus, eingetreten sind 50 % (14 Fälle).</p>
   <h2>Stand der Quellen</h2>
   <div class="rollen"><table id="quellen"></table></div>
   <p id="meldungen"></p>
@@ -41,7 +53,7 @@
   <p>Wahrscheinlichkeiten sind Schätzungen und keine Gewinngarantie. Die Prozente stammen überwiegend aus den Quoten selbst und verschaffen deshalb keinen Vorteil gegenüber Wettanbietern.</p>
   <p>Kostenlose und anonyme Hilfe gibt es beim Beratungstelefon des Bundesinstituts für Öffentliche Gesundheit unter <a href="tel:+498001372700">0800 1 37 27 00</a> und auf <a href="https://www.check-dein-spiel.de/">check-dein-spiel.de</a>.</p>
   <h2>Daten und Datenschutz</h2>
-  <p>Spielplan und Ergebnisse: <a href="https://www.openligadb.de/">OpenLigaDB</a>, Lizenz <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>. Statistiken und Ersatzquoten: <a href="https://www.football-data.co.uk/">Football-Data.co.uk</a>. Quoten: <a href="https://the-odds-api.com/">The Odds API</a>. Schrift: Archivo, <a href="schrift/LIZENZ.txt">SIL Open Font License</a>.</p>
+  <p>Spielplan und Ergebnisse: <a href="https://www.openligadb.de/">OpenLigaDB</a>, Lizenz <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>. Statistiken und Ersatzquoten: <a href="https://www.football-data.co.uk/">Football-Data.co.uk</a>. Quoten: <a href="https://the-odds-api.com/">The Odds API</a>. NFL-Ergebnisse: <a href="https://github.com/nflverse/nfldata">nflverse</a>. Formel 1: <a href="https://github.com/f1db/f1db">f1db</a>, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>. Schrift: Archivo, <a href="schrift/LIZENZ.txt">SIL Open Font License</a>.</p>
   <p>Diese Seite setzt keine Cookies, zeigt keine Werbung und lädt nichts von fremden Servern.</p>
 </main>
 </div>

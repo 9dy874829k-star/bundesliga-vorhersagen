@@ -2,13 +2,14 @@
 import datetime as dt, json
 from pathlib import Path
 from modell.daten import BERLIN
+from . import ligen
 from .planung import auftrag
 
 
 def main():
-    f = Path(__file__).parent.parent / "zustand/zustand.json"
-    z = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
-    print("faellig=" + ("true" if auftrag(dt.datetime.now(BERLIN), z.get("spielplan", []), z) else "false"))
+    lies = lambda n: json.loads(f.read_text(encoding="utf-8")) if (f := Path(__file__).parent.parent / "zustand" / n).exists() else {}
+    z, jetzt = lies("zustand.json"), dt.datetime.now(BERLIN)
+    print("faellig=" + ("true" if auftrag(jetzt, z.get("spielplan", []), z) or ligen.faellig(jetzt, lies("weitere.json")) else "false"))
 
 
 if __name__ == "__main__":

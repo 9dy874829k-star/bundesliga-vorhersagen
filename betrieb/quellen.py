@@ -1,7 +1,8 @@
 """Abruf und Einlesen der Quellen. Rohdaten bleiben im Arbeitsspeicher und werden nie gespeichert."""
-import csv, datetime as dt, email.utils, io, json, os, time, urllib.error, urllib.request
+import csv, datetime as dt, email.utils, io, json, os, time, urllib.error, urllib.request, zipfile
 from modell.daten import BERLIN, LIGEN, VEREINE, _aus_fd, _aus_ol, _quoten, anstosszeit
 from modell.markt import marktwahrscheinlichkeit
+from .ligen import LIGEN as WEITERE
 from .namen import verein_aus_quoten
 
 BOERSEN = {"betfair_ex_eu", "betfair_ex_uk", "betfair_ex_au", "matchbook", "smarkets"}
@@ -123,3 +124,40 @@ class Quellen:
         if not kopf.get("Last-Modified"):
             raise QuellenFehler("Football-Data.co.uk (kommende Spiele): Alter unbekannt")
         return lies_ersatzquoten(csv.DictReader(io.StringIO(roh.decode("utf-8-sig", "replace"))), email.utils.parsedate_to_datetime(kopf["Last-Modified"]), jetzt)
+
+    # Weitere Ligen
+    def _odds(self, pfad):
+        if not self.hat_schluessel:
+            raise QuellenFehler("The Odds API: kein Schlüssel hinterlegt")
+        d, kopf = self._json(f"https://api.the-odds-api.com/v4/sports/{pfad}", "The Odds API", {"x-api-key": self._schluessel})
+        rest = kopf.get("x-requests-remaining")
+        return d, int(float(rest)) if rest else None
+
+    def termine(self, liga):
+        """Kostet keine Credits."""
+        return self._odds(f"{WEITERE[liga]['sport']}/events")[0]
+
+    def quoten_roh(self, liga):
+        return self._odds(f"{WEITERE[liga]['sport']}/odds?regions=eu&markets=h2h&oddsFormat=decimal")
+
+    def fussball(self, liga, jahr):
+        roh, _ = self._hole(f"https://football-data.co.uk/mmz4281/{jahr % 100:02d}{(jahr + 1) % 100:02d}/{ {'epl': 'E0', 'laliga': 'SP1'}[liga]}.csv", "Football-Data.co.uk")
+        z = list(csv.DictReader(io.StringIO(roh.decode("utf-8-sig", "replace"))))
+        if z and "HomeTeam" not in z[0]:
+            raise QuellenFehler("Football-Data.co.uk: unerwartetes Format")
+        return z
+
+    def nfl(self):
+        roh, _ = self._hole("https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv", "nflverse")
+        return list(csv.DictReader(io.StringIO(roh.decode("utf-8"))))
+
+    def f1(self):
+        roh, _ = self._hole("https://github.com/f1db/f1db/releases/latest/download/f1db-csv.zip", "f1db")
+        try:
+            with zipfile.ZipFile(io.BytesIO(roh)) as a:
+                lies = lambda n: list(csv.DictReader(io.StringIO(a.read(f"f1db-{n}.csv").decode("utf-8"))))
+                jung = lambda z: [x for x in z if int(x["year"]) >= dt.date.today().year - 5]
+                return {"rennen": jung(lies("races")), "ergebnisse": jung(lies("races-race-results")), "fahrer": lies("drivers"), "teams": lies("constructors"),
+                        "grands_prix": lies("grands-prix"), "fahrerfeld": jung(lies("seasons-entrants-drivers"))}
+        except (zipfile.BadZipFile, KeyError):
+            raise QuellenFehler("f1db: unerwartetes Format") from None

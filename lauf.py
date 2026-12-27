@@ -6,8 +6,10 @@
 """
 import argparse, datetime as dt, json, os, sys
 from pathlib import Path
+from betrieb import ligen, weitere
 from betrieb.ablage import laden, speichern
 from betrieb.ablauf import laufen
+from betrieb.planung import offene_endwerte
 from betrieb.quellen import Quellen, QuellenFehler
 from modell.daten import BERLIN, DatenFehler, LIGEN, VEREINE
 
@@ -30,6 +32,22 @@ def lies_ausfaelle(datei):
     return a
 
 
+def weitere_ligen(q, jetzt, alles):
+    """Nach der Bundesliga. Ein Fehler hier lässt deren neue Werte unberührt."""
+    z = weitere.laden(HIER); dran = list(ligen.LIGEN) if alles else ligen.faellig(jetzt, z)
+    if not dran:
+        return False
+    bl = laden(HIER); monat = jetzt.astimezone(dt.timezone.utc).strftime("%Y-%m")
+    c = [x["credits"] for x in (bl, *z.values()) if x.get("credits", {}).get("stand", "")[:7] == monat and x["credits"]["rest"] is not None]
+    neu, punkte = weitere.laufen(z, jetzt, q, dran, max(c, key=lambda x: x["stand"])["rest"] if c else None, offene_endwerte(bl.get("spielplan", []), jetzt))
+    weitere.speichern(HIER, neu, punkte, jetzt)
+    for l in dran:
+        s = neu[l]
+        print(f"{ligen.LIGEN[l]['name']}: {len(s['termine'])} Termine, {sum(p['id'].startswith(l + '-') for p in punkte)} neue Vorhersagen, davon {sum(p['id'].startswith(l + '-') and p['markt'] is not None for p in punkte)} mit Quoten" + (f". Hinweis: {s['fehler']}" if s["fehler"] else ""))
+    print("Restcredits:", min((x["credits"]["rest"] for x in neu.values() if x.get("credits")), default="unbekannt"))
+    return True
+
+
 def main():
     p = argparse.ArgumentParser(); p.add_argument("--alles", action="store_true"); p.add_argument("--pruefe-quoten", action="store_true"); a = p.parse_args()
     q, jetzt = Quellen(), dt.datetime.now(BERLIN)
@@ -44,6 +62,10 @@ def main():
         e = laufen(laden(HIER), jetzt, q, aus, V, alles=a.alles)
         if e:
             speichern(HIER, e, jetzt, V, aus)
+        try:
+            mehr = weitere_ligen(q, jetzt, a.alles)
+        except Exception as f:      # darf die Bundesliga nie aufhalten
+            mehr = False; print("Hinweis: Weitere Ligen nicht aktualisiert:", type(f).__name__, f, file=sys.stderr)
     except (DatenFehler, QuellenFehler) as f:
         print("ABGEBROCHEN, die letzte Version bleibt online:", f, file=sys.stderr); return 1
     print("nichts fällig" if not e else f"{len(e.punkte)} Vorhersagen berechnet, davon {sum(x['final'] for x in e.punkte)} Endwerte")
@@ -51,7 +73,7 @@ def main():
         for n, s in e.zustand["quellen"].items():
             if s.get("fehler"): print("Hinweis:", s["fehler"])
     if os.environ.get("GITHUB_OUTPUT"):
-        with open(os.environ["GITHUB_OUTPUT"], "a") as f: f.write(f"geaendert={'true' if e else 'false'}\n")
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f: f.write(f"geaendert={'true' if e or mehr else 'false'}\n")
     return 0
 
 

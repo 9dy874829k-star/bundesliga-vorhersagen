@@ -26,3 +26,6 @@ fetch("daten/info.json", { cache: "no-cache" }).then((a) => { if (!a.ok) throw 0
   fuelle("quellen", ["Quelle", "Letzter erfolgreicher Abruf"], d.quellen.map((q) => [q.name, (q.stand ? zeit.format(new Date(q.stand)) + " Uhr" : "noch keiner") + (q.fehler ? `. Zuletzt: ${q.fehler}` : "")]));
   an("meldungen").textContent = d.meldungen.length ? "Datenprüfung dieser Saison: " + d.meldungen.join(" ") : "Datenprüfung dieser Saison: Die Endstände beider Quellen stimmen überein.";
 }).catch(() => { an("guete-text").textContent = "Die aktuellen Zahlen konnten nicht geladen werden. Lade die Seite neu."; });
+Promise.all(["epl", "laliga", "nfl", "f1"].map((l) => fetch(`daten/ligen/${l}.json`, { cache: "no-cache" }).then((a) => { if (!a.ok) throw 0; return a.json(); }))).then((ligen) => {
+  fuelle("ligentest", ["Liga", "Saison", "Fälle", "Zufall", "Eigenes Modell", "Markt"], ligen.map(({ name, test: t }) => [name, t.saison, z(t.spiele, 0), z(t.logloss.gleichverteilung, 3), z(t.logloss.modell, 3), t.logloss.markt == null ? "–" : z(t.logloss.markt, 3)]));
+}).catch(() => { an("ligentest").textContent = "Die Testzahlen konnten nicht geladen werden."; });
