@@ -1,5 +1,5 @@
 """Abruf und Einlesen der Quellen. Rohdaten bleiben im Arbeitsspeicher und werden nie gespeichert."""
-import csv, datetime as dt, email.utils, io, json, os, time, urllib.error, urllib.request, zipfile
+import csv, datetime as dt, email.utils, io, json, os, time, urllib.error, urllib.parse, urllib.request, zipfile
 from modell.daten import BERLIN, LIGEN, VEREINE, _aus_fd, _aus_ol, _quoten, anstosszeit
 from modell.markt import marktwahrscheinlichkeit
 from .ligen import LIGEN as WEITERE
@@ -83,6 +83,8 @@ class Quellen:
                 with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; private-statistikseite)", **(kopf or {})}), timeout=30) as r:
                     return r.read(), r.headers
             except urllib.error.HTTPError as f:
+                if f.code == 429 and n < versuche - 1 and (f.headers.get("Retry-After") or "").isdigit() and int(f.headers["Retry-After"]) <= 60:
+                    time.sleep(int(f.headers["Retry-After"]) + 1); continue
                 if f.code < 500 or n == versuche - 1:
                     raise QuellenFehler(f"{name}: HTTP {f.code}") from None
             except (urllib.error.URLError, TimeoutError, ConnectionError) as f:
@@ -139,6 +141,22 @@ class Quellen:
 
     def quoten_roh(self, liga):
         return self._odds(f"{WEITERE[liga]['sport']}/odds?regions=eu&markets=h2h&oddsFormat=decimal")
+
+    def _wikipedia(self, titel):
+        """Inhalt mehrerer Seiten mit einem Abruf, als {angefragter Titel: Wikitext}."""
+        d, _ = self._json("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode({"format": "json", "formatversion": 2, "action": "query", "prop": "revisions", "rvprop": "content", "rvslots": "main", "redirects": 1, "titles": "|".join(titel)}),
+                          "Wikipedia", {"User-Agent": "SportForecast/1.0 (low volume, one run per day)"})
+        q = d.get("query") or {}
+        inhalt = {p["title"]: p["revisions"][0]["slots"]["main"]["content"] for p in q.get("pages", []) if p.get("revisions")}
+        weiter = {x["from"]: x["to"] for k in ("normalized", "redirects") for x in q.get(k, [])}
+        ziel = lambda t: ziel(weiter[t]) if t in weiter else t
+        return {t: inhalt[ziel(t)] for t in titel if ziel(t) in inhalt}
+
+    def ufc_events(self):
+        """Zwei Abrufe: die Liste der Veranstaltungen und ihre Seiten zusammen."""
+        from .ufc import lies_events, seitentitel
+        liste = self._wikipedia(["List of UFC events"]).get("List of UFC events", ""); titel = seitentitel(liste)[:50]
+        return lies_events(liste, self._wikipedia(titel) if titel else {})
 
     def fussball(self, liga, jahr):
         roh, _ = self._hole(f"https://football-data.co.uk/mmz4281/{jahr % 100:02d}{(jahr + 1) % 100:02d}/{ {'epl': 'E0', 'laliga': 'SP1'}[liga]}.csv", "Football-Data.co.uk")

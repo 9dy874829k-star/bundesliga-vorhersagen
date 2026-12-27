@@ -64,14 +64,6 @@ def test_ohne_quoten_und_modell_keine_erfundene_zahl():
         assert neu == [] and len(z["nba"]["termine"]) == 1
 
 
-def test_ufc_nur_wochenende_und_keine_doppelt_angesetzten_kaempfer():
-    sa = dt.datetime(2027, 1, 3, 3, 0, tzinfo=dt.timezone.utc)      # Samstagabend in den USA
-    f = lambda a, b, t, nr: {**ereignis(a, b, 1, (1.5, 2.6), nr=nr), "commence_time": iso(t)}
-    k = [f("A", "B", sa, "1"), f("C", "D", sa, "2"), f("C", "E", sa, "3"), f("F", "G", sa - dt.timedelta(days=2), "4")]
-    z, neu = weitere.laufen({}, J, Q({"ufc": k}), ["ufc"], None, 0)
-    assert [(t["heim"], t["gast"]) for t in z["ufc"]["termine"]] == [("A", "B")]
-
-
 def test_ausfall_einer_liga_betrifft_die_anderen_nicht_und_behaelt_alte_werte():
     d = {"nba": [ereignis("A B", "C D", 1, (1.5, 2.6))], "ucl": [ereignis("Lille", "Como", 2, (2, 3.5), remis=3.4)]}
     z, _ = weitere.laufen({}, J, Q(d), ["nba", "ucl"], None, 0)

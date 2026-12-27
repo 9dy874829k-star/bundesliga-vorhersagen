@@ -32,7 +32,7 @@ def faellig(jetzt, zustand):
 def quoten_noetig(liga, termine, letzter_abruf, jetzt):
     """Ein Abruf kostet einen Credit und liefert alle Termine der Liga."""
     tage = [(dt.datetime.fromisoformat(t["anstoss"]) - jetzt).total_seconds() / 86400 for t in termine]
-    if not any(0 < x <= 21 for x in tage):
+    if not any(0 < x and (x <= 21 or liga == "ufc") for x in tage):
         return False
     if letzter_abruf is None or any(0 < x <= LIGEN[liga]["taeglich_ab"] for x in tage):
         return True

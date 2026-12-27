@@ -18,7 +18,7 @@ Premier League, La Liga, Champions League, NFL, NBA, UFC und Formel 1 laufen get
 
 - Höchstens ein Quotenabruf je Liga und Tag, ohne nahe Termine nur alle drei Tage. Wird das Kontingent knapp, geht die Bundesliga vor.
 - Vor jeder neuen Saison: Aufsteiger in `betrieb/teams.py` ergänzen, sonst fehlt für sie das eigene Modell.
-- UFC: Die Quelle nennt den Veranstalter nicht. Gezeigt werden nur Kämpfe am Wochenende (US-Ostküste) ohne doppelt angesetzte Kämpfer.
+- UFC (`betrieb/ufc.py`): Alle geplanten Veranstaltungen mit ihrer Main Card kommen aus der englischen Wikipedia (CC BY-SA 4.0, zwei Abrufe je Lauf), auch über 21 Tage hinaus. Steht die Main Card noch nicht fest, erscheinen die bisher angekündigten Kämpfe. The Odds API liefert nur die Prozente. Kämpfe, die auf keiner Karte stehen, werden nicht gezeigt.
 - Formel 1: nur eigenes Modell, keine Quoten.
 - Test: `weitere_testen.py`, Ergebnis in `ergebnisse/weitere.json`. Für `rohdaten/`: `E0_*.csv` und `SP1_*.csv` von Football-Data.co.uk, `nfl.csv` von nflverse (games.csv), `f1db-*.csv` von f1db.
 

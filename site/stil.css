@@ -141,6 +141,12 @@ summary { cursor: pointer; padding: .7rem 0; font-size: .875rem; }
 .text h3 { margin: 1.9rem 0 .5rem; font-size: 1.0625rem; font-weight: 600; } .text ol, .text ul { padding-left: 1.3rem; } .text li + li { margin-top: .4rem; } .text li::marker { color: var(--leise); }
 
 /* Computer: Leisten ganz oben links, Seitenlinks oben rechts, Vorhersagen über die volle Breite */
+/* UFC */
+.vorab { margin: 0 0 2rem; max-width: 62ch; color: var(--leise); }
+.klasse { display: block; margin-bottom: .3rem; font-size: .875rem; color: var(--leise); } .klasse b { margin-right: .55rem; padding: .12rem .6rem; border-radius: 999px; color: var(--tinte); font-weight: 600; background: linear-gradient(180deg, #3d4454, #2c3240); box-shadow: var(--erhaben); }
+.haupt .inhalt { padding: 1.5rem 0 1.55rem; } .haupt .paarung { font-size: clamp(1.1875rem, 2.2vw, 1.75rem); font-weight: 700; } .haupt .klasse { margin-bottom: .55rem; }
+div.zeile { cursor: default; } .balken.leer { margin-top: .6rem; opacity: .55; }
+.termine li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1.5rem; } .termine span { color: var(--leise); }
 @media (min-width: 46.01rem) {
   .rahmen:has(.sportarten) { position: relative; max-width: none; padding: 1rem 1.25rem 4rem; }
   .sportarten { max-width: calc(100% - 16rem); margin-bottom: .75rem; }

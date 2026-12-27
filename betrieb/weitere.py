@@ -2,7 +2,6 @@
 Getrennt von der Bundesliga: eigener Zustand, eigene Dateien. Fällt eine Liga aus, laufen die anderen weiter."""
 import copy, datetime as dt, json
 from pathlib import Path
-from zoneinfo import ZoneInfo
 import numpy as np
 from modell import f1, nfl
 from modell.daten import BERLIN, DatenFehler
@@ -14,6 +13,7 @@ from modell.prognose import anzeige, prognose, schwankung
 from modell.tormodell import Parameter, ausgang
 from .ablage import _schreibe
 from .ablauf import _iso, _r, saison, teamwerte
+from . import ufc
 from .ligen import LIGEN, credits_erlaubt, quoten_noetig
 from .planung import zeit
 from .quellen import BOERSEN, FRISCH, QuellenFehler, _zeit
@@ -21,7 +21,6 @@ from .teams import daten_name, kurz
 from .texte import de
 
 HIER = Path(__file__).parent.parent
-OSTKUESTE = ZoneInfo("America/New_York")
 TAGE = dt.timedelta(days=21)
 
 
@@ -34,12 +33,22 @@ def werte():
 def lies_termine(liga, roh, jetzt):
     t = [{"id": f"{liga}-{e['id'][:12]}", "anstoss": _iso(_zeit(e["commence_time"])), "heim": e["home_team"], "gast": e["away_team"]}
          for e in roh if jetzt < _zeit(e["commence_time"]) <= jetzt + TAGE]
-    if liga == "ufc":
-        # Die Quelle führt auch unbestätigte Kämpfe mit Platzhalterdatum. Echte Kampfabende sind am Wochenende (US-Ostküste), und niemand kämpft zweimal in drei Wochen.
-        t = [x for x in t if zeit(x["anstoss"]).astimezone(OSTKUESTE).weekday() >= 5]
-        namen = [n for x in t for n in (x["heim"], x["gast"])]
-        t = [x for x in t if namen.count(x["heim"]) == namen.count(x["gast"]) == 1]
     return sorted(t, key=lambda x: (x["anstoss"], x["id"]))
+
+
+def _ufc_termine(z, quellen, jetzt, fehler):
+    """Kampfkarten von Wikipedia, Termine der Quotenquelle. Fällt eine der beiden aus, gilt ihr letzter Stand weiter."""
+    events, odds = z.get("events") or [], None
+    try:
+        events = quellen.ufc_events()
+    except QuellenFehler as f:
+        fehler.append(str(f))
+    try:
+        odds = quellen.termine("ufc")
+    except QuellenFehler as f:
+        fehler.append(str(f))
+    z["events"], z["termine"] = ufc.bauen(events, odds, [t for t in z["termine"] if "quote" in t], z["paare"], jetzt)
+    for t in z["termine"]: t["anstoss"] = _iso(zeit(t["anstoss"]))
 
 
 def lies_quoten(liga, roh, jetzt):
@@ -167,8 +176,11 @@ def _auswerten(liga, z, ergebnis, jetzt):
 def _eine_liga(liga, z, jetzt, quellen, rest, offen):
     fehler = []
     try:
-        roh = quellen.termine(liga); z["termine"] = lies_termine(liga, roh, jetzt)
-        z["spaeter"] = None if liga == "ufc" else min((_iso(t) for e in roh if (t := _zeit(e["commence_time"])) > jetzt + TAGE), default=None)
+        if liga == "ufc":
+            _ufc_termine(z, quellen, jetzt, fehler); roh = []
+        else:
+            roh = quellen.termine(liga); z["termine"] = lies_termine(liga, roh, jetzt)
+        z["spaeter"] = min((_iso(t) for e in roh if (t := _zeit(e["commence_time"])) > jetzt + TAGE), default=None)
     except QuellenFehler as f:
         fehler.append(str(f)); z["termine"] = [t for t in z["termine"] if zeit(t["anstoss"]) > jetzt]
     z["paare"] |= {t["id"]: [t["heim"], t["gast"]] for t in z["termine"]}
@@ -180,12 +192,13 @@ def _eine_liga(liga, z, jetzt, quellen, rest, offen):
         except (QuellenFehler, DatenFehler, KeyError, ValueError) as f:
             fehler.append(str(f) if isinstance(f, QuellenFehler) else f"Statistik: unerwartetes Format ({type(f).__name__})")
     q = {}
-    if quoten_noetig(liga, z["termine"], z["abruf"], jetzt):
+    if quoten_noetig(liga, [t for t in z["termine"] if liga != "ufc" or t["quote"]], z["abruf"], jetzt):
         if not credits_erlaubt(rest, offen):
             fehler.append("Quotenabruf ausgelassen, um das Monatskontingent für die Bundesliga zu schonen")
         else:
             try:
                 roh, neu = quellen.quoten_roh(liga); q = lies_quoten(liga, roh, jetzt); z["abruf"] = _iso(jetzt)
+                if liga == "ufc": q = ufc.quoten_zuordnen(z["termine"], q)
                 if neu is not None:
                     rest = neu; z["credits"] = {"rest": neu, "stand": jetzt.astimezone(dt.timezone.utc).isoformat(timespec="minutes")}
             except QuellenFehler as f:
@@ -238,8 +251,15 @@ def _live(z):
             "modell_minus_markt": [round(v, 4) for v in differenz_intervall(l("modell") - l("markt"), [x["tag"] for x in a if x["modell"]])]}
 
 
-def _prozente(p, tag, bezug):
-    return anzeige(np.array(p), (tag - bezug).days)
+def _prozente(p, tag, bezug, liga=None):
+    tage = (tag - bezug).days
+    return anzeige(np.array(p), min(tage, TAGE.days) if liga == "ufc" else tage)      # nur bei UFC auch weiter entfernte Termine
+
+
+def _events(z):
+    t = {x["id"]: x for x in z.get("termine", [])}
+    return [{**{k: e[k] for k in ("name", "datum", "ort", "karte")}, "kaempfe": [{"id": k["id"], "heim": k["a"], "gast": k["b"], "gewicht": k["gewicht"], "titel": k["titel"], "haupt": k["haupt"],
+                                                                                  "beginn": t[k["id"]]["anstoss"] if t[k["id"]]["uhrzeit"] else None} for k in e["kaempfe"]]} for e in z.get("events", [])]
 
 
 def speichern(wurzel, alles, neu, jetzt):
@@ -259,18 +279,19 @@ def speichern(wurzel, alles, neu, jetzt):
             p = z["letzter"].get(t["id"]); tag = zeit(t["anstoss"]).date()
             if not p:
                 continue
-            bezug = zeit(p["zeit"]).date(); a = _prozente(p["p"], tag, bezug)
+            bezug = zeit(p["zeit"]).date(); a = _prozente(p["p"], tag, bezug, liga)
             if not a:
                 continue
             spiele.append({"id": t["id"], "liga": liga, "anstoss": t["anstoss"], **{s: {"name": t[s], "kurz": kurz(liga, t[s])} for s in ("heim", "gast")},
                            "vorhersage": {**a, "berechnet": p["zeit"], "final": False, "minuten_vor_anpfiff": None}, "sicherheit": {"stufe": p["stufe"], "gruende": p["stufe_gruende"]}, "gruende": p["gruende"],
-                           "modell": _prozente(p["modell"], tag, bezug)["prozent"] if p["modell"] else None,
-                           "markt": {"prozent": _prozente(p["markt"], tag, bezug)["prozent"], **p["quoten"]} if p["markt"] else None, "erwartete_tore": p["lam"], "teams": p["teams"]})
+                           "modell": _prozente(p["modell"], tag, bezug, liga)["prozent"] if p["modell"] else None,
+                           "markt": {"prozent": _prozente(p["markt"], tag, bezug, liga)["prozent"], **p["quoten"]} if p["markt"] else None, "erwartete_tore": p["lam"], "teams": p["teams"]})
             v = [json.loads(x) for x in (wurzel / "archiv/weitere" / liga / f"{t['id']}.jsonl").read_text(encoding="utf-8").splitlines()]
-            _schreibe(daten / liga / f"{t['id']}.json", {"id": t["id"], "punkte": [{"zeit": x["zeit"], **b, "final": False} for x in v if (b := _prozente(x["p"], zeit(x["anstoss"]).date(), zeit(x["zeit"]).date()))]})
+            _schreibe(daten / liga / f"{t['id']}.json", {"id": t["id"], "punkte": [{"zeit": x["zeit"], **b, "final": False} for x in v if (b := _prozente(x["p"], zeit(x["anstoss"]).date(), zeit(x["zeit"]).date(), liga))]})
         behalten = {f"{s['id']}.json" for s in spiele}
         for f in (daten / liga).glob("*.json"):
             if f.name not in behalten: f.unlink()
         ohne = sum(1 for t in z.get("termine", []) if t["id"] not in z["letzter"])
-        _schreibe(daten / f"{liga}.json", {**kopf, "quoten": z.get("abruf"), "statistik": z.get("statistik"), "ohne_werte": ohne, "spaeter": z.get("spaeter"), "live": _live(z) if z else None, "spiele": spiele})
+        _schreibe(daten / f"{liga}.json", {**kopf, "quoten": z.get("abruf"), "statistik": z.get("statistik"), "ohne_werte": ohne, "spaeter": z.get("spaeter"), "live": _live(z) if z else None, "spiele": spiele,
+                                           **({"events": _events(z)} if liga == "ufc" else {})})
     _schreibe(wurzel / "zustand/weitere.json", alles, indent=0)

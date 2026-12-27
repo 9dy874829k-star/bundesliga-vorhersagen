@@ -33,18 +33,19 @@ function sichtbar(s) {
   return (!liga || s.liga === liga) && Date.now() < Date.parse(s.anstoss) + 150 * MINUTE;
 }
 
-function zeile(s) {
+// kampf: nur bei UFC, Angaben aus der Kampfkarte
+function zeile(s, kampf) {
   const v = s.vorhersage, p = v.prozent, d = new Date(s.anstoss), laeuft = Date.now() >= d, auf = offen === String(s.id);
   const paarweise = zwei(s), mitte = Math.min(76, Math.max(24, p[0] + p[1] / 2));
   const ansage = paarweise ? `${s.heim.name} ${prozent(p[0], v.art)}, ${s.gast.name} ${prozent(p[1], v.art)}` : `Heimsieg ${prozent(p[0], v.art)}, Unentschieden ${prozent(p[1], v.art)}, Auswärtssieg ${prozent(p[2], v.art)}`;
   const stufen = ["niedrig", "mittel", "hoch"], n = stufen.indexOf(s.sicherheit.stufe);
   const stand = v.final ? `Final, berechnet ${v.minuten_vor_anpfiff} Minuten vor Anpfiff` : (laeuft ? "Letzter Stand, berechnet " : "Berechnet ") + wann(new Date(v.berechnet));
-  return el("li", { class: "spiel" + (paarweise ? " zweiwege" : "") + (v.art === "ungefähr" ? " ungefaehr" : ""), id: "spiel-" + s.id },
+  return el("li", { class: "spiel" + (paarweise ? " zweiwege" : "") + (v.art === "ungefähr" ? " ungefaehr" : "") + (kampf?.haupt ? " haupt" : ""), id: "spiel-" + s.id },
     el("button", { type: "button", class: "zeile" + (sport === "ufc" ? " ohnelogo" : ""), "aria-expanded": String(auf), "aria-controls": "details-" + s.id, onclick: () => umschalten(s.id),
-      "aria-label": `${s.heim.name} gegen ${s.gast.name}, ${wann(d)}. ${ansage}. Sicherheit ${s.sicherheit.stufe}. ${stand}. Verlauf und Details` },
+      "aria-label": `${s.heim.name} gegen ${s.gast.name}, ${kampf ? rang(kampf) : wann(d)}. ${ansage}. Sicherheit ${s.sicherheit.stufe}. ${stand}. Verlauf und Details` },
       sport !== "ufc" && (logo(s.heim.kurz) || el("span")),
-      el("span", { class: "inhalt" },
-      el("span", { class: "paarung" }, el("span", { class: "team", title: s.heim.name }, s.heim.kurz), el("span", { class: "zeit" }, laeuft ? "läuft seit " + F.uhr.format(d) : F.uhr.format(d) + " Uhr"), el("span", { class: "team", title: s.gast.name }, s.gast.kurz)),
+      el("span", { class: "inhalt" }, kampf && klasse(kampf),
+      el("span", { class: "paarung" }, el("span", { class: "team", title: s.heim.name }, s.heim.kurz), el("span", { class: "zeit" }, kampf ? "gegen" : laeuft ? "läuft seit " + F.uhr.format(d) : F.uhr.format(d) + " Uhr"), el("span", { class: "team", title: s.gast.name }, s.gast.kurz)),
       el("span", { class: "werte" }, el("span", {}, prozent(p[0], v.art)), !paarweise && el("span", { class: "mitte", style: `--x:${mitte}%`, title: "Unentschieden" }, prozent(p[1], v.art)), el("span", {}, prozent(p.at(-1), v.art))),
       el("span", { class: "balken" }, p.map((x, k) => el("i", { style: `flex:${x} 0 0;background:var(${ausgaenge(s)[k][1]})` }))),
       el("span", { class: "fuss" },
@@ -69,9 +70,34 @@ function erklaerung(s) {
   return `Aus Sicht des ${sport === "ufc" ? "links genannten Kämpfers" : "Heimteams links"}: Grün ist der Sieg, ${zwei(s) ? "" : "Grau das Unentschieden, "}Rot die Niederlage.`;
 }
 
-const HINWEIS = {
-  ufc: "Die Quotenquelle trennt UFC und andere Kampfsport-Veranstalter nicht. Hier können deshalb auch Kämpfe anderer Veranstalter stehen. Unbestätigte Kämpfe werden so weit möglich aussortiert.",
-};
+/* ---------- UFC: eine Karte je Veranstaltung ---------- */
+const rang = (k) => [k.haupt && "Main Event", k.titel, k.gewicht].filter(Boolean).join(", ");
+const klasse = (k) => el("span", { class: "klasse" }, k.haupt && el("b", {}, "Main Event"), [k.titel, k.gewicht].filter(Boolean).join(", "));
+const amTag = (e) => { const d = e.datum && new Date(e.datum + "T12:00:00Z"); return d ? `${F.wochentag.format(d)}, ${F.tag.format(d)} ${e.datum.slice(0, 4)}` : "Termin noch offen"; };
+
+function kampf(k) {
+  const s = daten.spiele.find((x) => x.id === k.id);
+  return s ? zeile(s, k) : el("li", { class: "spiel zweiwege" + (k.haupt ? " haupt" : "") }, el("div", { class: "zeile ohnelogo" }, el("span", { class: "inhalt" }, klasse(k),
+    el("span", { class: "paarung" }, el("span", { class: "team" }, k.heim), el("span", { class: "zeit" }, "gegen"), el("span", { class: "team" }, k.gast)),
+    el("span", { class: "balken leer" }), el("span", { class: "fuss" }, el("span", {}, "Noch keine Quoten von mindestens drei Anbietern")))));
+}
+
+function ufc() {
+  const alle = daten.events || [], mit = alle.filter((e) => e.kaempfe.length), ohne = alle.filter((e) => !e.kaempfe.length), teile = [];
+  if (!alle.length) return [el("section", { class: "abschnitt" }, el("h2", {}, "Kampfkarten nicht verfügbar"), el("p", {}, "Die Liste der Veranstaltungen konnte noch nicht geladen werden. Der nächste Versuch läuft automatisch."))];
+  if (daten.spiele[0]) teile.push(el("p", { class: "vorab" }, erklaerung(daten.spiele[0]) + " Werte mit „ca.“ sind auf 5 % gerundet, weil sich bis zum Kampf noch viel ändern kann."));
+  for (const e of mit) {
+    const beginn = e.kaempfe[0].haupt && e.kaempfe[0].beginn;
+    teile.push(el("section", { class: "abschnitt" }, el("h2", {}, e.name),
+      el("p", {}, `${amTag(e)}, ${e.ort}.` + (beginn ? ` Main Event in Deutschland ungefähr ${wann(new Date(beginn))}.` : "")),
+      el("div", { class: "tag" }, el("h3", {}, e.karte === "main" ? "Main Card" : "Bisher angekündigte Kämpfe ", e.karte !== "main" && el("span", {}, "Die Main Card steht noch nicht fest.")),
+        el("ul", { class: "spiele" }, e.kaempfe.map(kampf)))));
+  }
+  if (ohne.length) teile.push(el("section", { class: "abschnitt" }, el("h2", {}, "Weitere geplante Veranstaltungen"), el("p", {}, "Hier sind noch keine Kämpfe bekannt."),
+    el("ul", { class: "feld termine" }, ohne.map((e) => el("li", {}, el("b", {}, e.name), el("span", {}, `${amTag(e)}, ${e.ort}`))))));
+  teile.push(el("p", { class: "leise" }, "Veranstaltungen und Kampfkarten: ", el("a", { href: "https://en.wikipedia.org/wiki/List_of_UFC_events", rel: "noopener noreferrer" }, "englische Wikipedia"), " (CC BY-SA 4.0). Karten ändern sich oft noch kurzfristig."));
+  return teile;
+}
 
 function rennen(titel, text, r) {
   return el("section", { class: "abschnitt" }, el("h2", {}, titel), el("p", {}, text),
@@ -119,17 +145,17 @@ function zeichnen() {
   const stand = daten.stand && new Date(daten.stand), alt = stand && Date.now() - stand > 26 * 60 * MINUTE, teile = [];
   document.getElementById("stand").textContent = stand ? "Letzte Aktualisierung: " + wann(stand) : "Noch keine Aktualisierung";
   if (alt) teile.push(el("p", { class: "hinweis" }, `Die Vorhersagen sind älter als ein Tag. Die letzte Aktualisierung war ${wann(stand)}.`));
-  if (HINWEIS[sport]) teile.push(el("p", { class: "hinweis" }, HINWEIS[sport]));
   if (sport !== "bundesliga" && daten.fehler) teile.push(el("p", { class: "hinweis" }, `Beim letzten Abruf gab es ein Problem: ${daten.fehler}. Gezeigt werden die letzten verfügbaren Werte.`));
   if (sport === "f1") teile.push(...formel1());
-  else if (!s.length) teile.push(el("section", { class: "abschnitt" }, el("h2", {}, daten.ohne_werte ? "Noch keine Quoten" : sport === "ufc" ? "Keine Kämpfe in den nächsten 21 Tagen" : "Keine Spiele in den nächsten 21 Tagen"), el("p", {}, daten.ohne_werte ? `${daten.ohne_werte} ${daten.ohne_werte === 1 ? "Termin steht" : "Termine stehen"} an, aber es gibt noch keine Quoten von mindestens drei Anbietern.` : daten.spaeter ? `Der nächste Termin ist am ${F.wochentag.format(new Date(daten.spaeter))}, ${F.tag.format(new Date(daten.spaeter))}. Vorhersagen erscheinen ab 21 Tage vorher.` : "Sobald wieder etwas ansteht, erscheint es hier automatisch.")));
+  else if (sport === "ufc") teile.push(...ufc());
+  else if (!s.length) teile.push(el("section", { class: "abschnitt" }, el("h2", {}, daten.ohne_werte ? "Noch keine Quoten" : "Keine Spiele in den nächsten 21 Tagen"), el("p", {}, daten.ohne_werte ? `${daten.ohne_werte} ${daten.ohne_werte === 1 ? "Termin steht" : "Termine stehen"} an, aber es gibt noch keine Quoten von mindestens drei Anbietern.` : daten.spaeter ? `Der nächste Termin ist am ${F.wochentag.format(new Date(daten.spaeter))}, ${F.tag.format(new Date(daten.spaeter))}. Vorhersagen erscheinen ab 21 Tage vorher.` : "Sobald wieder etwas ansteht, erscheint es hier automatisch.")));
   else {
     const n = ungefaehr[0];
     if (genau.length) teile.push(abschnitt("Die nächsten 7 Tage", "Genaue Werte. " + erklaerung(genau[0]), genau));
     if (n) teile.push(abschnitt(genau.length ? "In 8 bis 21 Tagen" : `Weiter geht es am ${F.wochentag.format(new Date(n.anstoss))}, ${F.tag.format(new Date(n.anstoss))}`,
-      (genau.length ? "" : `In den nächsten 7 Tagen ist kein ${sport === "ufc" ? "Kampf" : "Spiel"}. `) + "Ungefähre Werte, auf 5 % gerundet. Bis zum Beginn kann sich noch viel ändern." + (genau.length ? "" : " " + erklaerung(n)), ungefaehr));
+      (genau.length ? "" : `In den nächsten 7 Tagen ist kein Spiel. `) + "Ungefähre Werte, auf 5 % gerundet. Bis zum Beginn kann sich noch viel ändern." + (genau.length ? "" : " " + erklaerung(n)), ungefaehr));
   }
-  if (s.length && daten.ohne_werte) teile.push(el("p", { class: "leise" }, `Für ${daten.ohne_werte} weitere ${daten.ohne_werte === 1 ? "Begegnung" : "Begegnungen"} gibt es noch keine Quoten von mindestens drei Anbietern.`));
+  if (s.length && daten.ohne_werte && sport !== "ufc") teile.push(el("p", { class: "leise" }, `Für ${daten.ohne_werte} weitere ${daten.ohne_werte === 1 ? "Begegnung" : "Begegnungen"} gibt es noch keine Quoten von mindestens drei Anbietern.`));
   document.getElementById("inhalt").replaceChildren(...teile);
   if (offen) details(offen);
   if (fokus) document.querySelector(`#${fokus} .zeile`)?.focus({ preventScroll: true });
