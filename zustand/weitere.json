@@ -1,7 +1,7 @@
 {
 "epl": {
-"letzte": "2026-12-27T03:58+01:00",
-"abruf": "2026-12-27T03:58+01:00",
+"letzte": "2026-12-27T04:25+01:00",
+"abruf": "2026-12-27T04:25+01:00",
 "termine": [
 {
 "id": "epl-35e5fdddd988",
@@ -91,12 +91,12 @@
 "letzter": {
 "epl-35e5fdddd988": {
 "id": "epl-35e5fdddd988",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-27T15:00+01:00",
 "p": [
-0.19879,
-0.21975,
-0.58146
+0.19871,
+0.21966,
+0.58163
 ],
 "modell": [
 0.26838,
@@ -104,9 +104,9 @@
 0.47232
 ],
 "markt": [
-0.19879,
-0.21975,
-0.58146
+0.19871,
+0.21966,
+0.58163
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
@@ -168,13 +168,13 @@
 1.65
 ],
 "anbieter": 23,
-"stand": "2026-12-27T03:57+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-5b74cd66d034": {
 "id": "epl-5b74cd66d034",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-27T17:30+01:00",
 "p": [
 0.47089,
@@ -251,13 +251,13 @@
 3.36
 ],
 "anbieter": 23,
-"stand": "2026-12-27T03:57+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-66cb0f1b125a": {
 "id": "epl-66cb0f1b125a",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-27T20:00+01:00",
 "p": [
 0.11199,
@@ -334,13 +334,13 @@
 1.38
 ],
 "anbieter": 23,
-"stand": "2026-12-27T03:57+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-11f8dde7b594": {
 "id": "epl-11f8dde7b594",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-29T20:30+01:00",
 "p": [
 0.20528,
@@ -417,13 +417,13 @@
 1.79
 ],
 "anbieter": 22,
-"stand": "2026-12-27T03:57+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-7b8e9fbe2e01": {
 "id": "epl-7b8e9fbe2e01",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-29T20:30+01:00",
 "p": [
 0.34318,
@@ -500,13 +500,13 @@
 2.45
 ],
 "anbieter": 22,
-"stand": "2026-12-27T03:57+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-bcbe960e6a5b": {
 "id": "epl-bcbe960e6a5b",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-29T21:15+01:00",
 "p": [
 0.19367,
@@ -583,13 +583,13 @@
 1.65
 ],
 "anbieter": 22,
-"stand": "2026-12-27T03:57+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-59173e89b34c": {
 "id": "epl-59173e89b34c",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-30T20:30+01:00",
 "p": [
 0.24376,
@@ -666,13 +666,13 @@
 1.82
 ],
 "anbieter": 21,
-"stand": "2026-12-27T03:57+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-614e16c3fea8": {
 "id": "epl-614e16c3fea8",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-30T20:30+01:00",
 "p": [
 0.25851,
@@ -749,13 +749,13 @@
 1.92
 ],
 "anbieter": 21,
-"stand": "2026-12-27T03:57+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-7173e037440d": {
 "id": "epl-7173e037440d",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-30T20:30+01:00",
 "p": [
 0.44853,
@@ -832,13 +832,13 @@
 3.24
 ],
 "anbieter": 21,
-"stand": "2026-12-27T03:57+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-dd26c58d8d16": {
 "id": "epl-dd26c58d8d16",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-30T20:30+01:00",
 "p": [
 0.1447,
@@ -915,18 +915,18 @@
 1.48
 ],
 "anbieter": 21,
-"stand": "2026-12-27T03:57+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-f75d58e41afc": {
 "id": "epl-f75d58e41afc",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-30T20:30+01:00",
 "p": [
-0.59577,
-0.22502,
-0.1792
+0.5931,
+0.22563,
+0.18128
 ],
 "modell": [
 0.55021,
@@ -934,9 +934,9 @@
 0.21548
 ],
 "markt": [
-0.59577,
-0.22502,
-0.1792
+0.5931,
+0.22563,
+0.18128
 ],
 "stufe": "hoch",
 "stufe_gruende": [
@@ -995,16 +995,16 @@
 "quote": [
 1.61,
 4.04,
-5.02
+4.99
 ],
 "anbieter": 21,
-"stand": "2026-12-27T03:57+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-3a22512dccf1": {
 "id": "epl-3a22512dccf1",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-30T21:15+01:00",
 "p": [
 0.3589,
@@ -1081,13 +1081,13 @@
 2.34
 ],
 "anbieter": 21,
-"stand": "2026-12-27T03:57+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-9c2249676e25": {
 "id": "epl-9c2249676e25",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-30T21:15+01:00",
 "p": [
 0.20426,
@@ -1164,13 +1164,13 @@
 1.66
 ],
 "anbieter": 21,
-"stand": "2026-12-27T03:57+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
 "epl-ffc65ae8ead9": {
 "id": "epl-ffc65ae8ead9",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2027-01-02T16:00+01:00",
 "p": [
 0.46986,
@@ -1247,7 +1247,7 @@
 3.65
 ],
 "anbieter": 11,
-"stand": "2026-12-27T03:57+01:00",
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 }
@@ -1312,15 +1312,15 @@
 },
 "auswertung": [],
 "fehler": null,
-"statistik": "2026-12-27T03:58+01:00",
+"statistik": "2026-12-27T04:25+01:00",
 "credits": {
-"rest": 467,
-"stand": "2026-12-27T02:58+00:00"
+"rest": 462,
+"stand": "2026-12-27T03:25+00:00"
 },
 "spaeter": null
 },
 "laliga": {
-"letzte": "2026-12-27T03:58+01:00",
+"letzte": "2026-12-27T04:25+01:00",
 "abruf": "2026-12-27T01:00+01:00",
 "termine": [
 {
@@ -3190,7 +3190,7 @@
 },
 "auswertung": [],
 "fehler": null,
-"statistik": "2026-12-27T03:58+01:00",
+"statistik": "2026-12-27T04:25+01:00",
 "credits": {
 "rest": 494,
 "stand": "2026-12-27T00:00+00:00"
@@ -3198,7 +3198,7 @@
 "spaeter": null
 },
 "ucl": {
-"letzte": "2026-12-27T03:58+01:00",
+"letzte": "2026-12-27T04:25+01:00",
 "abruf": null,
 "termine": [],
 "letzter": {},
@@ -3209,8 +3209,8 @@
 "spaeter": "2027-01-19T18:45+01:00"
 },
 "nfl": {
-"letzte": "2026-12-27T03:58+01:00",
-"abruf": "2026-12-27T03:58+01:00",
+"letzte": "2026-12-27T04:25+01:00",
+"abruf": "2026-12-27T04:25+01:00",
 "termine": [
 {
 "id": "nfl-0f23afce92c2",
@@ -3430,19 +3430,19 @@
 },
 "nfl-0f23afce92c2": {
 "id": "nfl-0f23afce92c2",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-27T19:00+01:00",
 "p": [
-0.59597,
-0.40403
+0.59744,
+0.40256
 ],
 "modell": [
 0.54968,
 0.45032
 ],
 "markt": [
-0.59597,
-0.40403
+0.59744,
+0.40256
 ],
 "stufe": "hoch",
 "stufe_gruende": [
@@ -3490,29 +3490,29 @@
 ],
 "quoten": {
 "quote": [
-1.61,
+1.6,
 2.33
 ],
 "anbieter": 19,
-"stand": "2026-12-27T03:56+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-669a7b568c2a": {
 "id": "nfl-669a7b568c2a",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-27T19:00+01:00",
 "p": [
-0.56156,
-0.43844
+0.56112,
+0.43888
 ],
 "modell": [
 0.35423,
 0.64577
 ],
 "markt": [
-0.56156,
-0.43844
+0.56112,
+0.43888
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
@@ -3560,17 +3560,17 @@
 ],
 "quoten": {
 "quote": [
-1.7,
-2.15
+1.72,
+2.12
 ],
 "anbieter": 19,
-"stand": "2026-12-27T03:56+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-74cb0e112d06": {
 "id": "nfl-74cb0e112d06",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-27T19:00+01:00",
 "p": [
 0.41539,
@@ -3634,25 +3634,25 @@
 1.64
 ],
 "anbieter": 19,
-"stand": "2026-12-27T03:56+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-8fd00347b6d7": {
 "id": "nfl-8fd00347b6d7",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-27T19:00+01:00",
 "p": [
-0.73675,
-0.26325
+0.74176,
+0.25824
 ],
 "modell": [
 0.66744,
 0.33256
 ],
 "markt": [
-0.73675,
-0.26325
+0.74176,
+0.25824
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -3700,17 +3700,17 @@
 ],
 "quoten": {
 "quote": [
-1.32,
-3.41
+1.3,
+3.5
 ],
 "anbieter": 19,
-"stand": "2026-12-27T03:56+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-bd13d00f06ad": {
 "id": "nfl-bd13d00f06ad",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-27T19:00+01:00",
 "p": [
 0.37985,
@@ -3774,13 +3774,13 @@
 1.56
 ],
 "anbieter": 19,
-"stand": "2026-12-27T03:56+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-fe2eb511d4c2": {
 "id": "nfl-fe2eb511d4c2",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-27T19:00+01:00",
 "p": [
 0.33135,
@@ -3844,13 +3844,13 @@
 1.44
 ],
 "anbieter": 19,
-"stand": "2026-12-27T03:56+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-29425f5c6882": {
 "id": "nfl-29425f5c6882",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-27T22:05+01:00",
 "p": [
 0.59391,
@@ -3914,13 +3914,13 @@
 2.31
 ],
 "anbieter": 19,
-"stand": "2026-12-27T03:56+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-fc7cce3ae7c7": {
 "id": "nfl-fc7cce3ae7c7",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-27T22:25+01:00",
 "p": [
 0.40883,
@@ -3984,13 +3984,13 @@
 1.63
 ],
 "anbieter": 19,
-"stand": "2026-12-27T03:56+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-b1c4ec04c339": {
 "id": "nfl-b1c4ec04c339",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-28T02:20+01:00",
 "p": [
 0.36544,
@@ -4054,13 +4054,13 @@
 1.52
 ],
 "anbieter": 19,
-"stand": "2026-12-27T03:56+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-ca92c191ebf7": {
 "id": "nfl-ca92c191ebf7",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-29T02:15+01:00",
 "p": [
 0.70871,
@@ -4124,7 +4124,7 @@
 3.16
 ],
 "anbieter": 19,
-"stand": "2026-12-27T03:56+01:00",
+"stand": "2026-12-27T04:22+01:00",
 "quelle": "The Odds API"
 }
 },
@@ -4200,7 +4200,7 @@
 },
 "nfl-67d842cb7330": {
 "id": "nfl-67d842cb7330",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2027-01-03T02:00+01:00",
 "p": [
 0.20783,
@@ -4264,13 +4264,13 @@
 1.22
 ],
 "anbieter": 12,
-"stand": "2026-12-27T03:56+01:00",
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-419106b9bcc9": {
 "id": "nfl-419106b9bcc9",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2027-01-03T19:00+01:00",
 "p": [
 0.37985,
@@ -4334,13 +4334,13 @@
 1.51
 ],
 "anbieter": 13,
-"stand": "2026-12-27T03:56+01:00",
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-b009f04b4f61": {
 "id": "nfl-b009f04b4f61",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2027-01-03T19:00+01:00",
 "p": [
 0.35974,
@@ -4404,7 +4404,7 @@
 1.49
 ],
 "anbieter": 12,
-"stand": "2026-12-27T03:56+01:00",
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 },
@@ -4480,7 +4480,7 @@
 },
 "nfl-c8945d476449": {
 "id": "nfl-c8945d476449",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2027-01-03T19:00+01:00",
 "p": [
 0.56102,
@@ -4544,13 +4544,13 @@
 2.14
 ],
 "anbieter": 12,
-"stand": "2026-12-27T03:56+01:00",
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-d0ffa5ed13cb": {
 "id": "nfl-d0ffa5ed13cb",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2027-01-03T19:00+01:00",
 "p": [
 0.44515,
@@ -4614,13 +4614,13 @@
 1.72
 ],
 "anbieter": 11,
-"stand": "2026-12-27T03:56+01:00",
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-d9a186d988a3": {
 "id": "nfl-d9a186d988a3",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2027-01-03T19:00+01:00",
 "p": [
 0.08343,
@@ -4684,13 +4684,13 @@
 1.05
 ],
 "anbieter": 13,
-"stand": "2026-12-27T03:56+01:00",
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-e5dd9cc3fd54": {
 "id": "nfl-e5dd9cc3fd54",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2027-01-03T19:00+01:00",
 "p": [
 0.52793,
@@ -4754,13 +4754,13 @@
 1.99
 ],
 "anbieter": 12,
-"stand": "2026-12-27T03:56+01:00",
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-08abdb683fcb": {
 "id": "nfl-08abdb683fcb",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2027-01-03T22:05+01:00",
 "p": [
 0.39363,
@@ -4824,13 +4824,13 @@
 1.57
 ],
 "anbieter": 11,
-"stand": "2026-12-27T03:56+01:00",
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-e7820b1226ed": {
 "id": "nfl-e7820b1226ed",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2027-01-03T22:05+01:00",
 "p": [
 0.9243,
@@ -4894,13 +4894,13 @@
 9.2
 ],
 "anbieter": 10,
-"stand": "2026-12-27T03:56+01:00",
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-12089441cea5": {
 "id": "nfl-12089441cea5",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2027-01-03T22:25+01:00",
 "p": [
 0.63331,
@@ -4964,13 +4964,13 @@
 2.49
 ],
 "anbieter": 10,
-"stand": "2026-12-27T03:56+01:00",
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-f62dba1e2310": {
 "id": "nfl-f62dba1e2310",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2027-01-04T02:20+01:00",
 "p": [
 0.39777,
@@ -5034,13 +5034,13 @@
 1.57
 ],
 "anbieter": 9,
-"stand": "2026-12-27T03:56+01:00",
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-37bc346543da": {
 "id": "nfl-37bc346543da",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2027-01-05T02:15+01:00",
 "p": [
 0.66624,
@@ -5104,13 +5104,13 @@
 2.69
 ],
 "anbieter": 9,
-"stand": "2026-12-27T03:56+01:00",
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-be268ce293cf": {
 "id": "nfl-be268ce293cf",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2027-01-01T02:15+01:00",
 "p": [
 0.74871,
@@ -5174,13 +5174,13 @@
 3.57
 ],
 "anbieter": 5,
-"stand": "2026-12-27T03:57+01:00",
+"stand": "2026-12-27T04:25+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-f2e03f9b8574": {
 "id": "nfl-f2e03f9b8574",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2027-01-03T19:00+01:00",
 "p": [
 0.72669,
@@ -5244,7 +5244,7 @@
 3.27
 ],
 "anbieter": 3,
-"stand": "2026-12-27T03:57+01:00",
+"stand": "2026-12-27T04:25+01:00",
 "quelle": "The Odds API"
 }
 }
@@ -5361,16 +5361,16 @@
 },
 "auswertung": [],
 "fehler": null,
-"statistik": "2026-12-27T03:58+01:00",
+"statistik": "2026-12-27T04:25+01:00",
 "credits": {
-"rest": 466,
-"stand": "2026-12-27T02:58+00:00"
+"rest": 461,
+"stand": "2026-12-27T03:25+00:00"
 },
 "spaeter": null
 },
 "nba": {
-"letzte": "2026-12-27T03:58+01:00",
-"abruf": "2026-12-27T03:58+01:00",
+"letzte": "2026-12-27T04:25+01:00",
+"abruf": "2026-12-27T04:25+01:00",
 "termine": [
 {
 "id": "nba-ab2c8ee57af0",
@@ -5550,16 +5550,16 @@
 },
 "nba-ab2c8ee57af0": {
 "id": "nba-ab2c8ee57af0",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-27T04:40+01:00",
 "p": [
-0.22755,
-0.77245
+0.21494,
+0.78506
 ],
 "modell": null,
 "markt": [
-0.22755,
-0.77245
+0.21494,
+0.78506
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -5572,58 +5572,58 @@
 "teams": null,
 "quoten": {
 "quote": [
-3.95,
-1.25
+4.11,
+1.24
 ],
 "anbieter": 23,
-"stand": "2026-12-27T03:57+01:00",
+"stand": "2026-12-27T04:19+01:00",
 "quelle": "The Odds API"
 }
 },
 "nba-1d08c42d1c7e": {
 "id": "nba-1d08c42d1c7e",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-27T21:40+01:00",
 "p": [
-0.88312,
-0.11688
+0.88286,
+0.11714
 ],
 "modell": null,
 "markt": [
-0.88312,
-0.11688
+0.88286,
+0.11714
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge."
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 20 Anbietern, ohne deren Marge."
 ],
 "lam": null,
 "teams": null,
 "quoten": {
 "quote": [
 1.1,
-6.91
+6.95
 ],
-"anbieter": 19,
-"stand": "2026-12-27T03:57+01:00",
+"anbieter": 20,
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "nba-0bc6f06ce733": {
 "id": "nba-0bc6f06ce733",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-28T00:10+01:00",
 "p": [
-0.8054,
-0.1946
+0.81028,
+0.18972
 ],
 "modell": null,
 "markt": [
-0.8054,
-0.1946
+0.81028,
+0.18972
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -5636,65 +5636,65 @@
 "teams": null,
 "quoten": {
 "quote": [
-1.2,
-4.35
+1.19,
+4.56
 ],
 "anbieter": 19,
-"stand": "2026-12-27T03:47+01:00",
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "nba-6096ed1bf262": {
 "id": "nba-6096ed1bf262",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-28T00:10+01:00",
 "p": [
-0.77823,
-0.22177
+0.77814,
+0.22186
 ],
 "modell": null,
 "markt": [
-0.77823,
-0.22177
+0.77814,
+0.22186
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge."
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 20 Anbietern, ohne deren Marge."
 ],
 "lam": null,
 "teams": null,
 "quoten": {
 "quote": [
 1.23,
-4.01
+4.0
 ],
-"anbieter": 19,
-"stand": "2026-12-27T03:57+01:00",
+"anbieter": 20,
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "nba-c5c7e9950338": {
 "id": "nba-c5c7e9950338",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-28T00:10+01:00",
 "p": [
-0.81956,
-0.18044
+0.81911,
+0.18089
 ],
 "modell": null,
 "markt": [
-0.81956,
-0.18044
+0.81911,
+0.18089
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge."
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 20 Anbietern, ohne deren Marge."
 ],
 "lam": null,
 "teams": null,
@@ -5703,119 +5703,151 @@
 1.17,
 4.79
 ],
-"anbieter": 19,
-"stand": "2026-12-27T03:57+01:00",
+"anbieter": 20,
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "nba-5629844b64f5": {
 "id": "nba-5629844b64f5",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-28T00:10+01:00",
 "p": [
-0.73593,
-0.26407
+0.73391,
+0.26609
 ],
 "modell": null,
 "markt": [
-0.73593,
-0.26407
+0.73391,
+0.26609
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge."
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 20 Anbietern, ohne deren Marge."
 ],
 "lam": null,
 "teams": null,
 "quoten": {
 "quote": [
-1.3,
-3.38
+1.31,
+3.37
 ],
-"anbieter": 19,
-"stand": "2026-12-27T03:57+01:00",
+"anbieter": 20,
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "nba-c9278850beae": {
 "id": "nba-c9278850beae",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-28T00:10+01:00",
 "p": [
-0.4329,
-0.5671
+0.43303,
+0.56697
 ],
 "modell": null,
 "markt": [
-0.4329,
-0.5671
+0.43303,
+0.56697
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge."
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 20 Anbietern, ohne deren Marge."
 ],
 "lam": null,
 "teams": null,
 "quoten": {
 "quote": [
 2.17,
-1.66
+1.67
 ],
-"anbieter": 19,
-"stand": "2026-12-27T03:57+01:00",
+"anbieter": 20,
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "nba-f6dae664b09d": {
 "id": "nba-f6dae664b09d",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-28T01:10+01:00",
 "p": [
-0.6817,
-0.3183
+0.68385,
+0.31615
 ],
 "modell": null,
 "markt": [
-0.6817,
-0.3183
+0.68385,
+0.31615
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge."
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 20 Anbietern, ohne deren Marge."
 ],
 "lam": null,
 "teams": null,
 "quoten": {
 "quote": [
 1.4,
-2.88
+2.89
 ],
-"anbieter": 17,
-"stand": "2026-12-27T03:57+01:00",
+"anbieter": 20,
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "nba-0c4be7559b2a": {
 "id": "nba-0c4be7559b2a",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-28T02:40+01:00",
 "p": [
-0.44821,
-0.55179
+0.45124,
+0.54876
 ],
 "modell": null,
 "markt": [
-0.44821,
-0.55179
+0.45124,
+0.54876
+],
+"stufe": "mittel",
+"stufe_gruende": [
+"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 20 Anbietern, ohne deren Marge."
+],
+"lam": null,
+"teams": null,
+"quoten": {
+"quote": [
+2.09,
+1.71
+],
+"anbieter": 20,
+"stand": "2026-12-27T04:24+01:00",
+"quelle": "The Odds API"
+}
+},
+"nba-63b6ce78d173": {
+"id": "nba-63b6ce78d173",
+"zeit": "2026-12-27T04:25+01:00",
+"anstoss": "2026-12-28T03:10+01:00",
+"p": [
+0.55482,
+0.44518
+],
+"modell": null,
+"markt": [
+0.55482,
+0.44518
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -5828,129 +5860,97 @@
 "teams": null,
 "quoten": {
 "quote": [
-2.09,
-1.71
+1.71,
+2.09
 ],
 "anbieter": 18,
-"stand": "2026-12-27T03:57+01:00",
-"quelle": "The Odds API"
-}
-},
-"nba-63b6ce78d173": {
-"id": "nba-63b6ce78d173",
-"zeit": "2026-12-27T03:58+01:00",
-"anstoss": "2026-12-28T03:10+01:00",
-"p": [
-0.56156,
-0.43844
-],
-"modell": null,
-"markt": [
-0.56156,
-0.43844
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 13 Anbietern, ohne deren Marge."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-1.69,
-2.11
-],
-"anbieter": 13,
-"stand": "2026-12-27T03:57+01:00",
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "nba-c15b99332759": {
 "id": "nba-c15b99332759",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-28T01:10+01:00",
 "p": [
-0.58699,
-0.41301
+0.58749,
+0.41251
 ],
 "modell": null,
 "markt": [
-0.58699,
-0.41301
+0.58749,
+0.41251
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 13 Anbietern, ohne deren Marge."
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge."
 ],
 "lam": null,
 "teams": null,
 "quoten": {
 "quote": [
-1.6,
-2.26
+1.61,
+2.27
 ],
-"anbieter": 13,
-"stand": "2026-12-27T03:57+01:00",
+"anbieter": 19,
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "nba-169054107e05": {
 "id": "nba-169054107e05",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-28T02:10+01:00",
 "p": [
-0.77532,
-0.22468
+0.77676,
+0.22324
 ],
 "modell": null,
 "markt": [
-0.77532,
-0.22468
+0.77676,
+0.22324
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 14 Anbietern, ohne deren Marge."
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 20 Anbietern, ohne deren Marge."
 ],
 "lam": null,
 "teams": null,
 "quoten": {
 "quote": [
 1.23,
-3.93
+3.98
 ],
-"anbieter": 14,
-"stand": "2026-12-27T03:57+01:00",
+"anbieter": 20,
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "nba-905903cb978f": {
 "id": "nba-905903cb978f",
-"zeit": "2026-12-27T03:58+01:00",
+"zeit": "2026-12-27T04:25+01:00",
 "anstoss": "2026-12-28T03:10+01:00",
 "p": [
-0.23191,
-0.76809
+0.2324,
+0.7676
 ],
 "modell": null,
 "markt": [
-0.23191,
-0.76809
+0.2324,
+0.7676
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 13 Anbietern, ohne deren Marge."
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge."
 ],
 "lam": null,
 "teams": null,
@@ -5959,8 +5959,8 @@
 3.74,
 1.25
 ],
-"anbieter": 13,
-"stand": "2026-12-27T03:57+01:00",
+"anbieter": 18,
+"stand": "2026-12-27T04:24+01:00",
 "quelle": "The Odds API"
 }
 }
@@ -6035,13 +6035,13 @@
 "fehler": null,
 "statistik": null,
 "credits": {
-"rest": 465,
-"stand": "2026-12-27T02:58+00:00"
+"rest": 460,
+"stand": "2026-12-27T03:25+00:00"
 },
 "spaeter": null
 },
 "ufc": {
-"letzte": "2026-12-27T03:58+01:00",
+"letzte": "2026-12-27T04:25+01:00",
 "abruf": "2026-12-27T02:10+01:00",
 "termine": [
 {
@@ -7808,7 +7808,7 @@ false
 ]
 },
 "f1": {
-"letzte": "2026-12-27T03:58+01:00",
+"letzte": "2026-12-27T04:25+01:00",
 "abruf": "2026-12-27T01:00+01:00",
 "termine": [],
 "letzter": {},
@@ -7938,7 +7938,7 @@ false
 }
 },
 "elc": {
-"letzte": "2026-12-27T03:58+01:00",
+"letzte": "2026-12-27T04:25+01:00",
 "abruf": "2026-12-27T02:39+01:00",
 "termine": [
 {
@@ -10180,7 +10180,7 @@ false
 },
 "auswertung": [],
 "fehler": null,
-"statistik": "2026-12-27T03:58+01:00",
+"statistik": "2026-12-27T04:25+01:00",
 "spaeter": null,
 "credits": {
 "rest": 473,
@@ -10188,7 +10188,7 @@ false
 }
 },
 "laliga2": {
-"letzte": "2026-12-27T03:58+01:00",
+"letzte": "2026-12-27T04:25+01:00",
 "abruf": "2026-12-27T02:39+01:00",
 "termine": [
 {
@@ -11221,7 +11221,7 @@ false
 },
 "auswertung": [],
 "fehler": null,
-"statistik": "2026-12-27T03:58+01:00",
+"statistik": "2026-12-27T04:25+01:00",
 "spaeter": null,
 "credits": {
 "rest": 472,
