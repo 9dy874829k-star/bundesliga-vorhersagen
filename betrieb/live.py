@@ -16,6 +16,7 @@ NACHSPIEL = 75        # so lange danach wird noch auf das Ende gewartet
 TAEGLICH = 6          # Credits je Tag für die Quoten der weiteren Ligen
 MINDEST, HOECHST = 5, 60
 VORRANG, VORRANG_MINDEST, VORRANG_ANTEIL = ("epl",), 3, .7      # Wunsch: Premier League öfter, höchstens 70 % der freien Abrufe
+UEBLICH = 420         # Spielminuten der übrigen Ligen an einem gewöhnlichen Tag
 VORAUS = 70           # Minuten, GitHub startet geplante Läufe oft nur alle 30 bis 65 Minuten
 SCHLUSS = 320         # Minuten, danach übernimmt der nächste geplante Lauf
 
@@ -51,12 +52,7 @@ def bedarf(spielplan, jetzt):
         t = zeit(s["anstoss"])
         if t > jetzt and (t.astimezone(UTC).year, t.astimezone(UTC).month) == (jetzt.year, jetzt.month):
             termine.setdefault((s["liga"], t.astimezone(BERLIN).date()), set()).add(t.astimezone(BERLIN))
-    return RESERVE + tage * TAEGLICH + sum(len(v) + max(v).hour - 9 for v in termine.values()) + 2 * tage
-
-
-def tagesbudget(rest, bedarf, heute, jetzt):
-    tage = calendar.monthrange(jetzt.year, jetzt.month)[1] - jetzt.day + 1
-    return (rest + heute - bedarf) / tage - heute
+    return min(RESERVE, 3 * tage) + tage * TAEGLICH + sum(len(v) + max(v).hour - 9 for v in termine.values()) + 2 * tage
 
 
 def minuten(termine, spiele, jetzt, ligen=LAENGE, tage=1):
@@ -78,18 +74,19 @@ def takt(minuten, budget, mindest=MINDEST):
     return n if n <= HOECHST else None
 
 
-def takte(termine, spiele, jetzt, rest, bedarf, heute_sonst):
-    """Die Premier League bekommt ihren Takt aus allen bis Monatsende freien Abrufen, die anderen Ligen teilen sich das Übrige je Tag."""
+def takte(termine, spiele, jetzt, rest, bedarf):
+    """Beide Takte gelten gleichmäßig bis Monatsende. Die Premier League kommt zuerst, die anderen Ligen teilen sich das Übrige."""
     tage = calendar.monthrange(jetzt.year, jetzt.month)[1] - jetzt.day + 1; m = minuten(termine, spiele, jetzt, VORRANG, tage)
     v = takt(m, VORRANG_ANTEIL * (rest - bedarf), VORRANG_MINDEST)
-    return {"epl": v, "sonst": takt(minuten(termine, spiele, jetzt, [l for l in LAENGE if l not in VORRANG]), tagesbudget(rest, bedarf + (m / v if v else 0), heute_sonst, jetzt))}
+    heute = minuten(termine, spiele, jetzt, [l for l in LAENGE if l not in VORRANG])      # spätere Tage sind noch nicht alle bekannt
+    return {"epl": v, "sonst": takt(heute + UEBLICH * (tage - 1), rest - bedarf - (m / v if v else 0))}
 
 
 # ---------- Ablauf ----------
 
 def schritt(z, termine, quelle, jetzt, nur=None):
-    tag = jetzt.astimezone(UTC).date().isoformat(); neu_tag = z.get("tag") != tag
-    z = {**z, "tag": tag, "verbraucht": z.get("verbraucht", 0) if z.get("tag") == tag else 0, "vorrang": 0 if neu_tag else z.get("vorrang", 0), "stand": jetzt.isoformat(timespec="seconds"), "fehler": None,
+    tag = jetzt.astimezone(UTC).date().isoformat()
+    z = {**z, "tag": tag, "verbraucht": z.get("verbraucht", 0) if z.get("tag") == tag else 0, "stand": jetzt.isoformat(timespec="seconds"), "fehler": None,
          "spiele": {k: v for k, v in z.get("spiele", {}).items() if jetzt - zeit(v["stand"].replace("Z", "+00:00")) < dt.timedelta(hours=18)}, "weg": list(z.get("weg", [])), "aus": [i for i in z.get("aus", []) if any(t["id"] == i for t in termine)]}
     alt = {t["id"] for t in termine if jetzt - zeit(t["anstoss"]) > dt.timedelta(minutes=90)}
     for liga, ids in laufend(termine, z["spiele"], jetzt, z["aus"]).items():
@@ -100,7 +97,7 @@ def schritt(z, termine, quelle, jetzt, nur=None):
             roh, rest = quelle.spielstaende(liga, 1 if nachfrage else None)
         except QuellenFehler as f:
             z["fehler"] = str(f); continue
-        neu = lies(liga, roh); n = 2 if nachfrage else 1; z["verbraucht"] += n; z["vorrang"] += n if liga in VORRANG else 0
+        neu = lies(liga, roh); z["verbraucht"] += 2 if nachfrage else 1
         if rest is not None: z["rest"] = rest
         fehlt = [i for i in ids if i not in neu and (i in z["spiele"] or i in alt)]
         if nachfrage: z["aus"] += [i for i in fehlt if i in z["weg"]]      # auch die Nachfrage kennt es nicht: nicht weiter bezahlen
@@ -159,8 +156,8 @@ def main():
             if kommt is None or kommt - jetzt > dt.timedelta(minutes=VORAUS):
                 print(f"Kein Spiel in den nächsten {VORAUS} Minuten"); break
             time.sleep((kommt - jetzt).total_seconds() + 60); continue
-        dran = laufend(termine, z.get("spiele", {}), jetzt, z.get("aus", ())); heute = z.get("tag") == jetzt.date().isoformat()
-        t = takte(termine, z.get("spiele", {}), jetzt, restcredits(z, jetzt), bedarf(plan, jetzt), z.get("verbraucht", 0) - z.get("vorrang", 0) if heute else 0)
+        dran = laufend(termine, z.get("spiele", {}), jetzt, z.get("aus", ()))
+        t = takte(termine, z.get("spiele", {}), jetzt, restcredits(z, jetzt), bedarf(plan, jetzt))
         abstand = {l: a for l in dran if (a := t["epl" if l in VORRANG else "sonst"])}
         kopf = {"pause": not abstand, "takt": t["sonst"], "takt_epl": t["epl"]}
         if not abstand:

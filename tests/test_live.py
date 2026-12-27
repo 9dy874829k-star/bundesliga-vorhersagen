@@ -34,12 +34,6 @@ def test_takt_verteilt_das_tagesbudget_auf_die_spielminuten():
     assert live.takt(600, 0) is None and live.takt(600, -3) is None and live.takt(600, 5) is None      # seltener als stündlich lohnt nicht
 
 
-def test_tagesbudget_schont_die_vorhersagen():
-    assert live.tagesbudget(rest=450, bedarf=100, heute=0, jetzt=J) == 70          # 350 auf 5 Tage
-    assert live.tagesbudget(rest=420, bedarf=100, heute=30, jetzt=J) == 40         # 30 davon heute schon genutzt
-    assert live.tagesbudget(rest=80, bedarf=100, heute=0, jetzt=J) < 0
-
-
 def test_minuten_zaehlen_gleichzeitige_spiele_einer_liga_nur_einmal():
     t = [{"id": "nfl-1", "anstoss": J.isoformat()}, {"id": "nfl-2", "anstoss": J.isoformat()}, {"id": "nba-3", "anstoss": (J + dt.timedelta(hours=3)).isoformat()}]
     assert live.minuten(t, {}, J) == live.LAENGE["nfl"] + 60      # NBA nur bis Mitternacht UTC
@@ -75,7 +69,7 @@ def test_verbrauch_beginnt_am_neuen_tag_bei_null_und_alte_spiele_fallen_weg():
 def test_bedarf_rechnet_bis_monatsende():
     plan = [{"liga": "bl1", "anstoss": "2027-01-09T15:30:00+01:00", "beendet": False}]
     dez, jan = live.bedarf(plan, J), live.bedarf(plan, dt.datetime(2027, 1, 1, tzinfo=U))
-    assert 40 < dez < 100 and jan > 200
+    assert 20 < dez < 60 and jan > 200      # was am Monatsende übrig bleibt, verfällt
 
 
 def test_nie_gesehenes_altes_spiel_wird_einmal_nachgefragt_und_dann_aufgegeben():
@@ -92,14 +86,13 @@ def test_gerade_begonnenes_spiel_ohne_stand_kostet_keine_nachfrage():
 
 def test_premier_league_hat_vorrang_und_der_rest_teilt_sich_das_uebrige():
     epl = [{"id": f"epl-{i}", "anstoss": (J + dt.timedelta(days=i)).isoformat()} for i in range(3)]; nfl = [{"id": "nfl-1", "anstoss": J.isoformat()}]
-    t = live.takte(epl + nfl, {}, J, rest=388, bedarf=80, heute_sonst=0)
-    assert t["epl"] == live.VORRANG_MINDEST and t["epl"] < t["sonst"]          # 360 Spielminuten bis Monatsende
-    knapp = live.takte(epl + nfl, {}, J, rest=130, bedarf=80, heute_sonst=0)
-    assert knapp == {"epl": 11, "sonst": 58}
-    assert live.takte(epl + nfl, {}, J, rest=80, bedarf=100, heute_sonst=0) == {"epl": None, "sonst": None}
+    # 360 Minuten Premier League zu 3 Minuten = 120 Abrufe. 188 übrige für 200 Minuten heute und vier übliche Tage.
+    assert live.takte(epl + nfl, {}, J, rest=388, bedarf=80) == {"epl": 3, "sonst": 10}
+    assert live.takte(epl + nfl, {}, J, rest=130, bedarf=80) == {"epl": 11, "sonst": None}
+    assert live.takte(epl + nfl, {}, J, rest=80, bedarf=100) == {"epl": None, "sonst": None}
 
 
 def test_schritt_fragt_nur_die_faelligen_ligen_ab():
     t = [{"id": "nba-" + "a" * 12, "anstoss": vor(30)}, {"id": "epl-" + "a" * 12, "anstoss": vor(30)}]; q = Q(([roh("a", "H", "G", (0, 1))], 440))
     z = live.schritt({}, t, q, J, {"epl"})
-    assert q.abrufe == [("epl", None)] and z["verbraucht"] == 1 and z["vorrang"] == 1
+    assert q.abrufe == [("epl", None)] and z["verbraucht"] == 1
