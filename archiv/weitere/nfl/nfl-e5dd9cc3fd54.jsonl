@@ -5,3 +5,4 @@
 {"id": "nfl-e5dd9cc3fd54", "zeit": "2026-12-27T03:58+01:00", "anstoss": "2027-01-03T19:00+01:00", "p": [0.52793, 0.47207], "modell": [0.53653, 0.46347], "markt": [0.52793, 0.47207], "stufe": "hoch"}
 {"id": "nfl-e5dd9cc3fd54", "zeit": "2026-12-27T04:25+01:00", "anstoss": "2027-01-03T19:00+01:00", "p": [0.52793, 0.47207], "modell": [0.53653, 0.46347], "markt": [0.52793, 0.47207], "stufe": "hoch"}
 {"id": "nfl-e5dd9cc3fd54", "zeit": "2026-12-27T17:53+01:00", "anstoss": "2027-01-03T19:00+01:00", "p": [0.52793, 0.47207], "modell": [0.53468, 0.46532], "markt": [0.52793, 0.47207], "stufe": "hoch"}
+{"id": "nfl-e5dd9cc3fd54", "zeit": "2026-12-28T18:14+01:00", "anstoss": "2027-01-03T19:00+01:00", "p": [0.39835, 0.60165], "modell": [0.48351, 0.51649], "markt": [0.39835, 0.60165], "stufe": "mittel", "anlass": {"ereignisse": ["Falcons hat das letzte Spiel verloren", "Saints hat das letzte Spiel gewonnen"], "meldungen": []}}

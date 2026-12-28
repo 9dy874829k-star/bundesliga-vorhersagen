@@ -2,3 +2,4 @@
 {"id": "nfl-be268ce293cf", "zeit": "2026-12-27T03:58+01:00", "anstoss": "2027-01-01T02:15+01:00", "p": [0.74871, 0.25129], "modell": [0.65099, 0.34901], "markt": [0.74871, 0.25129], "stufe": "mittel"}
 {"id": "nfl-be268ce293cf", "zeit": "2026-12-27T04:25+01:00", "anstoss": "2027-01-01T02:15+01:00", "p": [0.74871, 0.25129], "modell": [0.65099, 0.34901], "markt": [0.74871, 0.25129], "stufe": "mittel"}
 {"id": "nfl-be268ce293cf", "zeit": "2026-12-27T17:53+01:00", "anstoss": "2027-01-01T02:15+01:00", "p": [0.74763, 0.25237], "modell": [0.67106, 0.32894], "markt": [0.74763, 0.25237], "stufe": "mittel", "anlass": {"ereignisse": ["Bengals hat das letzte Spiel gewonnen"], "meldungen": []}}
+{"id": "nfl-be268ce293cf", "zeit": "2026-12-28T18:14+01:00", "anstoss": "2027-01-01T02:15+01:00", "p": [0.77306, 0.22694], "modell": [0.67317, 0.32683], "markt": [0.77306, 0.22694], "stufe": "mittel", "anlass": {"ereignisse": ["Ravens hat das letzte Spiel gewonnen"], "meldungen": []}}

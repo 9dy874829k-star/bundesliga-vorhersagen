@@ -2,3 +2,4 @@
 {"id": "nfl-bfe51fa0034c", "zeit": "2026-12-27T02:09+01:00", "anstoss": "2027-01-03T19:00+01:00", "p": [0.35678, 0.64322], "modell": [0.34651, 0.65349], "markt": [0.35678, 0.64322], "stufe": "hoch"}
 {"id": "nfl-bfe51fa0034c", "zeit": "2026-12-27T02:10+01:00", "anstoss": "2027-01-03T19:00+01:00", "p": [0.35678, 0.64322], "modell": [0.34651, 0.65349], "markt": [0.35678, 0.64322], "stufe": "hoch"}
 {"id": "nfl-bfe51fa0034c", "zeit": "2026-12-27T17:53+01:00", "anstoss": "2027-01-03T19:00+01:00", "p": [0.38962, 0.61038], "modell": [0.36604, 0.63396], "markt": [0.38962, 0.61038], "stufe": "hoch", "anlass": {"ereignisse": ["Vikings hat das letzte Spiel verloren"], "meldungen": []}}
+{"id": "nfl-bfe51fa0034c", "zeit": "2026-12-28T18:14+01:00", "anstoss": "2027-01-03T19:00+01:00", "p": [0.34121, 0.65879], "modell": [0.43168, 0.56832], "markt": [0.34121, 0.65879], "stufe": "mittel", "anlass": {"ereignisse": ["Jets hat das letzte Spiel gewonnen"], "meldungen": []}}

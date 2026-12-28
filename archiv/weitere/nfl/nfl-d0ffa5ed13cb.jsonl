@@ -5,3 +5,4 @@
 {"id": "nfl-d0ffa5ed13cb", "zeit": "2026-12-27T03:58+01:00", "anstoss": "2027-01-03T19:00+01:00", "p": [0.44515, 0.55485], "modell": [0.34652, 0.65348], "markt": [0.44515, 0.55485], "stufe": "mittel"}
 {"id": "nfl-d0ffa5ed13cb", "zeit": "2026-12-27T04:25+01:00", "anstoss": "2027-01-03T19:00+01:00", "p": [0.44515, 0.55485], "modell": [0.34652, 0.65348], "markt": [0.44515, 0.55485], "stufe": "mittel"}
 {"id": "nfl-d0ffa5ed13cb", "zeit": "2026-12-27T17:53+01:00", "anstoss": "2027-01-03T19:00+01:00", "p": [0.44489, 0.55511], "modell": [0.34238, 0.65762], "markt": [0.44489, 0.55511], "stufe": "niedrig"}
+{"id": "nfl-d0ffa5ed13cb", "zeit": "2026-12-28T18:14+01:00", "anstoss": "2027-01-03T19:00+01:00", "p": [0.46871, 0.53129], "modell": [0.35938, 0.64062], "markt": [0.46871, 0.53129], "stufe": "niedrig", "anlass": {"ereignisse": ["Titans hat das letzte Spiel verloren", "Steelers hat das letzte Spiel verloren"], "meldungen": []}}
