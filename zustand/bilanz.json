@@ -211,46 +211,6 @@
 "tipp": 0,
 "p": 0.72442
 },
-"nba-0bc6f06ce733": {
-"id": "nba-0bc6f06ce733",
-"liga": "nba",
-"heim": "Knicks",
-"gast": "Nets",
-"anstoss": "2026-12-28T00:10+01:00",
-"zeit": "2026-12-27T19:59+01:00",
-"tipp": 0,
-"p": 0.79287
-},
-"nba-6096ed1bf262": {
-"id": "nba-6096ed1bf262",
-"liga": "nba",
-"heim": "Heat",
-"gast": "Hornets",
-"anstoss": "2026-12-28T00:10+01:00",
-"zeit": "2026-12-27T19:59+01:00",
-"tipp": 0,
-"p": 0.79079
-},
-"nba-c5c7e9950338": {
-"id": "nba-c5c7e9950338",
-"liga": "nba",
-"heim": "Cavaliers",
-"gast": "Wizards",
-"anstoss": "2026-12-28T00:10+01:00",
-"zeit": "2026-12-27T19:59+01:00",
-"tipp": 0,
-"p": 0.775
-},
-"nba-5629844b64f5": {
-"id": "nba-5629844b64f5",
-"liga": "nba",
-"heim": "Magic",
-"gast": "Bucks",
-"anstoss": "2026-12-28T00:10+01:00",
-"zeit": "2026-12-27T19:59+01:00",
-"tipp": 0,
-"p": 0.74394
-},
 "nba-169054107e05": {
 "id": "nba-169054107e05",
 "liga": "nba",
@@ -403,9 +363,73 @@
 102,
 119
 ]
+},
+{
+"id": "nba-0bc6f06ce733",
+"liga": "nba",
+"heim": "Knicks",
+"gast": "Nets",
+"anstoss": "2026-12-28T00:10+01:00",
+"zeit": "2026-12-27T19:59+01:00",
+"tipp": 0,
+"p": 0.79287,
+"y": 0,
+"richtig": true,
+"stand": [
+115,
+106
+]
+},
+{
+"id": "nba-6096ed1bf262",
+"liga": "nba",
+"heim": "Heat",
+"gast": "Hornets",
+"anstoss": "2026-12-28T00:10+01:00",
+"zeit": "2026-12-27T19:59+01:00",
+"tipp": 0,
+"p": 0.79079,
+"y": 1,
+"richtig": false,
+"stand": [
+123,
+129
+]
+},
+{
+"id": "nba-c5c7e9950338",
+"liga": "nba",
+"heim": "Cavaliers",
+"gast": "Wizards",
+"anstoss": "2026-12-28T00:10+01:00",
+"zeit": "2026-12-27T19:59+01:00",
+"tipp": 0,
+"p": 0.775,
+"y": 0,
+"richtig": true,
+"stand": [
+123,
+104
+]
+},
+{
+"id": "nba-5629844b64f5",
+"liga": "nba",
+"heim": "Magic",
+"gast": "Bucks",
+"anstoss": "2026-12-28T00:10+01:00",
+"zeit": "2026-12-27T19:59+01:00",
+"tipp": 0,
+"p": 0.74394,
+"y": 0,
+"richtig": true,
+"stand": [
+113,
+92
+]
 }
 ],
 "ohne": [],
 "abrufe": {},
-"geprueft": "2026-12-28T01:36+01:00"
+"geprueft": "2026-12-28T02:42+01:00"
 }
