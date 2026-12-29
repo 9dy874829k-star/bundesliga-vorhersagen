@@ -3,3 +3,4 @@
 {"id": "nfl-c96a3e9e4056", "zeit": "2026-12-27T02:10+01:00", "anstoss": "2027-01-02T22:30+01:00", "p": [0.79872, 0.20128], "modell": [0.80256, 0.19744], "markt": [0.79872, 0.20128], "stufe": "hoch"}
 {"id": "nfl-c96a3e9e4056", "zeit": "2026-12-27T17:53+01:00", "anstoss": "2027-01-02T22:30+01:00", "p": [0.775, 0.225], "modell": [0.78349, 0.21651], "markt": [0.775, 0.225], "stufe": "hoch", "anlass": {"ereignisse": ["Commanders hat das letzte Spiel gewonnen"], "meldungen": []}}
 {"id": "nfl-c96a3e9e4056", "zeit": "2026-12-28T18:14+01:00", "anstoss": "2027-01-02T22:30+01:00", "p": [0.75364, 0.24636], "modell": [0.78691, 0.21309], "markt": [0.75364, 0.24636], "stufe": "hoch", "anlass": {"ereignisse": ["Jaguars hat das letzte Spiel gewonnen"], "meldungen": []}}
+{"id": "nfl-c96a3e9e4056", "zeit": "2026-12-29T17:49+01:00", "anstoss": "2027-01-02T22:30+01:00", "p": [0.72494, 0.27506], "modell": [0.78666, 0.21334], "markt": [0.72494, 0.27506], "stufe": "mittel"}

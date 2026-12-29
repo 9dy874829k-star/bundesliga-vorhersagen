@@ -6,3 +6,4 @@
 {"id": "nfl-08abdb683fcb", "zeit": "2026-12-27T04:25+01:00", "anstoss": "2027-01-03T22:05+01:00", "p": [0.39363, 0.60637], "modell": [0.46603, 0.53397], "markt": [0.39363, 0.60637], "stufe": "mittel"}
 {"id": "nfl-08abdb683fcb", "zeit": "2026-12-27T17:53+01:00", "anstoss": "2027-01-03T22:05+01:00", "p": [0.38729, 0.61271], "modell": [0.46501, 0.53499], "markt": [0.38729, 0.61271], "stufe": "mittel"}
 {"id": "nfl-08abdb683fcb", "zeit": "2026-12-28T18:14+01:00", "anstoss": "2027-01-03T22:05+01:00", "p": [0.29529, 0.70471], "modell": [0.43349, 0.56651], "markt": [0.29529, 0.70471], "stufe": "niedrig", "anlass": {"ereignisse": ["Cardinals hat das letzte Spiel verloren", "Raiders hat das letzte Spiel gewonnen"], "meldungen": []}}
+{"id": "nfl-08abdb683fcb", "zeit": "2026-12-29T17:49+01:00", "anstoss": "2027-01-03T22:05+01:00", "p": [0.29897, 0.70103], "modell": [0.43351, 0.56649], "markt": [0.29897, 0.70103], "stufe": "niedrig"}

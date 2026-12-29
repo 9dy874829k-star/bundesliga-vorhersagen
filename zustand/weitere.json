@@ -3988,15 +3988,9 @@
 "spaeter": "2027-01-19T18:45+01:00"
 },
 "nfl": {
-"letzte": "2026-12-28T18:14+01:00",
-"abruf": "2026-12-28T18:14+01:00",
+"letzte": "2026-12-29T17:49+01:00",
+"abruf": "2026-12-29T17:49+01:00",
 "termine": [
-{
-"id": "nfl-ca92c191ebf7",
-"anstoss": "2026-12-29T02:15+01:00",
-"heim": "Detroit Lions",
-"gast": "New York Giants"
-},
 {
 "id": "nfl-be268ce293cf",
 "anstoss": "2027-01-01T02:15+01:00",
@@ -4095,98 +4089,28 @@
 }
 ],
 "letzter": {
-"nfl-ca92c191ebf7": {
-"id": "nfl-ca92c191ebf7",
-"zeit": "2026-12-28T18:14+01:00",
-"anstoss": "2026-12-29T02:15+01:00",
+"nfl-c96a3e9e4056": {
+"id": "nfl-c96a3e9e4056",
+"zeit": "2026-12-29T17:49+01:00",
+"anstoss": "2027-01-02T22:30+01:00",
 "p": [
-0.74217,
-0.25783
+0.72494,
+0.27506
 ],
 "modell": [
-0.72702,
-0.27298
+0.78666,
+0.21334
 ],
 "markt": [
-0.74217,
-0.25783
+0.72494,
+0.27506
 ],
-"stufe": "hoch",
+"stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen nah beieinander."
+"Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
-"Lions: 11 Siege, 3 Niederlagen in dieser Saison, im Schnitt +5,9 Punkte pro Spiel.",
-"Giants: 8 Siege, 5 Niederlagen, 1 Unentschieden in dieser Saison, im Schnitt -1,0 Punkte pro Spiel."
-],
-"lam": null,
-"teams": [
-{
-"spiele": 14,
-"bilanz": [
-11,
-3,
-0
-],
-"abstand": 5.9,
-"form": [
-"S",
-"N",
-"S",
-"S",
-"S"
-]
-},
-{
-"spiele": 14,
-"bilanz": [
-8,
-5,
-1
-],
-"abstand": -1.0,
-"form": [
-"S",
-"S",
-"N",
-"N",
-"S"
-]
-}
-],
-"quoten": {
-"quote": [
-1.3,
-3.54
-],
-"anbieter": 19,
-"stand": "2026-12-28T18:12+01:00",
-"quelle": "The Odds API"
-}
-},
-"nfl-c96a3e9e4056": {
-"id": "nfl-c96a3e9e4056",
-"zeit": "2026-12-28T18:14+01:00",
-"anstoss": "2027-01-02T22:30+01:00",
-"p": [
-0.75364,
-0.24636
-],
-"modell": [
-0.78691,
-0.21309
-],
-"markt": [
-0.75364,
-0.24636
-],
-"stufe": "hoch",
-"stufe_gruende": [
-"Eigenes Modell und Markt liegen nah beieinander."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 15 Anbietern, ohne deren Marge.",
 "Jaguars: 11 Siege, 4 Niederlagen in dieser Saison, im Schnitt +9,9 Punkte pro Spiel.",
 "Commanders: 7 Siege, 7 Niederlagen, 1 Unentschieden in dieser Saison, im Schnitt -0,9 Punkte pro Spiel."
 ],
@@ -4227,42 +4151,36 @@
 ],
 "quoten": {
 "quote": [
-1.28,
-3.62
+1.32,
+3.35
 ],
-"anbieter": 15,
-"stand": "2026-12-28T18:12+01:00",
+"anbieter": 19,
+"stand": "2026-12-29T17:46+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Jaguars hat das letzte Spiel gewonnen"
-],
-"meldungen": []
 }
 },
 "nfl-67d842cb7330": {
 "id": "nfl-67d842cb7330",
-"zeit": "2026-12-28T18:14+01:00",
+"zeit": "2026-12-29T17:49+01:00",
 "anstoss": "2027-01-03T02:00+01:00",
 "p": [
-0.2479,
-0.7521
+0.25129,
+0.74871
 ],
 "modell": [
-0.28241,
-0.71759
+0.28255,
+0.71745
 ],
 "markt": [
-0.2479,
-0.7521
+0.25129,
+0.74871
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Chargers: 3 Siege, 12 Niederlagen in dieser Saison, im Schnitt -7,7 Punkte pro Spiel.",
 "Chiefs: 10 Siege, 5 Niederlagen in dieser Saison, im Schnitt +7,3 Punkte pro Spiel."
 ],
@@ -4303,43 +4221,36 @@
 ],
 "quoten": {
 "quote": [
-3.63,
-1.28
+3.56,
+1.29
 ],
-"anbieter": 18,
-"stand": "2026-12-28T18:12+01:00",
+"anbieter": 19,
+"stand": "2026-12-29T17:46+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Chargers hat das letzte Spiel gewonnen",
-"Chiefs hat das letzte Spiel gewonnen"
-],
-"meldungen": []
 }
 },
 "nfl-419106b9bcc9": {
 "id": "nfl-419106b9bcc9",
-"zeit": "2026-12-28T18:14+01:00",
+"zeit": "2026-12-29T17:49+01:00",
 "anstoss": "2027-01-03T19:00+01:00",
 "p": [
-0.3517,
-0.6483
+0.35311,
+0.64689
 ],
 "modell": [
-0.433,
-0.567
+0.43288,
+0.56712
 ],
 "markt": [
-0.3517,
-0.6483
+0.35311,
+0.64689
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 8 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Buccaneers: 6 Siege, 9 Niederlagen in dieser Saison, im Schnitt +0,7 Punkte pro Spiel.",
 "Rams: 8 Siege, 7 Niederlagen in dieser Saison, im Schnitt +3,5 Punkte pro Spiel."
 ],
@@ -4380,42 +4291,36 @@
 ],
 "quoten": {
 "quote": [
-2.65,
+2.64,
 1.48
 ],
-"anbieter": 18,
-"stand": "2026-12-28T18:12+01:00",
+"anbieter": 19,
+"stand": "2026-12-29T17:46+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Buccaneers hat das letzte Spiel gewonnen"
-],
-"meldungen": []
 }
 },
 "nfl-b009f04b4f61": {
 "id": "nfl-b009f04b4f61",
-"zeit": "2026-12-28T18:14+01:00",
+"zeit": "2026-12-29T17:49+01:00",
 "anstoss": "2027-01-03T19:00+01:00",
 "p": [
-0.38539,
-0.61461
+0.38073,
+0.61927
 ],
 "modell": [
-0.38605,
-0.61395
+0.38593,
+0.61407
 ],
 "markt": [
-0.38539,
-0.61461
+0.38073,
+0.61927
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Panthers: 9 Siege, 6 Niederlagen in dieser Saison, im Schnitt +2,8 Punkte pro Spiel.",
 "Seahawks: 10 Siege, 5 Niederlagen in dieser Saison, im Schnitt +7,6 Punkte pro Spiel."
 ],
@@ -4456,42 +4361,36 @@
 ],
 "quoten": {
 "quote": [
-2.43,
-1.56
+2.47,
+1.54
 ],
-"anbieter": 18,
-"stand": "2026-12-28T18:12+01:00",
+"anbieter": 19,
+"stand": "2026-12-29T17:46+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Panthers hat das letzte Spiel gewonnen"
-],
-"meldungen": []
 }
 },
 "nfl-bfe51fa0034c": {
 "id": "nfl-bfe51fa0034c",
-"zeit": "2026-12-28T18:14+01:00",
+"zeit": "2026-12-29T17:49+01:00",
 "anstoss": "2027-01-03T19:00+01:00",
 "p": [
-0.34121,
-0.65879
+0.33374,
+0.66626
 ],
 "modell": [
-0.43168,
-0.56832
+0.43182,
+0.56818
 ],
 "markt": [
-0.34121,
-0.65879
+0.33374,
+0.66626
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 9 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 10 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Jets: 6 Siege, 9 Niederlagen in dieser Saison, im Schnitt +0,5 Punkte pro Spiel.",
 "Vikings: 10 Siege, 5 Niederlagen in dieser Saison, im Schnitt +2,9 Punkte pro Spiel."
 ],
@@ -4532,44 +4431,38 @@
 ],
 "quoten": {
 "quote": [
-2.7,
-1.46
+2.78,
+1.44
 ],
-"anbieter": 18,
-"stand": "2026-12-28T18:12+01:00",
+"anbieter": 19,
+"stand": "2026-12-29T17:46+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Jets hat das letzte Spiel gewonnen"
-],
-"meldungen": []
 }
 },
 "nfl-c8945d476449": {
 "id": "nfl-c8945d476449",
-"zeit": "2026-12-28T18:14+01:00",
+"zeit": "2026-12-29T17:49+01:00",
 "anstoss": "2027-01-03T19:00+01:00",
 "p": [
-0.55952,
-0.44048
+0.60503,
+0.39497
 ],
 "modell": [
-0.55284,
-0.44716
+0.55147,
+0.44853
 ],
 "markt": [
-0.55952,
-0.44048
+0.60503,
+0.39497
 ],
-"stufe": "hoch",
+"stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen nah beieinander."
+"Eigenes Modell und Markt liegen bis zu 5 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 13 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge.",
 "Cowboys: 5 Siege, 10 Niederlagen in dieser Saison, im Schnitt -1,0 Punkte pro Spiel.",
-"Giants: 8 Siege, 5 Niederlagen, 1 Unentschieden in dieser Saison, im Schnitt -1,0 Punkte pro Spiel."
+"Giants: 8 Siege, 6 Niederlagen, 1 Unentschieden in dieser Saison, im Schnitt -1,4 Punkte pro Spiel."
 ],
 "lam": null,
 "teams": [
@@ -4590,60 +4483,60 @@
 ]
 },
 {
-"spiele": 14,
+"spiele": 15,
 "bilanz": [
 8,
-5,
+6,
 1
 ],
-"abstand": -1.0,
+"abstand": -1.4,
 "form": [
 "S",
+"N",
+"N",
 "S",
-"N",
-"N",
-"S"
+"N"
 ]
 }
 ],
 "quoten": {
 "quote": [
-1.71,
-2.11
+1.59,
+2.36
 ],
-"anbieter": 13,
-"stand": "2026-12-28T18:12+01:00",
+"anbieter": 17,
+"stand": "2026-12-29T17:46+01:00",
 "quelle": "The Odds API"
 },
 "anlass": {
 "ereignisse": [
-"Cowboys hat das letzte Spiel verloren"
+"Giants hat das letzte Spiel verloren"
 ],
 "meldungen": []
 }
 },
 "nfl-d0ffa5ed13cb": {
 "id": "nfl-d0ffa5ed13cb",
-"zeit": "2026-12-28T18:14+01:00",
+"zeit": "2026-12-29T17:49+01:00",
 "anstoss": "2027-01-03T19:00+01:00",
 "p": [
-0.46871,
-0.53129
+0.46612,
+0.53388
 ],
 "modell": [
-0.35938,
-0.64062
+0.35949,
+0.64051
 ],
 "markt": [
-0.46871,
-0.53129
+0.46612,
+0.53388
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 11 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Titans: 3 Siege, 12 Niederlagen in dieser Saison, im Schnitt -7,3 Punkte pro Spiel.",
 "Steelers: 8 Siege, 6 Niederlagen, 1 Unentschieden in dieser Saison, im Schnitt +0,7 Punkte pro Spiel."
 ],
@@ -4684,40 +4577,33 @@
 ],
 "quoten": {
 "quote": [
-2.01,
-1.79
+2.03,
+1.78
 ],
-"anbieter": 18,
-"stand": "2026-12-28T18:12+01:00",
+"anbieter": 19,
+"stand": "2026-12-29T17:46+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Titans hat das letzte Spiel verloren",
-"Steelers hat das letzte Spiel verloren"
-],
-"meldungen": []
 }
 },
 "nfl-d9a186d988a3": {
 "id": "nfl-d9a186d988a3",
-"zeit": "2026-12-28T18:14+01:00",
+"zeit": "2026-12-29T17:49+01:00",
 "anstoss": "2027-01-03T19:00+01:00",
 "p": [
-0.09259,
-0.90741
+0.0783,
+0.9217
 ],
 "modell": [
-0.17227,
-0.82773
+0.17244,
+0.82756
 ],
 "markt": [
-0.09259,
-0.90741
+0.0783,
+0.9217
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 8 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 9 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
@@ -4761,42 +4647,36 @@
 ],
 "quoten": {
 "quote": [
-8.12,
-1.07
+9.59,
+1.05
 ],
 "anbieter": 19,
-"stand": "2026-12-28T18:12+01:00",
+"stand": "2026-12-29T17:46+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Dolphins hat das letzte Spiel verloren"
-],
-"meldungen": []
 }
 },
 "nfl-e5dd9cc3fd54": {
 "id": "nfl-e5dd9cc3fd54",
-"zeit": "2026-12-28T18:14+01:00",
+"zeit": "2026-12-29T17:49+01:00",
 "anstoss": "2027-01-03T19:00+01:00",
 "p": [
-0.39835,
-0.60165
+0.40094,
+0.59906
 ],
 "modell": [
-0.48351,
-0.51649
+0.48341,
+0.51659
 ],
 "markt": [
-0.39835,
-0.60165
+0.40094,
+0.59906
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 9 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 8 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Falcons: 4 Siege, 11 Niederlagen in dieser Saison, im Schnitt -7,3 Punkte pro Spiel.",
 "Saints: 5 Siege, 10 Niederlagen in dieser Saison, im Schnitt -3,0 Punkte pro Spiel."
 ],
@@ -4837,40 +4717,33 @@
 ],
 "quoten": {
 "quote": [
-2.36,
-1.59
+2.35,
+1.6
 ],
-"anbieter": 18,
-"stand": "2026-12-28T18:12+01:00",
+"anbieter": 19,
+"stand": "2026-12-29T17:46+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Falcons hat das letzte Spiel verloren",
-"Saints hat das letzte Spiel gewonnen"
-],
-"meldungen": []
 }
 },
 "nfl-08abdb683fcb": {
 "id": "nfl-08abdb683fcb",
-"zeit": "2026-12-28T18:14+01:00",
+"zeit": "2026-12-29T17:49+01:00",
 "anstoss": "2027-01-03T22:05+01:00",
 "p": [
-0.29529,
-0.70471
+0.29897,
+0.70103
 ],
 "modell": [
-0.43349,
-0.56651
+0.43351,
+0.56649
 ],
 "markt": [
-0.29529,
-0.70471
+0.29897,
+0.70103
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 14 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 13 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
@@ -4915,42 +4788,35 @@
 "quoten": {
 "quote": [
 3.07,
-1.36
+1.37
 ],
 "anbieter": 19,
-"stand": "2026-12-28T18:12+01:00",
+"stand": "2026-12-29T17:46+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Cardinals hat das letzte Spiel verloren",
-"Raiders hat das letzte Spiel gewonnen"
-],
-"meldungen": []
 }
 },
 "nfl-e7820b1226ed": {
 "id": "nfl-e7820b1226ed",
-"zeit": "2026-12-28T18:14+01:00",
+"zeit": "2026-12-29T17:49+01:00",
 "anstoss": "2027-01-03T22:05+01:00",
 "p": [
-0.92619,
-0.07381
+0.92519,
+0.07481
 ],
 "modell": [
-0.81831,
-0.18169
+0.81809,
+0.18191
 ],
 "markt": [
-0.92619,
-0.07381
+0.92519,
+0.07481
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 11 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "49ers: 13 Siege, 2 Niederlagen in dieser Saison, im Schnitt +9,1 Punkte pro Spiel.",
 "Eagles: 4 Siege, 11 Niederlagen in dieser Saison, im Schnitt -7,3 Punkte pro Spiel."
 ],
@@ -4992,43 +4858,37 @@
 "quoten": {
 "quote": [
 1.05,
-10.01
+9.74
 ],
-"anbieter": 18,
-"stand": "2026-12-28T18:12+01:00",
+"anbieter": 19,
+"stand": "2026-12-29T17:46+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"49ers hat das letzte Spiel verloren"
-],
-"meldungen": []
 }
 },
 "nfl-12089441cea5": {
 "id": "nfl-12089441cea5",
-"zeit": "2026-12-28T18:14+01:00",
+"zeit": "2026-12-29T17:49+01:00",
 "anstoss": "2027-01-03T22:25+01:00",
 "p": [
-0.66183,
-0.33817
+0.6654,
+0.3346
 ],
 "modell": [
-0.55962,
-0.44038
+0.56081,
+0.43919
 ],
 "markt": [
-0.66183,
-0.33817
+0.6654,
+0.3346
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 10 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 14 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
 "Bears: 12 Siege, 3 Niederlagen in dieser Saison, im Schnitt +5,9 Punkte pro Spiel.",
-"Lions: 11 Siege, 3 Niederlagen in dieser Saison, im Schnitt +5,9 Punkte pro Spiel."
+"Lions: 12 Siege, 3 Niederlagen in dieser Saison, im Schnitt +5,9 Punkte pro Spiel."
 ],
 "lam": null,
 "teams": [
@@ -5049,16 +4909,16 @@
 ]
 },
 {
-"spiele": 14,
+"spiele": 15,
 "bilanz": [
-11,
+12,
 3,
 0
 ],
 "abstand": 5.9,
 "form": [
-"S",
 "N",
+"S",
 "S",
 "S",
 "S"
@@ -5068,32 +4928,38 @@
 "quoten": {
 "quote": [
 1.44,
-2.72
+2.76
 ],
-"anbieter": 14,
-"stand": "2026-12-28T18:12+01:00",
+"anbieter": 18,
+"stand": "2026-12-29T17:46+01:00",
 "quelle": "The Odds API"
+},
+"anlass": {
+"ereignisse": [
+"Lions hat das letzte Spiel gewonnen"
+],
+"meldungen": []
 }
 },
 "nfl-f62dba1e2310": {
 "id": "nfl-f62dba1e2310",
-"zeit": "2026-12-28T18:14+01:00",
+"zeit": "2026-12-29T17:49+01:00",
 "anstoss": "2027-01-04T02:20+01:00",
 "p": [
-0.39161,
-0.60839
+0.40395,
+0.59605
 ],
 "modell": [
-0.49675,
-0.50325
+0.49662,
+0.50338
 ],
 "markt": [
-0.39161,
-0.60839
+0.40395,
+0.59605
 ],
-"stufe": "niedrig",
+"stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 11 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 9 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
@@ -5137,42 +5003,36 @@
 ],
 "quoten": {
 "quote": [
-2.39,
-1.56
+2.33,
+1.6
 ],
 "anbieter": 19,
-"stand": "2026-12-28T18:12+01:00",
+"stand": "2026-12-29T17:46+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Patriots hat das letzte Spiel verloren"
-],
-"meldungen": []
 }
 },
 "nfl-37bc346543da": {
 "id": "nfl-37bc346543da",
-"zeit": "2026-12-28T18:14+01:00",
+"zeit": "2026-12-29T17:49+01:00",
 "anstoss": "2027-01-05T02:15+01:00",
 "p": [
-0.64245,
-0.35755
+0.63456,
+0.36544
 ],
 "modell": [
-0.55842,
-0.44158
+0.5581,
+0.4419
 ],
 "markt": [
-0.64245,
-0.35755
+0.63456,
+0.36544
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 8 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Packers: 8 Siege, 7 Niederlagen in dieser Saison, im Schnitt +1,4 Punkte pro Spiel.",
 "Texans: 6 Siege, 9 Niederlagen in dieser Saison, im Schnitt +2,1 Punkte pro Spiel."
 ],
@@ -5213,36 +5073,36 @@
 ],
 "quoten": {
 "quote": [
-1.5,
-2.6
+1.51,
+2.57
 ],
-"anbieter": 17,
-"stand": "2026-12-28T18:12+01:00",
+"anbieter": 19,
+"stand": "2026-12-29T17:46+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-be268ce293cf": {
 "id": "nfl-be268ce293cf",
-"zeit": "2026-12-28T18:14+01:00",
+"zeit": "2026-12-29T17:49+01:00",
 "anstoss": "2027-01-01T02:15+01:00",
 "p": [
-0.77306,
-0.22694
+0.79079,
+0.20921
 ],
 "modell": [
-0.67317,
-0.32683
+0.67303,
+0.32697
 ],
 "markt": [
-0.77306,
-0.22694
+0.79079,
+0.20921
 ],
-"stufe": "mittel",
+"stufe": "niedrig",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 10 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 12 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Bengals: 10 Siege, 5 Niederlagen in dieser Saison, im Schnitt +5,3 Punkte pro Spiel.",
 "Ravens: 5 Siege, 9 Niederlagen, 1 Unentschieden in dieser Saison, im Schnitt -3,5 Punkte pro Spiel."
 ],
@@ -5283,42 +5143,36 @@
 ],
 "quoten": {
 "quote": [
-1.24,
-4.03
+1.22,
+4.24
 ],
-"anbieter": 18,
-"stand": "2026-12-28T18:12+01:00",
+"anbieter": 19,
+"stand": "2026-12-29T17:46+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Ravens hat das letzte Spiel gewonnen"
-],
-"meldungen": []
 }
 },
 "nfl-f2e03f9b8574": {
 "id": "nfl-f2e03f9b8574",
-"zeit": "2026-12-28T18:14+01:00",
+"zeit": "2026-12-29T17:49+01:00",
 "anstoss": "2027-01-03T19:00+01:00",
 "p": [
-0.68453,
-0.31547
+0.6822,
+0.3178
 ],
 "modell": [
-0.61217,
-0.38783
+0.61203,
+0.38797
 ],
 "markt": [
-0.68453,
-0.31547
+0.6822,
+0.3178
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 7 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Browns: 8 Siege, 7 Niederlagen in dieser Saison, im Schnitt -1,0 Punkte pro Spiel.",
 "Colts: 4 Siege, 11 Niederlagen in dieser Saison, im Schnitt -5,8 Punkte pro Spiel."
 ],
@@ -5360,25 +5214,15 @@
 "quoten": {
 "quote": [
 1.41,
-2.91
+2.88
 ],
-"anbieter": 18,
-"stand": "2026-12-28T18:12+01:00",
+"anbieter": 19,
+"stand": "2026-12-29T17:46+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Browns hat das letzte Spiel verloren"
-],
-"meldungen": []
 }
 }
 },
 "paare": {
-"nfl-ca92c191ebf7": [
-"Detroit Lions",
-"New York Giants"
-],
 "nfl-c96a3e9e4056": [
 "Jacksonville Jaguars",
 "Washington Commanders"
@@ -5654,430 +5498,97 @@
 24,
 30
 ]
+},
+{
+"id": "nfl-ca92c191ebf7",
+"tag": "2026-12-28",
+"y": 0,
+"p": [
+0.74217,
+0.25783
+],
+"modell": [
+0.72702,
+0.27298
+],
+"markt": [
+0.74217,
+0.25783
+],
+"tore": [
+17,
+10
+]
 }
 ],
 "fehler": null,
-"statistik": "2026-12-28T18:14+01:00",
+"statistik": "2026-12-29T17:49+01:00",
 "credits": {
-"rest": 269,
-"stand": "2026-12-28T17:14+00:00"
+"rest": 216,
+"stand": "2026-12-29T16:49+00:00"
 },
 "spaeter": null
 },
 "nba": {
-"letzte": "2026-12-28T18:14+01:00",
-"abruf": "2026-12-28T18:14+01:00",
+"letzte": "2026-12-29T17:49+01:00",
+"abruf": "2026-12-29T17:49+01:00",
 "termine": [
 {
-"id": "nba-ceaad85f17bd",
-"anstoss": "2026-12-29T01:40+01:00",
-"heim": "Toronto Raptors",
-"gast": "New Orleans Pelicans"
+"id": "nba-0282962cfa78",
+"anstoss": "2026-12-30T01:10+01:00",
+"heim": "Indiana Pacers",
+"gast": "Los Angeles Clippers"
 },
 {
-"id": "nba-c8af0d9a043c",
-"anstoss": "2026-12-29T02:10+01:00",
-"heim": "Boston Celtics",
-"gast": "Cleveland Cavaliers"
+"id": "nba-4e44986e2a59",
+"anstoss": "2026-12-30T01:10+01:00",
+"heim": "Atlanta Hawks",
+"gast": "Chicago Bulls"
 },
 {
-"id": "nba-df23cf6e2b3e",
-"anstoss": "2026-12-29T03:10+01:00",
-"heim": "Phoenix Suns",
-"gast": "Golden State Warriors"
+"id": "nba-e8c2d04da871",
+"anstoss": "2026-12-30T01:10+01:00",
+"heim": "Charlotte Hornets",
+"gast": "Orlando Magic"
 },
 {
-"id": "nba-0089ab0a6033",
-"anstoss": "2026-12-29T04:40+01:00",
-"heim": "Denver Nuggets",
-"gast": "Minnesota Timberwolves"
+"id": "nba-0e023bf1f7ff",
+"anstoss": "2026-12-30T02:10+01:00",
+"heim": "Oklahoma City Thunder",
+"gast": "Milwaukee Bucks"
+},
+{
+"id": "nba-0fbfb5212bfa",
+"anstoss": "2026-12-30T02:10+01:00",
+"heim": "Memphis Grizzlies",
+"gast": "San Antonio Spurs"
+},
+{
+"id": "nba-b219621a6cfc",
+"anstoss": "2026-12-30T02:10+01:00",
+"heim": "Dallas Mavericks",
+"gast": "Miami Heat"
+},
+{
+"id": "nba-aac71b496263",
+"anstoss": "2026-12-30T04:10+01:00",
+"heim": "Portland Trail Blazers",
+"gast": "Brooklyn Nets"
+},
+{
+"id": "nba-c8bd3a929fd8",
+"anstoss": "2026-12-30T04:10+01:00",
+"heim": "Sacramento Kings",
+"gast": "Philadelphia 76ers"
+},
+{
+"id": "nba-d71e6cdb6fb6",
+"anstoss": "2026-12-30T04:40+01:00",
+"heim": "Los Angeles Lakers",
+"gast": "Houston Rockets"
 }
 ],
 "letzter": {
-"nba-1d08c42d1c7e": {
-"id": "nba-1d08c42d1c7e",
-"zeit": "2026-12-27T19:59+01:00",
-"anstoss": "2026-12-27T21:40+01:00",
-"p": [
-0.91126,
-0.08874
-],
-"modell": null,
-"markt": [
-0.91126,
-0.08874
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-1.07,
-9.08
-],
-"anbieter": 23,
-"stand": "2026-12-27T19:58+01:00",
-"quelle": "The Odds API"
-}
-},
-"nba-0bc6f06ce733": {
-"id": "nba-0bc6f06ce733",
-"zeit": "2026-12-27T19:59+01:00",
-"anstoss": "2026-12-28T00:10+01:00",
-"p": [
-0.79287,
-0.20713
-],
-"modell": null,
-"markt": [
-0.79287,
-0.20713
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-1.22,
-4.35
-],
-"anbieter": 23,
-"stand": "2026-12-27T19:58+01:00",
-"quelle": "The Odds API"
-}
-},
-"nba-6096ed1bf262": {
-"id": "nba-6096ed1bf262",
-"zeit": "2026-12-27T19:59+01:00",
-"anstoss": "2026-12-28T00:10+01:00",
-"p": [
-0.79079,
-0.20921
-],
-"modell": null,
-"markt": [
-0.79079,
-0.20921
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 22 Anbietern, ohne deren Marge."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-1.22,
-4.27
-],
-"anbieter": 22,
-"stand": "2026-12-27T19:58+01:00",
-"quelle": "The Odds API"
-}
-},
-"nba-c5c7e9950338": {
-"id": "nba-c5c7e9950338",
-"zeit": "2026-12-27T19:59+01:00",
-"anstoss": "2026-12-28T00:10+01:00",
-"p": [
-0.775,
-0.225
-],
-"modell": null,
-"markt": [
-0.775,
-0.225
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-1.24,
-4.04
-],
-"anbieter": 23,
-"stand": "2026-12-27T19:58+01:00",
-"quelle": "The Odds API"
-}
-},
-"nba-5629844b64f5": {
-"id": "nba-5629844b64f5",
-"zeit": "2026-12-27T19:59+01:00",
-"anstoss": "2026-12-28T00:10+01:00",
-"p": [
-0.74394,
-0.25606
-],
-"modell": null,
-"markt": [
-0.74394,
-0.25606
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-1.29,
-3.59
-],
-"anbieter": 23,
-"stand": "2026-12-27T19:58+01:00",
-"quelle": "The Odds API"
-}
-},
-"nba-c9278850beae": {
-"id": "nba-c9278850beae",
-"zeit": "2026-12-27T19:59+01:00",
-"anstoss": "2026-12-28T00:10+01:00",
-"p": [
-0.42982,
-0.57018
-],
-"modell": null,
-"markt": [
-0.42982,
-0.57018
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-2.2,
-1.68
-],
-"anbieter": 23,
-"stand": "2026-12-27T19:58+01:00",
-"quelle": "The Odds API"
-}
-},
-"nba-f6dae664b09d": {
-"id": "nba-f6dae664b09d",
-"zeit": "2026-12-27T19:59+01:00",
-"anstoss": "2026-12-28T01:10+01:00",
-"p": [
-0.6357,
-0.3643
-],
-"modell": null,
-"markt": [
-0.6357,
-0.3643
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-1.51,
-2.57
-],
-"anbieter": 23,
-"stand": "2026-12-27T19:58+01:00",
-"quelle": "The Odds API"
-}
-},
-"nba-0c4be7559b2a": {
-"id": "nba-0c4be7559b2a",
-"zeit": "2026-12-27T19:59+01:00",
-"anstoss": "2026-12-28T02:40+01:00",
-"p": [
-0.48301,
-0.51699
-],
-"modell": null,
-"markt": [
-0.48301,
-0.51699
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-1.97,
-1.84
-],
-"anbieter": 23,
-"stand": "2026-12-27T19:58+01:00",
-"quelle": "The Odds API"
-}
-},
-"nba-63b6ce78d173": {
-"id": "nba-63b6ce78d173",
-"zeit": "2026-12-27T19:59+01:00",
-"anstoss": "2026-12-28T03:10+01:00",
-"p": [
-0.5548,
-0.4452
-],
-"modell": null,
-"markt": [
-0.5548,
-0.4452
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-1.72,
-2.13
-],
-"anbieter": 23,
-"stand": "2026-12-27T19:58+01:00",
-"quelle": "The Odds API"
-}
-},
-"nba-c15b99332759": {
-"id": "nba-c15b99332759",
-"zeit": "2026-12-27T19:59+01:00",
-"anstoss": "2026-12-28T01:10+01:00",
-"p": [
-0.53388,
-0.46612
-],
-"modell": null,
-"markt": [
-0.53388,
-0.46612
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-1.79,
-2.04
-],
-"anbieter": 23,
-"stand": "2026-12-27T19:58+01:00",
-"quelle": "The Odds API"
-}
-},
-"nba-169054107e05": {
-"id": "nba-169054107e05",
-"zeit": "2026-12-27T19:59+01:00",
-"anstoss": "2026-12-28T02:10+01:00",
-"p": [
-0.79618,
-0.20382
-],
-"modell": null,
-"markt": [
-0.79618,
-0.20382
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-1.21,
-4.41
-],
-"anbieter": 23,
-"stand": "2026-12-27T19:58+01:00",
-"quelle": "The Odds API"
-}
-},
-"nba-905903cb978f": {
-"id": "nba-905903cb978f",
-"zeit": "2026-12-27T19:59+01:00",
-"anstoss": "2026-12-28T03:10+01:00",
-"p": [
-0.22887,
-0.77113
-],
-"modell": null,
-"markt": [
-0.22887,
-0.77113
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-3.97,
-1.25
-],
-"anbieter": 23,
-"stand": "2026-12-27T19:58+01:00",
-"quelle": "The Odds API"
-}
-},
 "nba-ceaad85f17bd": {
 "id": "nba-ceaad85f17bd",
 "zeit": "2026-12-28T18:14+01:00",
@@ -6205,25 +5716,297 @@
 "stand": "2026-12-28T18:10+01:00",
 "quelle": "The Odds API"
 }
+},
+"nba-0282962cfa78": {
+"id": "nba-0282962cfa78",
+"zeit": "2026-12-29T17:49+01:00",
+"anstoss": "2026-12-30T01:10+01:00",
+"p": [
+0.74176,
+0.25824
+],
+"modell": null,
+"markt": [
+0.74176,
+0.25824
+],
+"stufe": "mittel",
+"stufe_gruende": [
+"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
+],
+"lam": null,
+"teams": null,
+"quoten": {
+"quote": [
+1.3,
+3.55
+],
+"anbieter": 23,
+"stand": "2026-12-29T17:46+01:00",
+"quelle": "The Odds API"
+}
+},
+"nba-4e44986e2a59": {
+"id": "nba-4e44986e2a59",
+"zeit": "2026-12-29T17:49+01:00",
+"anstoss": "2026-12-30T01:10+01:00",
+"p": [
+0.66693,
+0.33307
+],
+"modell": null,
+"markt": [
+0.66693,
+0.33307
+],
+"stufe": "mittel",
+"stufe_gruende": [
+"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
+],
+"lam": null,
+"teams": null,
+"quoten": {
+"quote": [
+1.44,
+2.78
+],
+"anbieter": 23,
+"stand": "2026-12-29T17:46+01:00",
+"quelle": "The Odds API"
+}
+},
+"nba-e8c2d04da871": {
+"id": "nba-e8c2d04da871",
+"zeit": "2026-12-29T17:49+01:00",
+"anstoss": "2026-12-30T01:10+01:00",
+"p": [
+0.516,
+0.484
+],
+"modell": null,
+"markt": [
+0.516,
+0.484
+],
+"stufe": "mittel",
+"stufe_gruende": [
+"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
+],
+"lam": null,
+"teams": null,
+"quoten": {
+"quote": [
+1.84,
+1.96
+],
+"anbieter": 23,
+"stand": "2026-12-29T17:46+01:00",
+"quelle": "The Odds API"
+}
+},
+"nba-0e023bf1f7ff": {
+"id": "nba-0e023bf1f7ff",
+"zeit": "2026-12-29T17:49+01:00",
+"anstoss": "2026-12-30T02:10+01:00",
+"p": [
+0.84175,
+0.15825
+],
+"modell": null,
+"markt": [
+0.84175,
+0.15825
+],
+"stufe": "mittel",
+"stufe_gruende": [
+"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
+],
+"lam": null,
+"teams": null,
+"quoten": {
+"quote": [
+1.15,
+5.43
+],
+"anbieter": 23,
+"stand": "2026-12-29T17:46+01:00",
+"quelle": "The Odds API"
+}
+},
+"nba-0fbfb5212bfa": {
+"id": "nba-0fbfb5212bfa",
+"zeit": "2026-12-29T17:49+01:00",
+"anstoss": "2026-12-30T02:10+01:00",
+"p": [
+0.39969,
+0.60031
+],
+"modell": null,
+"markt": [
+0.39969,
+0.60031
+],
+"stufe": "mittel",
+"stufe_gruende": [
+"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
+],
+"lam": null,
+"teams": null,
+"quoten": {
+"quote": [
+2.36,
+1.59
+],
+"anbieter": 23,
+"stand": "2026-12-29T17:46+01:00",
+"quelle": "The Odds API"
+}
+},
+"nba-b219621a6cfc": {
+"id": "nba-b219621a6cfc",
+"zeit": "2026-12-29T17:49+01:00",
+"anstoss": "2026-12-30T02:10+01:00",
+"p": [
+0.46612,
+0.53388
+],
+"modell": null,
+"markt": [
+0.46612,
+0.53388
+],
+"stufe": "mittel",
+"stufe_gruende": [
+"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
+],
+"lam": null,
+"teams": null,
+"quoten": {
+"quote": [
+2.03,
+1.79
+],
+"anbieter": 23,
+"stand": "2026-12-29T17:46+01:00",
+"quelle": "The Odds API"
+}
+},
+"nba-aac71b496263": {
+"id": "nba-aac71b496263",
+"zeit": "2026-12-29T17:49+01:00",
+"anstoss": "2026-12-30T04:10+01:00",
+"p": [
+0.74948,
+0.25052
+],
+"modell": null,
+"markt": [
+0.74948,
+0.25052
+],
+"stufe": "mittel",
+"stufe_gruende": [
+"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
+],
+"lam": null,
+"teams": null,
+"quoten": {
+"quote": [
+1.29,
+3.61
+],
+"anbieter": 23,
+"stand": "2026-12-29T17:46+01:00",
+"quelle": "The Odds API"
+}
+},
+"nba-c8bd3a929fd8": {
+"id": "nba-c8bd3a929fd8",
+"zeit": "2026-12-29T17:49+01:00",
+"anstoss": "2026-12-30T04:10+01:00",
+"p": [
+0.225,
+0.775
+],
+"modell": null,
+"markt": [
+0.225,
+0.775
+],
+"stufe": "mittel",
+"stufe_gruende": [
+"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
+],
+"lam": null,
+"teams": null,
+"quoten": {
+"quote": [
+4.0,
+1.25
+],
+"anbieter": 23,
+"stand": "2026-12-29T17:46+01:00",
+"quelle": "The Odds API"
+}
+},
+"nba-d71e6cdb6fb6": {
+"id": "nba-d71e6cdb6fb6",
+"zeit": "2026-12-29T17:49+01:00",
+"anstoss": "2026-12-30T04:40+01:00",
+"p": [
+0.4281,
+0.5719
+],
+"modell": null,
+"markt": [
+0.4281,
+0.5719
+],
+"stufe": "mittel",
+"stufe_gruende": [
+"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
+],
+"lam": null,
+"teams": null,
+"quoten": {
+"quote": [
+2.21,
+1.67
+],
+"anbieter": 23,
+"stand": "2026-12-29T17:46+01:00",
+"quelle": "The Odds API"
+}
 }
 },
 "paare": {
-"nba-a6fc2e76df6f": [
-"Orlando Magic",
-"Toronto Raptors"
-],
-"nba-3301eda55963": [
-"Chicago Bulls",
-"Detroit Pistons"
-],
-"nba-c93e7c4124de": [
-"Dallas Mavericks",
-"Phoenix Suns"
-],
-"nba-ab2c8ee57af0": [
-"Los Angeles Clippers",
-"Memphis Grizzlies"
-],
 "nba-1d08c42d1c7e": [
 "Houston Rockets",
 "Oklahoma City Thunder"
@@ -6287,20 +6070,56 @@
 "nba-0089ab0a6033": [
 "Denver Nuggets",
 "Minnesota Timberwolves"
+],
+"nba-0282962cfa78": [
+"Indiana Pacers",
+"Los Angeles Clippers"
+],
+"nba-4e44986e2a59": [
+"Atlanta Hawks",
+"Chicago Bulls"
+],
+"nba-e8c2d04da871": [
+"Charlotte Hornets",
+"Orlando Magic"
+],
+"nba-0e023bf1f7ff": [
+"Oklahoma City Thunder",
+"Milwaukee Bucks"
+],
+"nba-0fbfb5212bfa": [
+"Memphis Grizzlies",
+"San Antonio Spurs"
+],
+"nba-b219621a6cfc": [
+"Dallas Mavericks",
+"Miami Heat"
+],
+"nba-aac71b496263": [
+"Portland Trail Blazers",
+"Brooklyn Nets"
+],
+"nba-c8bd3a929fd8": [
+"Sacramento Kings",
+"Philadelphia 76ers"
+],
+"nba-d71e6cdb6fb6": [
+"Los Angeles Lakers",
+"Houston Rockets"
 ]
 },
 "auswertung": [],
 "fehler": null,
 "statistik": null,
 "credits": {
-"rest": 268,
-"stand": "2026-12-28T17:14+00:00"
+"rest": 215,
+"stand": "2026-12-29T16:49+00:00"
 },
 "spaeter": null
 },
 "ufc": {
-"letzte": "2026-12-28T18:14+01:00",
-"abruf": "2026-12-27T02:10+01:00",
+"letzte": "2026-12-29T17:49+01:00",
+"abruf": "2026-12-29T17:49+01:00",
 "termine": [
 {
 "id": "ufc-53c17ad98533",
@@ -6317,9 +6136,12 @@ false
 "id": "ufc-3b8fab53297c",
 "heim": "Daniel Rodriguez",
 "gast": "Roberto Soldić",
-"anstoss": "2027-01-17T04:00+01:00",
-"uhrzeit": false,
-"quote": null
+"anstoss": "2027-01-17T02:00+01:00",
+"uhrzeit": true,
+"quote": [
+"ufc-0517fe2e3b18",
+false
+]
 },
 {
 "id": "ufc-fae631cdd232",
@@ -6802,9 +6624,12 @@ false
 "id": "ufc-bf0c91b2b8dd",
 "heim": "Rafael Fiziev",
 "gast": "Esteban Ribovics",
-"anstoss": "2027-02-28T04:00+01:00",
-"uhrzeit": false,
-"quote": null
+"anstoss": "2027-02-28T05:00+01:00",
+"uhrzeit": true,
+"quote": [
+"ufc-ad07657f11f7",
+true
+]
 },
 {
 "id": "ufc-c768e628f711",
@@ -6861,14 +6686,6 @@ false
 "anstoss": "2027-03-07T04:00+01:00",
 "uhrzeit": false,
 "quote": null
-},
-{
-"id": "ufc-5758934e3296",
-"heim": "Dricus du Plessis",
-"gast": "Brendan Allen",
-"anstoss": "2027-03-07T04:00+01:00",
-"uhrzeit": false,
-"quote": null
 }
 ],
 "letzter": {
@@ -6907,40 +6724,40 @@ false
 },
 "ufc-53c17ad98533": {
 "id": "ufc-53c17ad98533",
-"zeit": "2026-12-27T02:10+01:00",
+"zeit": "2026-12-29T17:49+01:00",
 "anstoss": "2027-01-16T23:00+01:00",
 "p": [
-0.47959,
-0.52041
+0.43779,
+0.56221
 ],
 "modell": null,
 "markt": [
-0.47959,
-0.52041
+0.43779,
+0.56221
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 6 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 7 Anbietern, ohne deren Marge.",
 "Ein Unentschieden ist selten und in den Quoten nicht enthalten."
 ],
 "lam": null,
 "teams": null,
 "quoten": {
 "quote": [
-1.97,
-1.81
+2.14,
+1.69
 ],
-"anbieter": 6,
-"stand": "2026-12-27T02:09+01:00",
+"anbieter": 7,
+"stand": "2026-12-29T17:48+01:00",
 "quelle": "The Odds API"
 }
 },
 "ufc-db9240999d69": {
 "id": "ufc-db9240999d69",
-"zeit": "2026-12-27T02:10+01:00",
+"zeit": "2026-12-29T17:49+01:00",
 "anstoss": "2027-01-24T02:00+01:00",
 "p": [
 0.41491,
@@ -6956,40 +6773,40 @@ false
 "Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 8 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 10 Anbietern, ohne deren Marge.",
 "Ein Unentschieden ist selten und in den Quoten nicht enthalten."
 ],
 "lam": null,
 "teams": null,
 "quoten": {
 "quote": [
-2.2,
+2.21,
 1.61
 ],
-"anbieter": 8,
-"stand": "2026-12-27T02:09+01:00",
+"anbieter": 10,
+"stand": "2026-12-29T17:48+01:00",
 "quelle": "The Odds API"
 }
 },
 "ufc-017900e2f13a": {
 "id": "ufc-017900e2f13a",
-"zeit": "2026-12-27T02:10+01:00",
+"zeit": "2026-12-29T17:49+01:00",
 "anstoss": "2027-01-31T06:00+01:00",
 "p": [
-0.54533,
-0.45467
+0.54698,
+0.45302
 ],
 "modell": null,
 "markt": [
-0.54533,
-0.45467
+0.54698,
+0.45302
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 11 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 12 Anbietern, ohne deren Marge.",
 "Ein Unentschieden ist selten und in den Quoten nicht enthalten."
 ],
 "lam": null,
@@ -6997,65 +6814,65 @@ false
 "quoten": {
 "quote": [
 1.7,
-2.04
+2.05
 ],
-"anbieter": 11,
-"stand": "2026-12-27T02:09+01:00",
+"anbieter": 12,
+"stand": "2026-12-29T17:48+01:00",
 "quelle": "The Odds API"
 }
 },
 "ufc-65ff645f6d6b": {
 "id": "ufc-65ff645f6d6b",
-"zeit": "2026-12-27T02:10+01:00",
+"zeit": "2026-12-29T17:49+01:00",
 "anstoss": "2027-01-31T05:30+01:00",
 "p": [
-0.61767,
-0.38233
+0.61912,
+0.38088
 ],
 "modell": null,
 "markt": [
-0.61767,
-0.38233
+0.61912,
+0.38088
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 9 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 10 Anbietern, ohne deren Marge.",
 "Ein Unentschieden ist selten und in den Quoten nicht enthalten."
 ],
 "lam": null,
 "teams": null,
 "quoten": {
 "quote": [
-1.54,
+1.53,
 2.38
 ],
-"anbieter": 9,
-"stand": "2026-12-27T02:09+01:00",
+"anbieter": 10,
+"stand": "2026-12-29T17:48+01:00",
 "quelle": "The Odds API"
 }
 },
 "ufc-292b680b8fc3": {
 "id": "ufc-292b680b8fc3",
-"zeit": "2026-12-27T02:10+01:00",
+"zeit": "2026-12-29T17:49+01:00",
 "anstoss": "2027-02-06T23:00+01:00",
 "p": [
-0.74137,
-0.25863
+0.74291,
+0.25709
 ],
 "modell": null,
 "markt": [
-0.74137,
-0.25863
+0.74291,
+0.25709
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 9 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 10 Anbietern, ohne deren Marge.",
 "Ein Unentschieden ist selten und in den Quoten nicht enthalten."
 ],
 "lam": null,
@@ -7063,25 +6880,58 @@ false
 "quoten": {
 "quote": [
 1.29,
-3.24
+3.28
 ],
-"anbieter": 9,
-"stand": "2026-12-27T02:09+01:00",
+"anbieter": 10,
+"stand": "2026-12-29T17:48+01:00",
 "quelle": "The Odds API"
 }
 },
 "ufc-2ade642603c2": {
 "id": "ufc-2ade642603c2",
-"zeit": "2026-12-27T02:10+01:00",
+"zeit": "2026-12-29T17:49+01:00",
 "anstoss": "2027-02-06T21:00+01:00",
 "p": [
-0.42954,
-0.57046
+0.43047,
+0.56953
 ],
 "modell": null,
 "markt": [
-0.42954,
-0.57046
+0.43047,
+0.56953
+],
+"stufe": "mittel",
+"stufe_gruende": [
+"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 10 Anbietern, ohne deren Marge.",
+"Ein Unentschieden ist selten und in den Quoten nicht enthalten."
+],
+"lam": null,
+"teams": null,
+"quoten": {
+"quote": [
+2.12,
+1.64
+],
+"anbieter": 10,
+"stand": "2026-12-29T17:48+01:00",
+"quelle": "The Odds API"
+}
+},
+"ufc-f89eee8a7948": {
+"id": "ufc-f89eee8a7948",
+"zeit": "2026-12-29T17:49+01:00",
+"anstoss": "2027-02-21T06:00+01:00",
+"p": [
+0.51775,
+0.48225
+],
+"modell": null,
+"markt": [
+0.51775,
+0.48225
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -7095,77 +6945,44 @@ false
 "teams": null,
 "quoten": {
 "quote": [
-2.11,
-1.64
+1.79,
+1.96
 ],
 "anbieter": 9,
-"stand": "2026-12-27T02:09+01:00",
-"quelle": "The Odds API"
-}
-},
-"ufc-f89eee8a7948": {
-"id": "ufc-f89eee8a7948",
-"zeit": "2026-12-27T02:10+01:00",
-"anstoss": "2027-02-21T06:00+01:00",
-"p": [
-0.52821,
-0.47179
-],
-"modell": null,
-"markt": [
-0.52821,
-0.47179
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 8 Anbietern, ohne deren Marge.",
-"Ein Unentschieden ist selten und in den Quoten nicht enthalten."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-1.77,
-1.95
-],
-"anbieter": 8,
-"stand": "2026-12-27T02:09+01:00",
+"stand": "2026-12-29T17:48+01:00",
 "quelle": "The Odds API"
 }
 },
 "ufc-9f6a0548703a": {
 "id": "ufc-9f6a0548703a",
-"zeit": "2026-12-27T02:10+01:00",
+"zeit": "2026-12-29T17:49+01:00",
 "anstoss": "2027-02-21T05:30+01:00",
 "p": [
-0.37303,
-0.62697
+0.375,
+0.625
 ],
 "modell": null,
 "markt": [
-0.37303,
-0.62697
+0.375,
+0.625
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 6 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 7 Anbietern, ohne deren Marge.",
 "Ein Unentschieden ist selten und in den Quoten nicht enthalten."
 ],
 "lam": null,
 "teams": null,
 "quoten": {
 "quote": [
-2.46,
-1.51
+2.47,
+1.52
 ],
-"anbieter": 6,
-"stand": "2026-12-27T02:09+01:00",
+"anbieter": 7,
+"stand": "2026-12-29T17:48+01:00",
 "quelle": "The Odds API"
 }
 }
@@ -7442,18 +7259,14 @@ false
 "ufc-ad485fcf5099": [
 "Curtis Blaydes",
 "Tyrell Fortune"
-],
-"ufc-5758934e3296": [
-"Dricus du Plessis",
-"Brendan Allen"
 ]
 },
 "auswertung": [],
 "fehler": null,
 "statistik": null,
 "credits": {
-"rest": 477,
-"stand": "2026-12-27T01:10+00:00"
+"rest": 214,
+"stand": "2026-12-29T16:49+00:00"
 },
 "events": [
 {
@@ -8061,14 +7874,6 @@ false
 "titel": null,
 "haupt": false,
 "id": "ufc-488adc229da9"
-},
-{
-"a": "Dricus du Plessis",
-"b": "Brendan Allen",
-"gewicht": "Mittelgewicht",
-"titel": null,
-"haupt": false,
-"id": "ufc-5758934e3296"
 }
 ]
 },
@@ -8108,17 +7913,19 @@ false
 "spaeter": null,
 "abgefragt": [
 "ufc-53c17ad98533",
+"ufc-3b8fab53297c",
 "ufc-db9240999d69",
 "ufc-017900e2f13a",
 "ufc-65ff645f6d6b",
 "ufc-292b680b8fc3",
 "ufc-2ade642603c2",
 "ufc-f89eee8a7948",
-"ufc-9f6a0548703a"
+"ufc-9f6a0548703a",
+"ufc-bf0c91b2b8dd"
 ]
 },
 "f1": {
-"letzte": "2026-12-28T18:14+01:00",
+"letzte": "2026-12-29T17:49+01:00",
 "abruf": "2026-12-27T01:00+01:00",
 "termine": [],
 "letzter": {},
