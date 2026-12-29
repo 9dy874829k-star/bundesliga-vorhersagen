@@ -266,16 +266,6 @@
 "tipp": 0,
 "p": 0.66183
 },
-"nba-df23cf6e2b3e": {
-"id": "nba-df23cf6e2b3e",
-"liga": "nba",
-"heim": "Suns",
-"gast": "Warriors",
-"anstoss": "2026-12-29T03:10+01:00",
-"zeit": "2026-12-28T18:14+01:00",
-"tipp": 0,
-"p": 0.76712
-},
 "nba-0089ab0a6033": {
 "id": "nba-0089ab0a6033",
 "liga": "nba",
@@ -511,9 +501,25 @@
 17,
 10
 ]
+},
+{
+"id": "nba-df23cf6e2b3e",
+"liga": "nba",
+"heim": "Suns",
+"gast": "Warriors",
+"anstoss": "2026-12-29T03:10+01:00",
+"zeit": "2026-12-28T18:14+01:00",
+"tipp": 0,
+"p": 0.76712,
+"y": 0,
+"richtig": true,
+"stand": [
+110,
+107
+]
 }
 ],
 "ohne": [],
 "abrufe": {},
-"geprueft": "2026-12-29T05:41+01:00"
+"geprueft": "2026-12-29T05:48+01:00"
 }
