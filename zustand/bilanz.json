@@ -51,16 +51,6 @@
 "tipp": 0,
 "p": 0.72494
 },
-"elc-9ff1eae910f9": {
-"id": "elc-9ff1eae910f9",
-"liga": "elc",
-"heim": "West Brom",
-"gast": "Preston",
-"anstoss": "2026-12-29T20:45+01:00",
-"zeit": "2026-12-29T11:31+01:00",
-"tipp": 0,
-"p": 0.67198
-},
 "83290": {
 "id": "83290",
 "liga": "bl1",
@@ -205,16 +195,6 @@
 ],
 "tipp": 0,
 "p": 0.74291
-},
-"elc-1464e5b2d666": {
-"id": "elc-1464e5b2d666",
-"liga": "elc",
-"heim": "Middlesbrough",
-"gast": "Bolton",
-"anstoss": "2026-12-29T20:45+01:00",
-"zeit": "2026-12-29T11:31+01:00",
-"tipp": 0,
-"p": 0.69758
 },
 "elc-f94ca803c14a": {
 "id": "elc-f94ca803c14a",
@@ -573,9 +553,41 @@
 101,
 113
 ]
+},
+{
+"id": "elc-9ff1eae910f9",
+"liga": "elc",
+"heim": "West Brom",
+"gast": "Preston",
+"anstoss": "2026-12-29T20:45+01:00",
+"zeit": "2026-12-29T11:31+01:00",
+"tipp": 0,
+"p": 0.67198,
+"y": 2,
+"richtig": false,
+"stand": [
+0,
+6
+]
+},
+{
+"id": "elc-1464e5b2d666",
+"liga": "elc",
+"heim": "Middlesbrough",
+"gast": "Bolton",
+"anstoss": "2026-12-29T20:45+01:00",
+"zeit": "2026-12-29T11:31+01:00",
+"tipp": 0,
+"p": 0.69758,
+"y": 0,
+"richtig": true,
+"stand": [
+3,
+2
+]
 }
 ],
 "ohne": [],
 "abrufe": {},
-"geprueft": "2026-12-29T22:27+01:00"
+"geprueft": "2026-12-29T23:02+01:00"
 }
