@@ -265,16 +265,6 @@
 "zeit": "2026-12-28T18:14+01:00",
 "tipp": 0,
 "p": 0.66183
-},
-"nba-0089ab0a6033": {
-"id": "nba-0089ab0a6033",
-"liga": "nba",
-"heim": "Nuggets",
-"gast": "Timberwolves",
-"anstoss": "2026-12-29T04:40+01:00",
-"zeit": "2026-12-28T18:14+01:00",
-"tipp": 0,
-"p": 0.6654
 }
 },
 "fertig": [
@@ -517,9 +507,25 @@
 110,
 107
 ]
+},
+{
+"id": "nba-0089ab0a6033",
+"liga": "nba",
+"heim": "Nuggets",
+"gast": "Timberwolves",
+"anstoss": "2026-12-29T04:40+01:00",
+"zeit": "2026-12-28T18:14+01:00",
+"tipp": 0,
+"p": 0.6654,
+"y": 1,
+"richtig": false,
+"stand": [
+101,
+113
+]
 }
 ],
 "ohne": [],
 "abrufe": {},
-"geprueft": "2026-12-29T05:48+01:00"
+"geprueft": "2026-12-29T07:26+01:00"
 }
