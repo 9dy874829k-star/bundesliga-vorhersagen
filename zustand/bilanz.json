@@ -246,26 +246,6 @@
 "tipp": 0,
 "p": 0.6654
 },
-"nba-0282962cfa78": {
-"id": "nba-0282962cfa78",
-"liga": "nba",
-"heim": "Pacers",
-"gast": "Clippers",
-"anstoss": "2026-12-30T01:10+01:00",
-"zeit": "2026-12-29T17:49+01:00",
-"tipp": 0,
-"p": 0.74176
-},
-"nba-4e44986e2a59": {
-"id": "nba-4e44986e2a59",
-"liga": "nba",
-"heim": "Hawks",
-"gast": "Bulls",
-"anstoss": "2026-12-30T01:10+01:00",
-"zeit": "2026-12-29T17:49+01:00",
-"tipp": 0,
-"p": 0.66693
-},
 "nba-0e023bf1f7ff": {
 "id": "nba-0e023bf1f7ff",
 "liga": "nba",
@@ -585,9 +565,41 @@
 3,
 2
 ]
+},
+{
+"id": "nba-0282962cfa78",
+"liga": "nba",
+"heim": "Pacers",
+"gast": "Clippers",
+"anstoss": "2026-12-30T01:10+01:00",
+"zeit": "2026-12-29T17:49+01:00",
+"tipp": 0,
+"p": 0.74176,
+"y": 0,
+"richtig": true,
+"stand": [
+120,
+118
+]
+},
+{
+"id": "nba-4e44986e2a59",
+"liga": "nba",
+"heim": "Hawks",
+"gast": "Bulls",
+"anstoss": "2026-12-30T01:10+01:00",
+"zeit": "2026-12-29T17:49+01:00",
+"tipp": 0,
+"p": 0.66693,
+"y": 0,
+"richtig": true,
+"stand": [
+112,
+111
+]
 }
 ],
 "ohne": [],
 "abrufe": {},
-"geprueft": "2026-12-30T00:17+01:00"
+"geprueft": "2026-12-30T03:45+01:00"
 }
