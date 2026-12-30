@@ -245,26 +245,6 @@
 "zeit": "2026-12-29T17:49+01:00",
 "tipp": 0,
 "p": 0.6654
-},
-"nba-aac71b496263": {
-"id": "nba-aac71b496263",
-"liga": "nba",
-"heim": "Trail Blazers",
-"gast": "Nets",
-"anstoss": "2026-12-30T04:10+01:00",
-"zeit": "2026-12-29T17:49+01:00",
-"tipp": 0,
-"p": 0.74948
-},
-"nba-c8bd3a929fd8": {
-"id": "nba-c8bd3a929fd8",
-"liga": "nba",
-"heim": "Kings",
-"gast": "76ers",
-"anstoss": "2026-12-30T04:10+01:00",
-"zeit": "2026-12-29T17:49+01:00",
-"tipp": 1,
-"p": 0.775
 }
 },
 "fertig": [
@@ -603,9 +583,41 @@
 116,
 104
 ]
+},
+{
+"id": "nba-aac71b496263",
+"liga": "nba",
+"heim": "Trail Blazers",
+"gast": "Nets",
+"anstoss": "2026-12-30T04:10+01:00",
+"zeit": "2026-12-29T17:49+01:00",
+"tipp": 0,
+"p": 0.74948,
+"y": 0,
+"richtig": true,
+"stand": [
+132,
+118
+]
+},
+{
+"id": "nba-c8bd3a929fd8",
+"liga": "nba",
+"heim": "Kings",
+"gast": "76ers",
+"anstoss": "2026-12-30T04:10+01:00",
+"zeit": "2026-12-29T17:49+01:00",
+"tipp": 1,
+"p": 0.775,
+"y": 1,
+"richtig": true,
+"stand": [
+85,
+128
+]
 }
 ],
 "ohne": [],
 "abrufe": {},
-"geprueft": "2026-12-30T05:11+01:00"
+"geprueft": "2026-12-30T06:41+01:00"
 }
