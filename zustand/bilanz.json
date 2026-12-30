@@ -235,6 +235,26 @@
 "zeit": "2026-12-29T17:49+01:00",
 "tipp": 0,
 "p": 0.6654
+},
+"ucl-2258713bb809": {
+"id": "ucl-2258713bb809",
+"liga": "ucl",
+"heim": "Real Madrid",
+"gast": "LASK",
+"anstoss": "2027-01-19T21:00+01:00",
+"zeit": "2026-12-30T16:51+01:00",
+"tipp": 0,
+"p": 0.87071
+},
+"ucl-a2ffc698acf7": {
+"id": "ucl-a2ffc698acf7",
+"liga": "ucl",
+"heim": "Lille",
+"gast": "Bratislava",
+"anstoss": "2027-01-19T21:00+01:00",
+"zeit": "2026-12-30T16:51+01:00",
+"tipp": 0,
+"p": 0.85374
 }
 },
 "fertig": [
@@ -609,5 +629,5 @@
 ],
 "ohne": [],
 "abrufe": {},
-"geprueft": "2026-12-30T15:18+01:00"
+"geprueft": "2026-12-30T16:51+01:00"
 }
