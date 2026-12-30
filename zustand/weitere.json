@@ -1,26 +1,8 @@
 {
 "epl": {
-"letzte": "2026-12-29T11:31+01:00",
-"abruf": "2026-12-29T11:31+01:00",
+"letzte": "2026-12-30T11:26+01:00",
+"abruf": "2026-12-30T11:26+01:00",
 "termine": [
-{
-"id": "epl-11f8dde7b594",
-"anstoss": "2026-12-29T20:30+01:00",
-"heim": "Hull City",
-"gast": "Leeds United"
-},
-{
-"id": "epl-7b8e9fbe2e01",
-"anstoss": "2026-12-29T20:30+01:00",
-"heim": "Tottenham Hotspur",
-"gast": "Brighton and Hove Albion"
-},
-{
-"id": "epl-bcbe960e6a5b",
-"anstoss": "2026-12-29T21:15+01:00",
-"heim": "Everton",
-"gast": "Manchester City"
-},
 {
 "id": "epl-59173e89b34c",
 "anstoss": "2026-12-30T20:30+01:00",
@@ -397,22 +379,22 @@
 },
 "epl-59173e89b34c": {
 "id": "epl-59173e89b34c",
-"zeit": "2026-12-29T11:31+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2026-12-30T20:30+01:00",
 "p": [
-0.21965,
-0.2289,
-0.55145
+0.21331,
+0.22926,
+0.55743
 ],
 "modell": [
-0.2888,
-0.26639,
-0.44481
+0.2889,
+0.26641,
+0.44469
 ],
 "markt": [
-0.21965,
-0.2289,
-0.55145
+0.21331,
+0.22926,
+0.55743
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
@@ -425,7 +407,7 @@
 ],
 "lam": [
 1.27,
-1.63
+1.62
 ],
 "teams": [
 {
@@ -469,42 +451,33 @@
 ],
 "quoten": {
 "quote": [
-4.22,
-4.04,
-1.75
+4.37,
+4.06,
+1.72
 ],
 "anbieter": 23,
-"stand": "2026-12-29T11:30+01:00",
+"stand": "2026-12-30T11:23+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Coventry hat das letzte Spiel verloren",
-"Brentford hat das letzte Spiel unentschieden gespielt"
-],
-"meldungen": [
-"Brentford plant Rekord-Verkauf"
-]
 }
 },
 "epl-614e16c3fea8": {
 "id": "epl-614e16c3fea8",
-"zeit": "2026-12-29T11:31+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2026-12-30T20:30+01:00",
 "p": [
-0.26955,
-0.25035,
-0.4801
+0.26539,
+0.2578,
+0.47681
 ],
 "modell": [
-0.16374,
-0.21486,
-0.62141
+0.1638,
+0.2149,
+0.62129
 ],
 "markt": [
-0.26955,
-0.25035,
-0.4801
+0.26539,
+0.2578,
+0.47681
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
@@ -561,47 +534,40 @@
 ],
 "quoten": {
 "quote": [
-3.48,
-3.72,
-2.0
+3.57,
+3.62,
+2.01
 ],
 "anbieter": 23,
-"stand": "2026-12-29T11:30+01:00",
+"stand": "2026-12-30T11:23+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Crystal Palace hat das letzte Spiel unentschieden gespielt",
-"Bournemouth hat das letzte Spiel verloren"
-],
-"meldungen": []
 }
 },
 "epl-7173e037440d": {
 "id": "epl-7173e037440d",
-"zeit": "2026-12-29T11:31+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2026-12-30T20:30+01:00",
 "p": [
-0.45692,
-0.26771,
-0.27538
+0.47144,
+0.26696,
+0.2616
 ],
 "modell": [
-0.43256,
-0.28105,
-0.28639
+0.4326,
+0.28104,
+0.28636
 ],
 "markt": [
-0.45692,
-0.26771,
-0.27538
+0.47144,
+0.26696,
+0.2616
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 22 Anbietern, ohne deren Marge.",
 "Newcastle erspielt 1,3 xG pro Spiel, Nottingham 1,6.",
 "Newcastle lässt 1,6 xG pro Spiel zu, Nottingham 1,3."
 ],
@@ -651,44 +617,37 @@
 ],
 "quoten": {
 "quote": [
-2.09,
-3.5,
-3.4
+2.04,
+3.53,
+3.57
 ],
-"anbieter": 23,
-"stand": "2026-12-29T11:30+01:00",
+"anbieter": 22,
+"stand": "2026-12-30T11:24+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Newcastle hat das letzte Spiel verloren",
-"Nottingham hat das letzte Spiel verloren"
-],
-"meldungen": []
 }
 },
 "epl-dd26c58d8d16": {
 "id": "epl-dd26c58d8d16",
-"zeit": "2026-12-29T11:31+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2026-12-30T20:30+01:00",
 "p": [
-0.13847,
-0.20867,
-0.65287
+0.14058,
+0.22424,
+0.63518
 ],
 "modell": [
-0.25003,
-0.27414,
-0.47583
+0.25015,
+0.27416,
+0.4757
 ],
 "markt": [
-0.13847,
-0.20867,
-0.65287
+0.14058,
+0.22424,
+0.63518
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 18 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 16 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge.",
@@ -697,7 +656,7 @@
 ],
 "lam": [
 1.09,
-1.59
+1.58
 ],
 "teams": [
 {
@@ -741,44 +700,43 @@
 ],
 "quoten": {
 "quote": [
-6.48,
-4.42,
-1.48
+6.5,
+4.21,
+1.52
 ],
 "anbieter": 23,
-"stand": "2026-12-29T11:30+01:00",
+"stand": "2026-12-30T11:23+01:00",
 "quelle": "The Odds API"
 },
 "anlass": {
-"ereignisse": [
-"Fulham hat das letzte Spiel verloren",
-"Arsenal hat das letzte Spiel unentschieden gespielt"
-],
-"meldungen": []
+"ereignisse": [],
+"meldungen": [
+"Arsenal droht Korb von PSG"
+]
 }
 },
 "epl-f75d58e41afc": {
 "id": "epl-f75d58e41afc",
-"zeit": "2026-12-29T11:31+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2026-12-30T20:30+01:00",
 "p": [
-0.62061,
-0.21142,
-0.16797
+0.61066,
+0.21984,
+0.1695
 ],
 "modell": [
-0.55366,
-0.23661,
-0.20972
+0.55364,
+0.23663,
+0.20973
 ],
 "markt": [
-0.62061,
-0.21142,
-0.16797
+0.61066,
+0.21984,
+0.1695
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 7 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge.",
@@ -831,44 +789,37 @@
 ],
 "quoten": {
 "quote": [
-1.55,
-4.36,
-5.37
+1.58,
+4.24,
+5.4
 ],
 "anbieter": 23,
-"stand": "2026-12-29T11:30+01:00",
+"stand": "2026-12-30T11:23+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Man United hat das letzte Spiel gewonnen",
-"Sunderland hat das letzte Spiel gewonnen"
-],
-"meldungen": []
 }
 },
 "epl-3a22512dccf1": {
 "id": "epl-3a22512dccf1",
-"zeit": "2026-12-29T11:31+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2026-12-30T21:15+01:00",
 "p": [
-0.37379,
-0.24303,
-0.38318
+0.38647,
+0.24146,
+0.37207
 ],
 "modell": [
-0.31416,
-0.26993,
-0.41591
+0.3142,
+0.26994,
+0.41587
 ],
 "markt": [
-0.37379,
-0.24303,
-0.38318
+0.38647,
+0.24146,
+0.37207
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 7 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge.",
@@ -921,44 +872,43 @@
 ],
 "quoten": {
 "quote": [
-2.54,
-3.84,
-2.47
+2.47,
+3.89,
+2.56
 ],
 "anbieter": 23,
-"stand": "2026-12-29T11:30+01:00",
+"stand": "2026-12-30T11:23+01:00",
 "quelle": "The Odds API"
 },
 "anlass": {
-"ereignisse": [
-"Aston Villa hat das letzte Spiel gewonnen",
-"Liverpool hat das letzte Spiel unentschieden gespielt"
-],
-"meldungen": []
+"ereignisse": [],
+"meldungen": [
+"Liverpool reagiert auf Stürmernot"
+]
 }
 },
 "epl-9c2249676e25": {
 "id": "epl-9c2249676e25",
-"zeit": "2026-12-29T11:31+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2026-12-30T21:15+01:00",
 "p": [
-0.18181,
-0.21564,
-0.60255
+0.18522,
+0.23236,
+0.58242
 ],
 "modell": [
-0.2493,
-0.25305,
-0.49765
+0.24938,
+0.25308,
+0.49755
 ],
 "markt": [
-0.18181,
-0.21564,
-0.60255
+0.18522,
+0.23236,
+0.58242
 ],
-"stufe": "niedrig",
+"stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 10 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 8 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge.",
@@ -1011,46 +961,37 @@
 ],
 "quoten": {
 "quote": [
-5.0,
-4.31,
-1.6
+4.99,
+4.01,
+1.66
 ],
 "anbieter": 23,
-"stand": "2026-12-29T11:30+01:00",
+"stand": "2026-12-30T11:23+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Ipswich hat das letzte Spiel unentschieden gespielt",
-"Chelsea hat das letzte Spiel gewonnen"
-],
-"meldungen": [
-"Chelsea: Streit mit 80-Millionen-Mann eskaliert"
-]
 }
 },
 "epl-ffc65ae8ead9": {
 "id": "epl-ffc65ae8ead9",
-"zeit": "2026-12-29T11:31+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-02T16:00+01:00",
 "p": [
-0.46397,
-0.28354,
-0.25249
+0.47425,
+0.28231,
+0.24344
 ],
 "modell": [
-0.41234,
-0.29068,
+0.41236,
+0.29066,
 0.29698
 ],
 "markt": [
-0.46397,
-0.28354,
-0.25249
+0.47425,
+0.28231,
+0.24344
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 5 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 21 Anbietern, ohne deren Marge.",
@@ -1103,47 +1044,40 @@
 ],
 "quoten": {
 "quote": [
-2.07,
-3.27,
-3.68
+2.01,
+3.31,
+3.82
 ],
 "anbieter": 21,
-"stand": "2026-12-29T11:30+01:00",
+"stand": "2026-12-30T11:23+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Sunderland hat das letzte Spiel gewonnen",
-"Hull hat das letzte Spiel unentschieden gespielt"
-],
-"meldungen": []
 }
 },
 "epl-13207f9928ae": {
 "id": "epl-13207f9928ae",
-"zeit": "2026-12-29T11:31+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-01T21:00+01:00",
 "p": [
-0.51333,
-0.26746,
-0.21922
+0.53952,
+0.25845,
+0.20203
 ],
 "modell": [
-0.51798,
+0.51791,
 0.27061,
-0.21141
+0.21148
 ],
 "markt": [
-0.51333,
-0.26746,
-0.21922
+0.53952,
+0.25845,
+0.20203
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 21 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge.",
 "Leeds erspielt 1,5 xG pro Spiel, Everton 1,3.",
 "Leeds lässt 1,1 xG pro Spiel zu, Everton 1,6."
 ],
@@ -1193,40 +1127,33 @@
 ],
 "quoten": {
 "quote": [
-1.86,
-3.49,
-4.19
+1.77,
+3.62,
+4.54
 ],
-"anbieter": 21,
-"stand": "2026-12-29T11:30+01:00",
+"anbieter": 23,
+"stand": "2026-12-30T11:23+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Leeds hat das letzte Spiel verloren",
-"Everton hat das letzte Spiel verloren"
-],
-"meldungen": []
 }
 },
 "epl-463e4b62d1ce": {
 "id": "epl-463e4b62d1ce",
-"zeit": "2026-12-29T11:31+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-02T13:30+01:00",
 "p": [
-0.57327,
-0.22306,
-0.20367
+0.57771,
+0.21923,
+0.20306
 ],
 "modell": [
-0.57777,
-0.22307,
-0.19916
+0.57761,
+0.22313,
+0.19927
 ],
 "markt": [
-0.57327,
-0.22306,
-0.20367
+0.57771,
+0.21923,
+0.20306
 ],
 "stufe": "hoch",
 "stufe_gruende": [
@@ -1283,40 +1210,33 @@
 ],
 "quoten": {
 "quote": [
-1.67,
-4.13,
-4.51
+1.66,
+4.18,
+4.49
 ],
 "anbieter": 21,
-"stand": "2026-12-29T11:30+01:00",
+"stand": "2026-12-30T11:23+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Brighton hat das letzte Spiel gewonnen",
-"Man United hat das letzte Spiel gewonnen"
-],
-"meldungen": []
 }
 },
 "epl-0adfaae378e6": {
 "id": "epl-0adfaae378e6",
-"zeit": "2026-12-29T11:31+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-02T16:00+01:00",
 "p": [
-0.77019,
-0.1391,
-0.09071
+0.77341,
+0.13625,
+0.09034
 ],
 "modell": [
-0.70401,
-0.18766,
-0.10833
+0.70388,
+0.18772,
+0.1084
 ],
 "markt": [
-0.77019,
-0.1391,
-0.09071
+0.77341,
+0.13625,
+0.09034
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -1374,39 +1294,38 @@
 "quoten": {
 "quote": [
 1.25,
-6.41,
-9.38
+6.46,
+9.37
 ],
 "anbieter": 21,
-"stand": "2026-12-29T11:30+01:00",
+"stand": "2026-12-30T11:23+01:00",
 "quelle": "The Odds API"
 },
 "anlass": {
-"ereignisse": [
-"Liverpool hat das letzte Spiel unentschieden gespielt",
-"Coventry hat das letzte Spiel verloren"
-],
-"meldungen": []
+"ereignisse": [],
+"meldungen": [
+"Liverpool reagiert auf Stürmernot"
+]
 }
 },
 "epl-65fb374c9824": {
 "id": "epl-65fb374c9824",
-"zeit": "2026-12-29T11:31+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-02T16:00+01:00",
 "p": [
-0.59036,
-0.21933,
-0.19032
+0.59009,
+0.21882,
+0.19109
 ],
 "modell": [
-0.6722,
-0.19349,
-0.1343
+0.67208,
+0.19355,
+0.13437
 ],
 "markt": [
-0.59036,
-0.21933,
-0.19032
+0.59009,
+0.21882,
+0.19109
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -1465,40 +1384,31 @@
 "quote": [
 1.62,
 4.19,
-4.79
+4.8
 ],
 "anbieter": 21,
-"stand": "2026-12-29T11:30+01:00",
+"stand": "2026-12-30T11:23+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Brentford hat das letzte Spiel unentschieden gespielt",
-"Crystal Palace hat das letzte Spiel unentschieden gespielt"
-],
-"meldungen": [
-"Brentford plant Rekord-Verkauf"
-]
 }
 },
 "epl-b8a1f873d395": {
 "id": "epl-b8a1f873d395",
-"zeit": "2026-12-29T11:31+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-02T16:00+01:00",
 "p": [
-0.81917,
-0.12125,
-0.05958
+0.81852,
+0.12176,
+0.05972
 ],
 "modell": [
-0.70098,
-0.19103,
-0.10798
+0.70083,
+0.1911,
+0.10807
 ],
 "markt": [
-0.81917,
-0.12125,
-0.05958
+0.81852,
+0.12176,
+0.05972
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
@@ -1556,39 +1466,38 @@
 "quoten": {
 "quote": [
 1.18,
-7.29,
-13.3
+7.21,
+13.19
 ],
 "anbieter": 21,
-"stand": "2026-12-29T11:30+01:00",
+"stand": "2026-12-30T11:23+01:00",
 "quelle": "The Odds API"
 },
 "anlass": {
-"ereignisse": [
-"Arsenal hat das letzte Spiel unentschieden gespielt",
-"Ipswich hat das letzte Spiel unentschieden gespielt"
-],
-"meldungen": []
+"ereignisse": [],
+"meldungen": [
+"Arsenal droht Korb von PSG"
+]
 }
 },
 "epl-cada5c8a52a6": {
 "id": "epl-cada5c8a52a6",
-"zeit": "2026-12-29T11:31+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-02T16:00+01:00",
 "p": [
-0.50305,
-0.26886,
-0.22809
+0.50388,
+0.2681,
+0.22802
 ],
 "modell": [
-0.4719,
-0.27449,
-0.2536
+0.47184,
+0.2745,
+0.25367
 ],
 "markt": [
-0.50305,
-0.26886,
-0.22809
+0.50388,
+0.2681,
+0.22802
 ],
 "stufe": "hoch",
 "stufe_gruende": [
@@ -1646,39 +1555,38 @@
 "quoten": {
 "quote": [
 1.9,
-3.5,
-4.01
+3.48,
+4.03
 ],
 "anbieter": 21,
-"stand": "2026-12-29T11:30+01:00",
+"stand": "2026-12-30T11:23+01:00",
 "quelle": "The Odds API"
 },
 "anlass": {
-"ereignisse": [
-"Nottingham hat das letzte Spiel verloren",
-"Fulham hat das letzte Spiel verloren"
-],
-"meldungen": []
+"ereignisse": [],
+"meldungen": [
+"Fulham: Arbeloa-Nachfolger gefunden?"
+]
 }
 },
 "epl-abc1f8407d11": {
 "id": "epl-abc1f8407d11",
-"zeit": "2026-12-29T11:31+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-02T18:30+01:00",
 "p": [
-0.43239,
-0.25586,
-0.31175
+0.43247,
+0.25639,
+0.31113
 ],
 "modell": [
-0.47804,
-0.25879,
+0.47803,
+0.2588,
 0.26317
 ],
 "markt": [
-0.43239,
-0.25586,
-0.31175
+0.43247,
+0.25639,
+0.31113
 ],
 "stufe": "hoch",
 "stufe_gruende": [
@@ -1736,39 +1644,32 @@
 "quoten": {
 "quote": [
 2.2,
-3.62,
-3.0
+3.61,
+3.01
 ],
 "anbieter": 21,
-"stand": "2026-12-29T11:30+01:00",
+"stand": "2026-12-30T11:23+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Bournemouth hat das letzte Spiel verloren",
-"Aston Villa hat das letzte Spiel gewonnen"
-],
-"meldungen": []
 }
 },
 "epl-6776264263d5": {
 "id": "epl-6776264263d5",
-"zeit": "2026-12-29T11:31+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-03T15:00+01:00",
 "p": [
-0.52426,
-0.23698,
-0.23876
+0.52435,
+0.23645,
+0.23921
 ],
 "modell": [
-0.43163,
-0.26751,
-0.30086
+0.43161,
+0.26752,
+0.30087
 ],
 "markt": [
-0.52426,
-0.23698,
-0.23876
+0.52435,
+0.23645,
+0.23921
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -1826,48 +1727,39 @@
 "quoten": {
 "quote": [
 1.82,
-3.9,
-3.86
+3.91,
+3.85
 ],
 "anbieter": 21,
-"stand": "2026-12-29T11:30+01:00",
+"stand": "2026-12-30T11:23+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Chelsea hat das letzte Spiel gewonnen",
-"Newcastle hat das letzte Spiel verloren"
-],
-"meldungen": [
-"Chelsea: Streit mit 80-Millionen-Mann eskaliert"
-]
 }
 },
 "epl-71ae98755d91": {
 "id": "epl-71ae98755d91",
-"zeit": "2026-12-29T11:31+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-03T17:30+01:00",
 "p": [
-0.59737,
-0.20983,
-0.1928
+0.57577,
+0.22157,
+0.20266
 ],
 "modell": [
-0.43925,
-0.28144,
-0.27931
+0.43921,
+0.28143,
+0.27936
 ],
 "markt": [
-0.59737,
-0.20983,
-0.1928
+0.57577,
+0.22157,
+0.20266
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 16 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 14 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 21 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 22 Anbietern, ohne deren Marge.",
 "Man City erspielt 2,0 xG pro Spiel, Tottenham 1,3.",
 "Man City lässt 1,2 xG pro Spiel zu, Tottenham 1,1."
 ],
@@ -1917,20 +1809,13 @@
 ],
 "quoten": {
 "quote": [
-1.6,
-4.38,
-4.73
+1.66,
+4.18,
+4.5
 ],
-"anbieter": 21,
-"stand": "2026-12-29T11:30+01:00",
+"anbieter": 22,
+"stand": "2026-12-30T11:23+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Man City hat das letzte Spiel gewonnen",
-"Tottenham hat das letzte Spiel gewonnen"
-],
-"meldungen": []
 }
 }
 },
@@ -2091,16 +1976,16 @@
 }
 ],
 "fehler": null,
-"statistik": "2026-12-29T11:31+01:00",
+"statistik": "2026-12-30T11:26+01:00",
 "credits": {
-"rest": 220,
-"stand": "2026-12-29T10:31+00:00"
+"rest": 101,
+"stand": "2026-12-30T10:26+00:00"
 },
 "spaeter": null
 },
 "laliga": {
-"letzte": "2026-12-29T11:31+01:00",
-"abruf": "2026-12-27T01:00+01:00",
+"letzte": "2026-12-30T11:26+01:00",
+"abruf": "2026-12-30T11:26+01:00",
 "termine": [
 {
 "id": "laliga-ff08e916069f",
@@ -2226,29 +2111,29 @@
 "letzter": {
 "laliga-ff08e916069f": {
 "id": "laliga-ff08e916069f",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-02T14:00+01:00",
 "p": [
-0.20288,
-0.2395,
-0.55761
+0.19716,
+0.23515,
+0.56768
 ],
 "modell": [
-0.2319,
-0.25061,
-0.51749
+0.23226,
+0.25072,
+0.51703
 ],
 "markt": [
-0.20288,
-0.2395,
-0.55761
+0.19716,
+0.23515,
+0.56768
 ],
-"stufe": "hoch",
+"stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen nah beieinander."
+"Eigenes Modell und Markt liegen bis zu 5 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 16 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
 "Vallecano erspielt 1,4 xG pro Spiel, Atlético 1,7.",
 "Vallecano lässt 1,6 xG pro Spiel zu, Atlético 1,2."
 ],
@@ -2298,40 +2183,46 @@
 ],
 "quoten": {
 "quote": [
-4.48,
-3.87,
-1.72
+4.67,
+3.94,
+1.69
 ],
-"anbieter": 16,
-"stand": "2026-12-27T00:57+01:00",
+"anbieter": 18,
+"stand": "2026-12-30T11:24+01:00",
 "quelle": "The Odds API"
+},
+"anlass": {
+"ereignisse": [],
+"meldungen": [
+"Winter-Transfer: Schlägt Inter bei Atlético zu?"
+]
 }
 },
 "laliga-c2478bdbc2c0": {
 "id": "laliga-c2478bdbc2c0",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-02T16:15+01:00",
 "p": [
-0.37656,
-0.28348,
-0.33996
+0.3765,
+0.28345,
+0.34005
 ],
 "modell": [
-0.40213,
-0.28124,
-0.31662
+0.40231,
+0.2812,
+0.31649
 ],
 "markt": [
-0.37656,
-0.28348,
-0.33996
+0.3765,
+0.28345,
+0.34005
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Levante erspielt 1,2 xG pro Spiel, Valencia 1,0.",
 "Levante lässt 1,9 xG pro Spiel zu, Valencia 1,4."
 ],
@@ -2381,40 +2272,40 @@
 ],
 "quoten": {
 "quote": [
-2.51,
-3.3,
-2.74
+2.52,
+3.31,
+2.76
 ],
-"anbieter": 17,
-"stand": "2026-12-27T00:57+01:00",
+"anbieter": 19,
+"stand": "2026-12-30T11:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-34def6f47501": {
 "id": "laliga-34def6f47501",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-02T18:30+01:00",
 "p": [
-0.58098,
-0.22538,
-0.19364
+0.59115,
+0.22235,
+0.18651
 ],
 "modell": [
-0.58211,
-0.22525,
-0.19264
+0.58205,
+0.22529,
+0.19266
 ],
 "markt": [
-0.58098,
-0.22538,
-0.19364
+0.59115,
+0.22235,
+0.18651
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Sociedad erspielt 1,4 xG pro Spiel, Osasuna 1,4.",
 "Sociedad lässt 1,8 xG pro Spiel zu, Osasuna 1,6."
 ],
@@ -2464,40 +2355,40 @@
 ],
 "quoten": {
 "quote": [
-1.65,
-4.05,
-4.7
+1.62,
+4.17,
+4.9
 ],
-"anbieter": 17,
-"stand": "2026-12-27T00:57+01:00",
+"anbieter": 19,
+"stand": "2026-12-30T11:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-4702c0883977": {
 "id": "laliga-4702c0883977",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-02T21:00+01:00",
 "p": [
-0.07047,
-0.12225,
-0.80728
+0.05979,
+0.10991,
+0.83029
 ],
 "modell": [
-0.09964,
-0.16334,
-0.73702
+0.09995,
+0.16362,
+0.73643
 ],
 "markt": [
-0.07047,
-0.12225,
-0.80728
+0.05979,
+0.10991,
+0.83029
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 7 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 9 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Espanyol erspielt 1,1 xG pro Spiel, Barcelona 3,2.",
 "Espanyol lässt 1,3 xG pro Spiel zu, Barcelona 1,0."
 ],
@@ -2547,40 +2438,40 @@
 ],
 "quoten": {
 "quote": [
-11.35,
-7.07,
-1.2
+13.83,
+7.91,
+1.16
 ],
-"anbieter": 17,
-"stand": "2026-12-27T00:57+01:00",
+"anbieter": 19,
+"stand": "2026-12-30T11:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-53155e04237a": {
 "id": "laliga-53155e04237a",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-03T14:00+01:00",
 "p": [
-0.50133,
-0.24447,
-0.2542
+0.50337,
+0.24424,
+0.25239
 ],
 "modell": [
-0.51775,
-0.25643,
-0.22582
+0.51776,
+0.25641,
+0.22583
 ],
 "markt": [
-0.50133,
-0.24447,
-0.2542
+0.50337,
+0.24424,
+0.25239
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Villarreal erspielt 1,9 xG pro Spiel, Sevilla 1,4.",
 "Villarreal lässt 1,2 xG pro Spiel zu, Sevilla 1,2."
 ],
@@ -2631,44 +2522,44 @@
 "quoten": {
 "quote": [
 1.9,
-3.76,
-3.61
+3.8,
+3.67
 ],
-"anbieter": 17,
-"stand": "2026-12-27T00:57+01:00",
+"anbieter": 19,
+"stand": "2026-12-30T11:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-fc024ad509a9": {
 "id": "laliga-fc024ad509a9",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-03T16:15+01:00",
 "p": [
-0.88697,
-0.08165,
-0.03138
+0.89241,
+0.07718,
+0.03042
 ],
 "modell": [
-0.84233,
-0.11492,
-0.04274
+0.84193,
+0.11516,
+0.04291
 ],
 "markt": [
-0.88697,
-0.08165,
-0.03138
+0.89241,
+0.07718,
+0.03042
 ],
-"stufe": "hoch",
+"stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen nah beieinander."
+"Eigenes Modell und Markt liegen bis zu 5 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Real Madrid erspielt 2,5 xG pro Spiel, Getafe 0,8.",
 "Real Madrid lässt 0,9 xG pro Spiel zu, Getafe 1,6."
 ],
 "lam": [
-2.99,
+2.98,
 0.61
 ],
 "teams": [
@@ -2713,40 +2604,40 @@
 ],
 "quoten": {
 "quote": [
-1.09,
-10.27,
-21.82
+1.08,
+10.87,
+23.41
 ],
-"anbieter": 17,
-"stand": "2026-12-27T00:57+01:00",
+"anbieter": 19,
+"stand": "2026-12-30T11:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-b5903f892ee3": {
 "id": "laliga-b5903f892ee3",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-03T18:30+01:00",
 "p": [
-0.22681,
-0.22497,
-0.54822
+0.21633,
+0.22134,
+0.56233
 ],
 "modell": [
-0.16471,
-0.20206,
-0.63323
+0.16504,
+0.20229,
+0.63267
 ],
 "markt": [
-0.22681,
-0.22497,
-0.54822
+0.21633,
+0.22134,
+0.56233
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 9 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 7 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Santander erspielt 1,5 xG pro Spiel, Bilbao 1,8.",
 "Santander lässt 2,3 xG pro Spiel zu, Bilbao 1,1."
 ],
@@ -2796,40 +2687,40 @@
 ],
 "quoten": {
 "quote": [
-4.04,
-4.08,
-1.74
+4.23,
+4.18,
+1.7
 ],
-"anbieter": 17,
-"stand": "2026-12-27T00:57+01:00",
+"anbieter": 19,
+"stand": "2026-12-30T11:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-b8be5d6fc327": {
 "id": "laliga-b8be5d6fc327",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-03T18:30+01:00",
 "p": [
-0.37023,
-0.2647,
-0.36507
+0.3801,
+0.26542,
+0.35448
 ],
 "modell": [
-0.33653,
-0.27455,
-0.38892
+0.33673,
+0.27454,
+0.38874
 ],
 "markt": [
-0.37023,
-0.2647,
-0.36507
+0.3801,
+0.26542,
+0.35448
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Málaga erspielt 1,1 xG pro Spiel, Elche 1,1.",
 "Málaga lässt 2,0 xG pro Spiel zu, Elche 1,7."
 ],
@@ -2879,45 +2770,45 @@
 ],
 "quoten": {
 "quote": [
-2.54,
-3.49,
-2.59
+2.49,
+3.51,
+2.65
 ],
-"anbieter": 17,
-"stand": "2026-12-27T00:57+01:00",
+"anbieter": 19,
+"stand": "2026-12-30T11:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-6c6e37e9f543": {
 "id": "laliga-6c6e37e9f543",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-03T21:00+01:00",
 "p": [
-0.51852,
-0.26116,
-0.22032
+0.50983,
+0.26463,
+0.22554
 ],
 "modell": [
-0.40636,
-0.29448,
-0.29915
+0.40649,
+0.29439,
+0.29912
 ],
 "markt": [
-0.51852,
-0.26116,
-0.22032
+0.50983,
+0.26463,
+0.22554
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 11 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 10 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Celta Vigo erspielt 1,1 xG pro Spiel, La Coruña 1,1.",
 "Celta Vigo lässt 1,5 xG pro Spiel zu, La Coruña 1,6."
 ],
 "lam": [
-1.35,
+1.36,
 1.13
 ],
 "teams": [
@@ -2962,40 +2853,40 @@
 ],
 "quoten": {
 "quote": [
-1.84,
-3.54,
-4.14
+1.87,
+3.53,
+4.09
 ],
-"anbieter": 17,
-"stand": "2026-12-27T00:57+01:00",
+"anbieter": 19,
+"stand": "2026-12-30T11:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-efabfbb5bd7d": {
 "id": "laliga-efabfbb5bd7d",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-04T21:00+01:00",
 "p": [
-0.57941,
-0.22362,
-0.19697
+0.5773,
+0.22381,
+0.19889
 ],
 "modell": [
-0.40194,
-0.25913,
-0.33893
+0.40212,
+0.25914,
+0.33873
 ],
 "markt": [
-0.57941,
-0.22362,
-0.19697
+0.5773,
+0.22381,
+0.19889
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 18 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Betis erspielt 1,6 xG pro Spiel, Alavés 1,6.",
 "Betis lässt 1,8 xG pro Spiel zu, Alavés 1,3."
 ],
@@ -3045,40 +2936,40 @@
 ],
 "quoten": {
 "quote": [
-1.65,
-4.06,
-4.59
+1.66,
+4.08,
+4.63
 ],
-"anbieter": 17,
-"stand": "2026-12-27T00:57+01:00",
+"anbieter": 19,
+"stand": "2026-12-30T11:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-291ea6f31719": {
 "id": "laliga-291ea6f31719",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-08T21:00+01:00",
 "p": [
-0.40508,
-0.2954,
-0.29952
+0.40518,
+0.29539,
+0.29944
 ],
 "modell": [
-0.51126,
-0.2792,
-0.20954
+0.51129,
+0.2791,
+0.2096
 ],
 "markt": [
-0.40508,
-0.2954,
-0.29952
+0.40518,
+0.29539,
+0.29944
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 11 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 13 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 15 Anbietern, ohne deren Marge.",
 "Elche erspielt 1,1 xG pro Spiel, Getafe 0,8.",
 "Elche lässt 1,7 xG pro Spiel zu, Getafe 1,6."
 ],
@@ -3128,45 +3019,45 @@
 ],
 "quoten": {
 "quote": [
-2.31,
+2.32,
 3.12,
-3.08
+3.09
 ],
-"anbieter": 13,
-"stand": "2026-12-27T00:54+01:00",
+"anbieter": 15,
+"stand": "2026-12-30T11:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-98c3bd8bef44": {
 "id": "laliga-98c3bd8bef44",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-09T14:00+01:00",
 "p": [
-0.80855,
-0.11743,
-0.07402
+0.80738,
+0.11799,
+0.07463
 ],
 "modell": [
-0.82303,
-0.11569,
-0.06128
+0.82262,
+0.11593,
+0.06145
 ],
 "markt": [
-0.80855,
-0.11743,
-0.07402
+0.80738,
+0.11799,
+0.07463
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 13 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 14 Anbietern, ohne deren Marge.",
 "Atlético erspielt 1,7 xG pro Spiel, Santander 1,5.",
 "Atlético lässt 1,2 xG pro Spiel zu, Santander 2,3."
 ],
 "lam": [
-3.28,
+3.27,
 0.89
 ],
 "teams": [
@@ -3212,39 +3103,45 @@
 "quoten": {
 "quote": [
 1.19,
-7.21,
-11.11
+7.19,
+11.03
 ],
-"anbieter": 13,
-"stand": "2026-12-27T00:57+01:00",
+"anbieter": 14,
+"stand": "2026-12-30T11:24+01:00",
 "quelle": "The Odds API"
+},
+"anlass": {
+"ereignisse": [],
+"meldungen": [
+"Winter-Transfer: Schlägt Inter bei Atlético zu?"
+]
 }
 },
 "laliga-601eb778e220": {
 "id": "laliga-601eb778e220",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-09T16:15+01:00",
 "p": [
-0.4032,
-0.27536,
-0.32144
+0.40565,
+0.27642,
+0.31793
 ],
 "modell": [
-0.4049,
-0.27873,
-0.31637
+0.40503,
+0.27869,
+0.31628
 ],
 "markt": [
-0.4032,
-0.27536,
-0.32144
+0.40565,
+0.27642,
+0.31793
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 14 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 15 Anbietern, ohne deren Marge.",
 "La Coruña erspielt 1,1 xG pro Spiel, Vallecano 1,4.",
 "La Coruña lässt 1,6 xG pro Spiel zu, Vallecano 1,6."
 ],
@@ -3295,39 +3192,39 @@
 "quoten": {
 "quote": [
 2.32,
-3.33,
-2.89
+3.32,
+2.91
 ],
-"anbieter": 14,
-"stand": "2026-12-27T00:57+01:00",
+"anbieter": 15,
+"stand": "2026-12-30T11:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-a7c6fe3787f7": {
 "id": "laliga-a7c6fe3787f7",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-09T21:00+01:00",
 "p": [
-0.91202,
-0.06201,
-0.02597
+0.91085,
+0.06295,
+0.0262
 ],
 "modell": [
-0.85406,
-0.1013,
-0.04464
+0.8536,
+0.10157,
+0.04482
 ],
 "markt": [
-0.91202,
-0.06201,
-0.02597
+0.91085,
+0.06295,
+0.0262
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 14 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 15 Anbietern, ohne deren Marge.",
 "Real Madrid erspielt 2,5 xG pro Spiel, Levante 1,2.",
 "Real Madrid lässt 0,9 xG pro Spiel zu, Levante 1,9."
 ],
@@ -3378,39 +3275,39 @@
 "quoten": {
 "quote": [
 1.06,
-12.69,
-24.57
+12.7,
+24.25
 ],
-"anbieter": 14,
-"stand": "2026-12-27T00:57+01:00",
+"anbieter": 15,
+"stand": "2026-12-30T11:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-989d110066ff": {
 "id": "laliga-989d110066ff",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-10T14:00+01:00",
 "p": [
-0.40379,
-0.26584,
-0.33038
+0.40963,
+0.26509,
+0.32528
 ],
 "modell": [
-0.46742,
-0.25165,
-0.28093
+0.4673,
+0.25169,
+0.28101
 ],
 "markt": [
-0.40379,
-0.26584,
-0.33038
+0.40963,
+0.26509,
+0.32528
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 14 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 15 Anbietern, ohne deren Marge.",
 "Alavés erspielt 1,6 xG pro Spiel, Sociedad 1,4.",
 "Alavés lässt 1,3 xG pro Spiel zu, Sociedad 1,8."
 ],
@@ -3460,40 +3357,40 @@
 ],
 "quoten": {
 "quote": [
-2.31,
-3.44,
-2.8
+2.29,
+3.47,
+2.83
 ],
-"anbieter": 14,
-"stand": "2026-12-27T00:57+01:00",
+"anbieter": 15,
+"stand": "2026-12-30T11:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-1dc6e19e3fd0": {
 "id": "laliga-1dc6e19e3fd0",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-10T16:15+01:00",
 "p": [
-0.31355,
-0.26464,
-0.42181
+0.31473,
+0.26319,
+0.42207
 ],
 "modell": [
-0.37433,
-0.27887,
-0.3468
+0.37446,
+0.27885,
+0.34669
 ],
 "markt": [
-0.31355,
-0.26464,
-0.42181
+0.31473,
+0.26319,
+0.42207
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 8 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 14 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 15 Anbietern, ohne deren Marge.",
 "Espanyol erspielt 1,1 xG pro Spiel, Betis 1,6.",
 "Espanyol lässt 1,3 xG pro Spiel zu, Betis 1,8."
 ],
@@ -3543,40 +3440,40 @@
 ],
 "quoten": {
 "quote": [
-2.97,
-3.45,
+2.96,
+3.47,
 2.21
 ],
-"anbieter": 14,
-"stand": "2026-12-27T00:57+01:00",
+"anbieter": 15,
+"stand": "2026-12-30T11:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-db0c21acf154": {
 "id": "laliga-db0c21acf154",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-10T16:15+01:00",
 "p": [
-0.58873,
-0.23649,
-0.17478
+0.58868,
+0.23664,
+0.17468
 ],
 "modell": [
-0.47908,
-0.27396,
-0.24696
+0.47903,
+0.27392,
+0.24705
 ],
 "markt": [
-0.58873,
-0.23649,
-0.17478
+0.58868,
+0.23664,
+0.17468
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 11 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 14 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 15 Anbietern, ohne deren Marge.",
 "Valencia erspielt 1,0 xG pro Spiel, Málaga 1,1.",
 "Valencia lässt 1,4 xG pro Spiel zu, Málaga 2,0."
 ],
@@ -3627,39 +3524,39 @@
 "quoten": {
 "quote": [
 1.61,
-3.84,
+3.85,
 5.09
 ],
-"anbieter": 14,
-"stand": "2026-12-27T00:57+01:00",
+"anbieter": 15,
+"stand": "2026-12-30T11:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-cb14a508b51a": {
 "id": "laliga-cb14a508b51a",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-10T18:30+01:00",
 "p": [
-0.49589,
-0.24075,
-0.26336
+0.49708,
+0.24083,
+0.26208
 ],
 "modell": [
-0.43804,
-0.26865,
-0.29332
+0.43808,
+0.26863,
+0.29329
 ],
 "markt": [
-0.49589,
-0.24075,
-0.26336
+0.49708,
+0.24083,
+0.26208
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 14 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 15 Anbietern, ohne deren Marge.",
 "Bilbao erspielt 1,8 xG pro Spiel, Villarreal 1,9.",
 "Bilbao lässt 1,1 xG pro Spiel zu, Villarreal 1,2."
 ],
@@ -3709,40 +3606,40 @@
 ],
 "quoten": {
 "quote": [
-1.91,
-3.77,
-3.45
+1.9,
+3.79,
+3.49
 ],
-"anbieter": 14,
-"stand": "2026-12-27T00:57+01:00",
+"anbieter": 15,
+"stand": "2026-12-30T11:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-3edf65a55f7a": {
 "id": "laliga-3edf65a55f7a",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-10T21:00+01:00",
 "p": [
-0.08826,
-0.13988,
-0.77186
+0.08542,
+0.1349,
+0.77968
 ],
 "modell": [
-0.07199,
-0.12171,
-0.8063
+0.07232,
+0.12208,
+0.8056
 ],
 "markt": [
-0.08826,
-0.13988,
-0.77186
+0.08542,
+0.1349,
+0.77968
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 14 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 15 Anbietern, ohne deren Marge.",
 "Osasuna erspielt 1,4 xG pro Spiel, Barcelona 3,2.",
 "Osasuna lässt 1,6 xG pro Spiel zu, Barcelona 1,0."
 ],
@@ -3792,40 +3689,40 @@
 ],
 "quoten": {
 "quote": [
-9.22,
-6.22,
-1.24
+9.45,
+6.36,
+1.23
 ],
-"anbieter": 14,
-"stand": "2026-12-27T00:57+01:00",
+"anbieter": 15,
+"stand": "2026-12-30T11:24+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-4a078ace1991": {
 "id": "laliga-4a078ace1991",
-"zeit": "2026-12-27T01:00+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-11T21:00+01:00",
 "p": [
-0.49696,
-0.26831,
-0.23473
+0.49756,
+0.26851,
+0.23393
 ],
 "modell": [
-0.54911,
-0.26115,
-0.18974
+0.54904,
+0.26112,
+0.18984
 ],
 "markt": [
-0.49696,
-0.26831,
-0.23473
+0.49756,
+0.26851,
+0.23393
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 5 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 14 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 15 Anbietern, ohne deren Marge.",
 "Sevilla erspielt 1,4 xG pro Spiel, Celta Vigo 1,1.",
 "Sevilla lässt 1,2 xG pro Spiel zu, Celta Vigo 1,5."
 ],
@@ -3876,11 +3773,11 @@
 "quoten": {
 "quote": [
 1.9,
-3.4,
+3.41,
 3.91
 ],
-"anbieter": 14,
-"stand": "2026-12-27T00:57+01:00",
+"anbieter": 15,
+"stand": "2026-12-30T11:24+01:00",
 "quelle": "The Odds API"
 }
 }
@@ -3969,10 +3866,10 @@
 },
 "auswertung": [],
 "fehler": null,
-"statistik": "2026-12-29T11:31+01:00",
+"statistik": "2026-12-30T11:26+01:00",
 "credits": {
-"rest": 494,
-"stand": "2026-12-27T00:00+00:00"
+"rest": 100,
+"stand": "2026-12-30T10:26+00:00"
 },
 "spaeter": null
 },
@@ -8055,81 +7952,9 @@ true
 }
 },
 "elc": {
-"letzte": "2026-12-29T11:31+01:00",
+"letzte": "2026-12-30T11:26+01:00",
 "abruf": "2026-12-29T11:31+01:00",
 "termine": [
-{
-"id": "elc-e071b095b2c6",
-"anstoss": "2026-12-29T19:00+01:00",
-"heim": "Wrexham AFC",
-"gast": "Blackburn Rovers"
-},
-{
-"id": "elc-052cf565c951",
-"anstoss": "2026-12-29T20:45+01:00",
-"heim": "Derby County",
-"gast": "Sheffield United"
-},
-{
-"id": "elc-1464e5b2d666",
-"anstoss": "2026-12-29T20:45+01:00",
-"heim": "Middlesbrough",
-"gast": "Bolton Wanderers"
-},
-{
-"id": "elc-329f65841712",
-"anstoss": "2026-12-29T20:45+01:00",
-"heim": "Norwich City",
-"gast": "Charlton Athletic"
-},
-{
-"id": "elc-4ab02caf3f25",
-"anstoss": "2026-12-29T20:45+01:00",
-"heim": "Millwall",
-"gast": "Portsmouth"
-},
-{
-"id": "elc-4e17fad141a9",
-"anstoss": "2026-12-29T20:45+01:00",
-"heim": "Swansea City",
-"gast": "Queens Park Rangers"
-},
-{
-"id": "elc-99af2e7079e9",
-"anstoss": "2026-12-29T20:45+01:00",
-"heim": "Burnley",
-"gast": "Lincoln City"
-},
-{
-"id": "elc-9ff1eae910f9",
-"anstoss": "2026-12-29T20:45+01:00",
-"heim": "West Bromwich Albion",
-"gast": "Preston North End"
-},
-{
-"id": "elc-d81204c5ccbb",
-"anstoss": "2026-12-29T20:45+01:00",
-"heim": "Bristol City",
-"gast": "Stoke City"
-},
-{
-"id": "elc-dd1720cb77d1",
-"anstoss": "2026-12-29T20:45+01:00",
-"heim": "Watford",
-"gast": "Wolverhampton Wanderers"
-},
-{
-"id": "elc-da614c397d7e",
-"anstoss": "2026-12-29T21:00+01:00",
-"heim": "Birmingham City",
-"gast": "Cardiff City"
-},
-{
-"id": "elc-3cbc4bf7f450",
-"anstoss": "2026-12-29T21:15+01:00",
-"heim": "Southampton",
-"gast": "West Ham United"
-},
 {
 "id": "elc-3db4d9ab5269",
 "anstoss": "2027-01-01T13:30+01:00",
@@ -10465,7 +10290,7 @@ true
 },
 "auswertung": [],
 "fehler": null,
-"statistik": "2026-12-29T11:31+01:00",
+"statistik": "2026-12-30T11:26+01:00",
 "spaeter": null,
 "credits": {
 "rest": 219,
@@ -10473,8 +10298,8 @@ true
 }
 },
 "laliga2": {
-"letzte": "2026-12-29T11:31+01:00",
-"abruf": "2026-12-27T02:39+01:00",
+"letzte": "2026-12-30T11:26+01:00",
+"abruf": "2026-12-30T11:26+01:00",
 "termine": [
 {
 "id": "laliga2-0ea1d0cd4cc1",
@@ -10546,29 +10371,29 @@ true
 "letzter": {
 "laliga2-0ea1d0cd4cc1": {
 "id": "laliga2-0ea1d0cd4cc1",
-"zeit": "2026-12-27T02:39+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-02T14:00+01:00",
 "p": [
-0.58185,
-0.23175,
-0.1864
+0.58189,
+0.2331,
+0.18502
 ],
 "modell": [
-0.50284,
-0.26615,
-0.23101
+0.50257,
+0.26623,
+0.2312
 ],
 "markt": [
-0.58185,
-0.23175,
-0.1864
+0.58189,
+0.2331,
+0.18502
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 8 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 15 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge.",
 "Eibar erspielt 1,4 xG pro Spiel, Sociedad B 1,2.",
 "Eibar lässt 1,2 xG pro Spiel zu, Sociedad B 1,5."
 ],
@@ -10618,37 +10443,37 @@ true
 ],
 "quoten": {
 "quote": [
-1.6,
-3.78,
-4.6
+1.61,
+3.82,
+4.62
 ],
-"anbieter": 15,
-"stand": "2026-12-27T02:38+01:00",
+"anbieter": 17,
+"stand": "2026-12-30T11:25+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga2-43bc230437ad": {
 "id": "laliga2-43bc230437ad",
-"zeit": "2026-12-27T02:39+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-02T16:15+01:00",
 "p": [
-0.52137,
-0.26461,
-0.21402
+0.51124,
+0.26741,
+0.22134
 ],
 "modell": [
 0.37823,
-0.30389,
-0.31789
+0.30385,
+0.31792
 ],
 "markt": [
-0.52137,
-0.26461,
-0.21402
+0.51124,
+0.26741,
+0.22134
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 14 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 13 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 15 Anbietern, ohne deren Marge.",
@@ -10701,40 +10526,40 @@ true
 ],
 "quoten": {
 "quote": [
-1.79,
-3.35,
-4.09
+1.82,
+3.36,
+4.02
 ],
 "anbieter": 15,
-"stand": "2026-12-27T02:38+01:00",
+"stand": "2026-12-30T11:25+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga2-d7939407193e": {
 "id": "laliga2-d7939407193e",
-"zeit": "2026-12-27T02:39+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-02T18:30+01:00",
 "p": [
-0.50426,
-0.26969,
-0.22605
+0.50346,
+0.26695,
+0.22959
 ],
 "modell": [
-0.50258,
-0.25941,
-0.23801
+0.50253,
+0.25945,
+0.23802
 ],
 "markt": [
-0.50426,
-0.26969,
-0.22605
+0.50346,
+0.26695,
+0.22959
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 16 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
 "Valladolid erspielt 1,5 xG pro Spiel, Burgos 1,3.",
 "Valladolid lässt 1,4 xG pro Spiel zu, Burgos 1,3."
 ],
@@ -10784,40 +10609,40 @@ true
 ],
 "quoten": {
 "quote": [
-1.83,
-3.33,
+1.85,
+3.36,
 3.87
 ],
-"anbieter": 16,
-"stand": "2026-12-27T02:38+01:00",
+"anbieter": 18,
+"stand": "2026-12-30T11:25+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga2-09a1643e0495": {
 "id": "laliga2-09a1643e0495",
-"zeit": "2026-12-27T02:39+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-02T21:00+01:00",
 "p": [
-0.37527,
-0.27726,
-0.34747
+0.37481,
+0.27761,
+0.34758
 ],
 "modell": [
-0.48212,
-0.2745,
+0.48213,
+0.27449,
 0.24338
 ],
 "markt": [
-0.37527,
-0.27726,
-0.34747
+0.37481,
+0.27761,
+0.34758
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 11 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 16 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
 "Granada erspielt 1,5 xG pro Spiel, Almería 1,5.",
 "Granada lässt 1,2 xG pro Spiel zu, Almería 1,2."
 ],
@@ -10868,44 +10693,44 @@ true
 "quoten": {
 "quote": [
 2.45,
-3.22,
-2.6
+3.23,
+2.63
 ],
-"anbieter": 16,
-"stand": "2026-12-27T02:38+01:00",
+"anbieter": 18,
+"stand": "2026-12-30T11:25+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga2-068144fa8f5b": {
 "id": "laliga2-068144fa8f5b",
-"zeit": "2026-12-27T02:39+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-03T14:00+01:00",
 "p": [
-0.54234,
-0.22939,
-0.22827
+0.51207,
+0.23921,
+0.24872
 ],
 "modell": [
-0.59681,
-0.21927,
-0.18392
+0.59664,
+0.21938,
+0.18398
 ],
 "markt": [
-0.54234,
-0.22939,
-0.22827
+0.51207,
+0.23921,
+0.24872
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 5 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 8 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 12 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
 "Córdoba erspielt 1,8 xG pro Spiel, Andorra 1,4.",
 "Córdoba lässt 1,6 xG pro Spiel zu, Andorra 1,2."
 ],
 "lam": [
-2.17,
+2.16,
 1.15
 ],
 "teams": [
@@ -10950,40 +10775,40 @@ true
 ],
 "quoten": {
 "quote": [
-1.71,
-3.78,
-3.8
+1.81,
+3.69,
+3.58
 ],
-"anbieter": 12,
-"stand": "2026-12-27T02:38+01:00",
+"anbieter": 18,
+"stand": "2026-12-30T11:25+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga2-f38172743d95": {
 "id": "laliga2-f38172743d95",
-"zeit": "2026-12-27T02:39+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-03T16:15+01:00",
 "p": [
-0.37309,
-0.27506,
-0.35185
+0.37248,
+0.27665,
+0.35087
 ],
 "modell": [
-0.37511,
+0.37514,
 0.28773,
-0.33717
+0.33713
 ],
 "markt": [
-0.37309,
-0.27506,
-0.35185
+0.37248,
+0.27665,
+0.35087
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 12 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
 "Cádiz erspielt 1,1 xG pro Spiel, Albacete 1,3.",
 "Cádiz lässt 1,3 xG pro Spiel zu, Albacete 1,5."
 ],
@@ -11033,40 +10858,40 @@ true
 ],
 "quoten": {
 "quote": [
-2.43,
-3.23,
-2.58
+2.45,
+3.26,
+2.62
 ],
-"anbieter": 12,
-"stand": "2026-12-27T02:38+01:00",
+"anbieter": 18,
+"stand": "2026-12-30T11:25+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga2-396fde82619b": {
 "id": "laliga2-396fde82619b",
-"zeit": "2026-12-27T02:39+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-03T18:30+01:00",
 "p": [
-0.2365,
-0.26479,
-0.49871
+0.23965,
+0.26317,
+0.49718
 ],
 "modell": [
-0.24227,
-0.28463,
-0.4731
+0.24264,
+0.2847,
+0.47266
 ],
 "markt": [
-0.2365,
-0.26479,
-0.49871
+0.23965,
+0.26317,
+0.49718
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 12 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
 "Oviedo erspielt 1,2 xG pro Spiel, Castellón 1,7.",
 "Oviedo lässt 1,5 xG pro Spiel zu, Castellón 0,9."
 ],
@@ -11116,40 +10941,40 @@ true
 ],
 "quoten": {
 "quote": [
-3.71,
-3.35,
-1.85
+3.7,
+3.39,
+1.88
 ],
-"anbieter": 12,
-"stand": "2026-12-27T02:38+01:00",
+"anbieter": 18,
+"stand": "2026-12-30T11:25+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga2-7ebb150849e0": {
 "id": "laliga2-7ebb150849e0",
-"zeit": "2026-12-27T02:39+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-03T18:30+01:00",
 "p": [
-0.44962,
-0.28304,
-0.26735
+0.4532,
+0.28353,
+0.26327
 ],
 "modell": [
-0.37685,
-0.30812,
-0.31503
+0.37694,
+0.30805,
+0.31501
 ],
 "markt": [
-0.44962,
-0.28304,
-0.26735
+0.4532,
+0.28353,
+0.26327
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 7 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 8 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 12 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
 "Las Palmas erspielt 1,1 xG pro Spiel, Tenerife 0,9.",
 "Las Palmas lässt 1,4 xG pro Spiel zu, Tenerife 1,1."
 ],
@@ -11199,40 +11024,40 @@ true
 ],
 "quoten": {
 "quote": [
-2.03,
-3.15,
-3.33
+2.04,
+3.18,
+3.39
 ],
-"anbieter": 12,
-"stand": "2026-12-27T02:38+01:00",
+"anbieter": 18,
+"stand": "2026-12-30T11:25+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga2-1f9691796f47": {
 "id": "laliga2-1f9691796f47",
-"zeit": "2026-12-27T02:39+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-03T21:00+01:00",
 "p": [
-0.54391,
-0.25749,
-0.19861
+0.54616,
+0.25994,
+0.1939
 ],
 "modell": [
-0.48557,
-0.29885,
-0.21558
+0.4856,
+0.29877,
+0.21562
 ],
 "markt": [
-0.54391,
-0.25749,
-0.19861
+0.54616,
+0.25994,
+0.1939
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 12 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge.",
 "Mallorca erspielt 1,2 xG pro Spiel, Gijón 1,2.",
 "Mallorca lässt 1,2 xG pro Spiel zu, Gijón 1,1."
 ],
@@ -11283,39 +11108,39 @@ true
 "quoten": {
 "quote": [
 1.71,
-3.43,
-4.32
+3.45,
+4.42
 ],
-"anbieter": 12,
-"stand": "2026-12-27T02:38+01:00",
+"anbieter": 17,
+"stand": "2026-12-30T11:25+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga2-4a6bc9ad102e": {
 "id": "laliga2-4a6bc9ad102e",
-"zeit": "2026-12-27T02:39+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-04T19:00+01:00",
 "p": [
-0.55729,
-0.24518,
-0.19753
+0.55446,
+0.24152,
+0.20401
 ],
 "modell": [
-0.48708,
-0.26097,
-0.25195
+0.48702,
+0.26102,
+0.25196
 ],
 "markt": [
-0.55729,
-0.24518,
-0.19753
+0.55446,
+0.24152,
+0.20401
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 7 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 12 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge.",
 "Leganés erspielt 1,3 xG pro Spiel, Celta B 1,3.",
 "Leganés lässt 1,4 xG pro Spiel zu, Celta B 1,6."
 ],
@@ -11366,39 +11191,39 @@ true
 "quoten": {
 "quote": [
 1.67,
-3.59,
-4.32
+3.65,
+4.35
 ],
-"anbieter": 12,
-"stand": "2026-12-27T02:38+01:00",
+"anbieter": 17,
+"stand": "2026-12-30T11:25+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga2-e533f7cb8f1a": {
 "id": "laliga2-e533f7cb8f1a",
-"zeit": "2026-12-27T02:39+01:00",
+"zeit": "2026-12-30T11:26+01:00",
 "anstoss": "2027-01-04T21:00+01:00",
 "p": [
-0.56369,
-0.24813,
-0.18818
+0.55685,
+0.24901,
+0.19414
 ],
 "modell": [
-0.51271,
-0.25766,
-0.22963
+0.51239,
+0.25777,
+0.22984
 ],
 "markt": [
-0.56369,
-0.24813,
-0.18818
+0.55685,
+0.24901,
+0.19414
 ],
-"stufe": "mittel",
+"stufe": "hoch",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 5 Punkte auseinander."
+"Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 12 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge.",
 "Eldense erspielt 1,3 xG pro Spiel, Ceuta 1,3.",
 "Eldense lässt 1,1 xG pro Spiel zu, Ceuta 1,8."
 ],
@@ -11448,12 +11273,12 @@ true
 ],
 "quoten": {
 "quote": [
-1.65,
-3.54,
-4.52
+1.68,
+3.59,
+4.47
 ],
-"anbieter": 12,
-"stand": "2026-12-27T02:38+01:00",
+"anbieter": 17,
+"stand": "2026-12-30T11:25+01:00",
 "quelle": "The Odds API"
 }
 }
@@ -11506,11 +11331,11 @@ true
 },
 "auswertung": [],
 "fehler": null,
-"statistik": "2026-12-29T11:31+01:00",
+"statistik": "2026-12-30T11:26+01:00",
 "spaeter": null,
 "credits": {
-"rest": 472,
-"stand": "2026-12-27T01:39+00:00"
+"rest": 99,
+"stand": "2026-12-30T10:26+00:00"
 }
 }
 }
