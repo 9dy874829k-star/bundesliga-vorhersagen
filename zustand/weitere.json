@@ -4744,7 +4744,7 @@
 "spaeter": null
 },
 "ucl": {
-"letzte": "2026-12-30T16:51+01:00",
+"letzte": "2026-12-31T16:13+01:00",
 "abruf": "2026-12-30T16:51+01:00",
 "termine": [
 {
@@ -4800,6 +4800,60 @@
 "anstoss": "2027-01-19T21:00+01:00",
 "heim": "Porto",
 "gast": "Slavia Praha"
+},
+{
+"id": "ucl-384ef578e067",
+"anstoss": "2027-01-20T18:45+01:00",
+"heim": "Fenerbahce",
+"gast": "Villarreal"
+},
+{
+"id": "ucl-cd26145bfb02",
+"anstoss": "2027-01-20T18:45+01:00",
+"heim": "Sabah FK",
+"gast": "Napoli"
+},
+{
+"id": "ucl-190606fc04be",
+"anstoss": "2027-01-20T21:00+01:00",
+"heim": "RB Leipzig",
+"gast": "Shakhtar Donetsk"
+},
+{
+"id": "ucl-2bb8b77c5e15",
+"anstoss": "2027-01-20T21:00+01:00",
+"heim": "Como",
+"gast": "Paris Saint Germain"
+},
+{
+"id": "ucl-48f79cd00472",
+"anstoss": "2027-01-20T21:00+01:00",
+"heim": "Real Betis",
+"gast": "Arsenal"
+},
+{
+"id": "ucl-5672151d8639",
+"anstoss": "2027-01-20T21:00+01:00",
+"heim": "Sporting Lisbon",
+"gast": "Barcelona"
+},
+{
+"id": "ucl-6ea445f99fb0",
+"anstoss": "2027-01-20T21:00+01:00",
+"heim": "Manchester United",
+"gast": "Bayern Munich"
+},
+{
+"id": "ucl-759499d9ae7c",
+"anstoss": "2027-01-20T21:00+01:00",
+"heim": "RC Lens",
+"gast": "Manchester City"
+},
+{
+"id": "ucl-d9e344457caf",
+"anstoss": "2027-01-20T21:00+01:00",
+"heim": "Viking FK",
+"gast": "PSV Eindhoven"
 }
 ],
 "letzter": {
@@ -5155,12 +5209,48 @@
 "ucl-e3e54b9233c2": [
 "Porto",
 "Slavia Praha"
+],
+"ucl-384ef578e067": [
+"Fenerbahce",
+"Villarreal"
+],
+"ucl-cd26145bfb02": [
+"Sabah FK",
+"Napoli"
+],
+"ucl-190606fc04be": [
+"RB Leipzig",
+"Shakhtar Donetsk"
+],
+"ucl-2bb8b77c5e15": [
+"Como",
+"Paris Saint Germain"
+],
+"ucl-48f79cd00472": [
+"Real Betis",
+"Arsenal"
+],
+"ucl-5672151d8639": [
+"Sporting Lisbon",
+"Barcelona"
+],
+"ucl-6ea445f99fb0": [
+"Manchester United",
+"Bayern Munich"
+],
+"ucl-759499d9ae7c": [
+"RC Lens",
+"Manchester City"
+],
+"ucl-d9e344457caf": [
+"Viking FK",
+"PSV Eindhoven"
 ]
 },
 "auswertung": [],
 "fehler": null,
 "statistik": null,
-"spaeter": "2027-01-20T18:45+01:00",
+"spaeter": null,
 "credits": {
 "rest": 98,
 "stand": "2026-12-30T15:51+00:00"
