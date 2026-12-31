@@ -5257,7 +5257,7 @@
 }
 },
 "nfl": {
-"letzte": "2026-12-30T18:15+01:00",
+"letzte": "2026-12-31T18:24+01:00",
 "abruf": "2026-12-30T18:15+01:00",
 "termine": [
 {
@@ -6778,8 +6778,8 @@
 ]
 }
 ],
-"fehler": null,
-"statistik": "2026-12-30T18:15+01:00",
+"fehler": "Quotenabruf ausgelassen, um das Monatskontingent für die Bundesliga zu schonen",
+"statistik": "2026-12-31T18:24+01:00",
 "credits": {
 "rest": 95,
 "stand": "2026-12-30T17:15+00:00"
@@ -6787,335 +6787,65 @@
 "spaeter": null
 },
 "nba": {
-"letzte": "2026-12-30T18:15+01:00",
+"letzte": "2026-12-31T18:24+01:00",
 "abruf": "2026-12-30T18:15+01:00",
 "termine": [
 {
-"id": "nba-9a72878e17a2",
-"anstoss": "2026-12-31T01:10+01:00",
-"heim": "Detroit Pistons",
-"gast": "New Orleans Pelicans"
+"id": "nba-387a0bb14c3c",
+"anstoss": "2026-12-31T19:10+01:00",
+"heim": "Charlotte Hornets",
+"gast": "San Antonio Spurs"
 },
 {
-"id": "nba-4e10de9a396f",
-"anstoss": "2026-12-31T01:40+01:00",
-"heim": "Toronto Raptors",
-"gast": "Washington Wizards"
+"id": "nba-1cb16ad5e5d0",
+"anstoss": "2026-12-31T21:10+01:00",
+"heim": "Atlanta Hawks",
+"gast": "Milwaukee Bucks"
 },
 {
-"id": "nba-79a6bc9f88e9",
-"anstoss": "2026-12-31T02:10+01:00",
-"heim": "Chicago Bulls",
-"gast": "Boston Celtics"
+"id": "nba-66abf40b523f",
+"anstoss": "2026-12-31T21:10+01:00",
+"heim": "Cleveland Cavaliers",
+"gast": "Los Angeles Clippers"
 },
 {
-"id": "nba-2067f17f6f49",
-"anstoss": "2026-12-31T03:10+01:00",
+"id": "nba-d1a909f847c9",
+"anstoss": "2026-12-31T21:10+01:00",
+"heim": "Indiana Pacers",
+"gast": "Orlando Magic"
+},
+{
+"id": "nba-ca33b55d99e9",
+"anstoss": "2026-12-31T22:10+01:00",
+"heim": "Minnesota Timberwolves",
+"gast": "Denver Nuggets"
+},
+{
+"id": "nba-b7ccf8b2dade",
+"anstoss": "2027-01-01T00:10+01:00",
+"heim": "Sacramento Kings",
+"gast": "Brooklyn Nets"
+},
+{
+"id": "nba-676fea61db81",
+"anstoss": "2027-01-01T02:10+01:00",
+"heim": "New Orleans Pelicans",
+"gast": "Los Angeles Lakers"
+},
+{
+"id": "nba-8d621fd7ab8d",
+"anstoss": "2027-01-01T02:10+01:00",
+"heim": "Oklahoma City Thunder",
+"gast": "Miami Heat"
+},
+{
+"id": "nba-3d321437ea99",
+"anstoss": "2027-01-01T03:10+01:00",
 "heim": "Phoenix Suns",
-"gast": "Philadelphia 76ers"
-},
-{
-"id": "nba-3a1916abebfd",
-"anstoss": "2026-12-31T03:10+01:00",
-"heim": "Utah Jazz",
 "gast": "New York Knicks"
-},
-{
-"id": "nba-9391e1cfef8d",
-"anstoss": "2026-12-31T04:10+01:00",
-"heim": "Golden State Warriors",
-"gast": "Houston Rockets"
 }
 ],
 "letzter": {
-"nba-0282962cfa78": {
-"id": "nba-0282962cfa78",
-"zeit": "2026-12-29T17:49+01:00",
-"anstoss": "2026-12-30T01:10+01:00",
-"p": [
-0.74176,
-0.25824
-],
-"modell": null,
-"markt": [
-0.74176,
-0.25824
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-1.3,
-3.55
-],
-"anbieter": 23,
-"stand": "2026-12-29T17:46+01:00",
-"quelle": "The Odds API"
-}
-},
-"nba-4e44986e2a59": {
-"id": "nba-4e44986e2a59",
-"zeit": "2026-12-29T17:49+01:00",
-"anstoss": "2026-12-30T01:10+01:00",
-"p": [
-0.66693,
-0.33307
-],
-"modell": null,
-"markt": [
-0.66693,
-0.33307
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-1.44,
-2.78
-],
-"anbieter": 23,
-"stand": "2026-12-29T17:46+01:00",
-"quelle": "The Odds API"
-}
-},
-"nba-e8c2d04da871": {
-"id": "nba-e8c2d04da871",
-"zeit": "2026-12-29T17:49+01:00",
-"anstoss": "2026-12-30T01:10+01:00",
-"p": [
-0.516,
-0.484
-],
-"modell": null,
-"markt": [
-0.516,
-0.484
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-1.84,
-1.96
-],
-"anbieter": 23,
-"stand": "2026-12-29T17:46+01:00",
-"quelle": "The Odds API"
-}
-},
-"nba-0e023bf1f7ff": {
-"id": "nba-0e023bf1f7ff",
-"zeit": "2026-12-29T17:49+01:00",
-"anstoss": "2026-12-30T02:10+01:00",
-"p": [
-0.84175,
-0.15825
-],
-"modell": null,
-"markt": [
-0.84175,
-0.15825
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-1.15,
-5.43
-],
-"anbieter": 23,
-"stand": "2026-12-29T17:46+01:00",
-"quelle": "The Odds API"
-}
-},
-"nba-0fbfb5212bfa": {
-"id": "nba-0fbfb5212bfa",
-"zeit": "2026-12-29T17:49+01:00",
-"anstoss": "2026-12-30T02:10+01:00",
-"p": [
-0.39969,
-0.60031
-],
-"modell": null,
-"markt": [
-0.39969,
-0.60031
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-2.36,
-1.59
-],
-"anbieter": 23,
-"stand": "2026-12-29T17:46+01:00",
-"quelle": "The Odds API"
-}
-},
-"nba-b219621a6cfc": {
-"id": "nba-b219621a6cfc",
-"zeit": "2026-12-29T17:49+01:00",
-"anstoss": "2026-12-30T02:10+01:00",
-"p": [
-0.46612,
-0.53388
-],
-"modell": null,
-"markt": [
-0.46612,
-0.53388
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-2.03,
-1.79
-],
-"anbieter": 23,
-"stand": "2026-12-29T17:46+01:00",
-"quelle": "The Odds API"
-}
-},
-"nba-aac71b496263": {
-"id": "nba-aac71b496263",
-"zeit": "2026-12-29T17:49+01:00",
-"anstoss": "2026-12-30T04:10+01:00",
-"p": [
-0.74948,
-0.25052
-],
-"modell": null,
-"markt": [
-0.74948,
-0.25052
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-1.29,
-3.61
-],
-"anbieter": 23,
-"stand": "2026-12-29T17:46+01:00",
-"quelle": "The Odds API"
-}
-},
-"nba-c8bd3a929fd8": {
-"id": "nba-c8bd3a929fd8",
-"zeit": "2026-12-29T17:49+01:00",
-"anstoss": "2026-12-30T04:10+01:00",
-"p": [
-0.225,
-0.775
-],
-"modell": null,
-"markt": [
-0.225,
-0.775
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-4.0,
-1.25
-],
-"anbieter": 23,
-"stand": "2026-12-29T17:46+01:00",
-"quelle": "The Odds API"
-}
-},
-"nba-d71e6cdb6fb6": {
-"id": "nba-d71e6cdb6fb6",
-"zeit": "2026-12-29T17:49+01:00",
-"anstoss": "2026-12-30T04:40+01:00",
-"p": [
-0.4281,
-0.5719
-],
-"modell": null,
-"markt": [
-0.4281,
-0.5719
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 23 Anbietern, ohne deren Marge."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-2.21,
-1.67
-],
-"anbieter": 23,
-"stand": "2026-12-29T17:46+01:00",
-"quelle": "The Odds API"
-}
-},
 "nba-9a72878e17a2": {
 "id": "nba-9a72878e17a2",
 "zeit": "2026-12-30T18:15+01:00",
@@ -7310,22 +7040,6 @@
 }
 },
 "paare": {
-"nba-ceaad85f17bd": [
-"Toronto Raptors",
-"New Orleans Pelicans"
-],
-"nba-c8af0d9a043c": [
-"Boston Celtics",
-"Cleveland Cavaliers"
-],
-"nba-df23cf6e2b3e": [
-"Phoenix Suns",
-"Golden State Warriors"
-],
-"nba-0089ab0a6033": [
-"Denver Nuggets",
-"Minnesota Timberwolves"
-],
 "nba-0282962cfa78": [
 "Indiana Pacers",
 "Los Angeles Clippers"
@@ -7385,10 +7099,46 @@
 "nba-9391e1cfef8d": [
 "Golden State Warriors",
 "Houston Rockets"
+],
+"nba-387a0bb14c3c": [
+"Charlotte Hornets",
+"San Antonio Spurs"
+],
+"nba-1cb16ad5e5d0": [
+"Atlanta Hawks",
+"Milwaukee Bucks"
+],
+"nba-66abf40b523f": [
+"Cleveland Cavaliers",
+"Los Angeles Clippers"
+],
+"nba-d1a909f847c9": [
+"Indiana Pacers",
+"Orlando Magic"
+],
+"nba-ca33b55d99e9": [
+"Minnesota Timberwolves",
+"Denver Nuggets"
+],
+"nba-b7ccf8b2dade": [
+"Sacramento Kings",
+"Brooklyn Nets"
+],
+"nba-676fea61db81": [
+"New Orleans Pelicans",
+"Los Angeles Lakers"
+],
+"nba-8d621fd7ab8d": [
+"Oklahoma City Thunder",
+"Miami Heat"
+],
+"nba-3d321437ea99": [
+"Phoenix Suns",
+"New York Knicks"
 ]
 },
 "auswertung": [],
-"fehler": null,
+"fehler": "Quotenabruf ausgelassen, um das Monatskontingent für die Bundesliga zu schonen",
 "statistik": null,
 "credits": {
 "rest": 94,
@@ -7397,7 +7147,7 @@
 "spaeter": null
 },
 "ufc": {
-"letzte": "2026-12-30T18:15+01:00",
+"letzte": "2026-12-31T18:24+01:00",
 "abruf": "2026-12-29T17:49+01:00",
 "termine": [
 {
@@ -9204,7 +8954,7 @@ true
 ]
 },
 "f1": {
-"letzte": "2026-12-30T18:15+01:00",
+"letzte": "2026-12-31T18:24+01:00",
 "abruf": "2026-12-30T18:15+01:00",
 "termine": [],
 "letzter": {},
