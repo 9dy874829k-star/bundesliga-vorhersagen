@@ -256,26 +256,6 @@
 "tipp": 0,
 "p": 0.85374
 },
-"nba-4e10de9a396f": {
-"id": "nba-4e10de9a396f",
-"liga": "nba",
-"heim": "Raptors",
-"gast": "Wizards",
-"anstoss": "2026-12-31T01:40+01:00",
-"zeit": "2026-12-30T18:15+01:00",
-"tipp": 0,
-"p": 0.72442
-},
-"nba-79a6bc9f88e9": {
-"id": "nba-79a6bc9f88e9",
-"liga": "nba",
-"heim": "Bulls",
-"gast": "Celtics",
-"anstoss": "2026-12-31T02:10+01:00",
-"zeit": "2026-12-30T18:15+01:00",
-"tipp": 1,
-"p": 0.83114
-},
 "nba-9391e1cfef8d": {
 "id": "nba-9391e1cfef8d",
 "liga": "nba",
@@ -671,9 +651,41 @@
 115,
 97
 ]
+},
+{
+"id": "nba-4e10de9a396f",
+"liga": "nba",
+"heim": "Raptors",
+"gast": "Wizards",
+"anstoss": "2026-12-31T01:40+01:00",
+"zeit": "2026-12-30T18:15+01:00",
+"tipp": 0,
+"p": 0.72442,
+"y": 0,
+"richtig": true,
+"stand": [
+113,
+100
+]
+},
+{
+"id": "nba-79a6bc9f88e9",
+"liga": "nba",
+"heim": "Bulls",
+"gast": "Celtics",
+"anstoss": "2026-12-31T02:10+01:00",
+"zeit": "2026-12-30T18:15+01:00",
+"tipp": 1,
+"p": 0.83114,
+"y": 1,
+"richtig": true,
+"stand": [
+100,
+115
+]
 }
 ],
 "ohne": [],
 "abrufe": {},
-"geprueft": "2026-12-31T03:56+01:00"
+"geprueft": "2026-12-31T04:28+01:00"
 }
