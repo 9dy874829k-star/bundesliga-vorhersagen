@@ -4730,15 +4730,9 @@
 }
 },
 "nfl": {
-"letzte": "2026-12-31T18:24+01:00",
-"abruf": "2026-12-30T18:15+01:00",
+"letzte": "2027-01-01T18:13+01:00",
+"abruf": "2027-01-01T18:13+01:00",
 "termine": [
-{
-"id": "nfl-be268ce293cf",
-"anstoss": "2027-01-01T02:16+01:00",
-"heim": "Cincinnati Bengals",
-"gast": "Baltimore Ravens"
-},
 {
 "id": "nfl-c96a3e9e4056",
 "anstoss": "2027-01-02T22:31+01:00",
@@ -4833,23 +4827,23 @@
 "letzter": {
 "nfl-c96a3e9e4056": {
 "id": "nfl-c96a3e9e4056",
-"zeit": "2026-12-30T18:15+01:00",
+"zeit": "2027-01-01T18:13+01:00",
 "anstoss": "2027-01-02T22:31+01:00",
 "p": [
-0.72669,
-0.27331
+0.73308,
+0.26692
 ],
 "modell": [
-0.78653,
-0.21347
+0.78629,
+0.21371
 ],
 "markt": [
-0.72669,
-0.27331
+0.73308,
+0.26692
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 5 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
@@ -4893,33 +4887,33 @@
 ],
 "quoten": {
 "quote": [
-1.33,
-3.33
+1.32,
+3.4
 ],
 "anbieter": 19,
-"stand": "2026-12-30T18:13+01:00",
+"stand": "2027-01-01T18:09+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-67d842cb7330": {
 "id": "nfl-67d842cb7330",
-"zeit": "2026-12-30T18:15+01:00",
+"zeit": "2027-01-01T18:13+01:00",
 "anstoss": "2027-01-03T02:01+01:00",
 "p": [
-0.22513,
-0.77487
+0.22817,
+0.77183
 ],
 "modell": [
-0.28274,
-0.71726
+0.2831,
+0.7169
 ],
 "markt": [
-0.22513,
-0.77487
+0.22817,
+0.77183
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 5 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
@@ -4963,29 +4957,29 @@
 ],
 "quoten": {
 "quote": [
-3.96,
+3.91,
 1.25
 ],
 "anbieter": 19,
-"stand": "2026-12-30T18:13+01:00",
+"stand": "2027-01-01T18:09+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-419106b9bcc9": {
 "id": "nfl-419106b9bcc9",
-"zeit": "2026-12-30T18:15+01:00",
+"zeit": "2027-01-01T18:13+01:00",
 "anstoss": "2027-01-03T19:01+01:00",
 "p": [
-0.35311,
-0.64689
+0.35084,
+0.64916
 ],
 "modell": [
-0.43299,
-0.56701
+0.4333,
+0.5667
 ],
 "markt": [
-0.35311,
-0.64689
+0.35084,
+0.64916
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -5033,29 +5027,29 @@
 ],
 "quoten": {
 "quote": [
-2.64,
+2.66,
 1.48
 ],
 "anbieter": 19,
-"stand": "2026-12-30T18:13+01:00",
+"stand": "2027-01-01T18:09+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-b009f04b4f61": {
 "id": "nfl-b009f04b4f61",
-"zeit": "2026-12-30T18:15+01:00",
+"zeit": "2027-01-01T18:13+01:00",
 "anstoss": "2027-01-03T19:01+01:00",
 "p": [
-0.36551,
-0.63449
+0.34748,
+0.65252
 ],
 "modell": [
-0.38606,
-0.61394
+0.38646,
+0.61354
 ],
 "markt": [
-0.36551,
-0.63449
+0.34748,
+0.65252
 ],
 "stufe": "hoch",
 "stufe_gruende": [
@@ -5103,33 +5097,33 @@
 ],
 "quoten": {
 "quote": [
-2.56,
-1.51
+2.68,
+1.47
 ],
 "anbieter": 19,
-"stand": "2026-12-30T18:13+01:00",
+"stand": "2027-01-01T18:09+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-bfe51fa0034c": {
 "id": "nfl-bfe51fa0034c",
-"zeit": "2026-12-30T18:15+01:00",
+"zeit": "2027-01-01T18:13+01:00",
 "anstoss": "2027-01-03T19:01+01:00",
 "p": [
-0.34036,
-0.65964
+0.34854,
+0.65146
 ],
 "modell": [
-0.43196,
-0.56804
+0.43236,
+0.56764
 ],
 "markt": [
-0.34036,
-0.65964
+0.34854,
+0.65146
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 9 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 8 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
@@ -5173,36 +5167,36 @@
 ],
 "quoten": {
 "quote": [
-2.73,
-1.45
+2.67,
+1.48
 ],
 "anbieter": 19,
-"stand": "2026-12-30T18:13+01:00",
+"stand": "2027-01-01T18:09+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-c8945d476449": {
 "id": "nfl-c8945d476449",
-"zeit": "2026-12-30T18:15+01:00",
+"zeit": "2027-01-01T18:13+01:00",
 "anstoss": "2027-01-03T19:01+01:00",
 "p": [
-0.59398,
-0.40602
+0.58642,
+0.41358
 ],
 "modell": [
-0.55148,
-0.44852
+0.55157,
+0.44843
 ],
 "markt": [
-0.59398,
-0.40602
+0.58642,
+0.41358
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 15 Anbietern, ohne deren Marge.",
 "Cowboys: 5 Siege, 10 Niederlagen in dieser Saison, im Schnitt -1,0 Punkte pro Spiel.",
 "Giants: 8 Siege, 6 Niederlagen, 1 Unentschieden in dieser Saison, im Schnitt -1,4 Punkte pro Spiel."
 ],
@@ -5243,33 +5237,33 @@
 ],
 "quoten": {
 "quote": [
-1.61,
-2.32
+1.62,
+2.27
 ],
-"anbieter": 19,
-"stand": "2026-12-30T18:13+01:00",
+"anbieter": 15,
+"stand": "2027-01-01T18:09+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-d0ffa5ed13cb": {
 "id": "nfl-d0ffa5ed13cb",
-"zeit": "2026-12-30T18:15+01:00",
+"zeit": "2027-01-01T18:13+01:00",
 "anstoss": "2027-01-03T19:01+01:00",
 "p": [
-0.4452,
-0.5548
+0.42712,
+0.57288
 ],
 "modell": [
-0.35965,
-0.64035
+0.36008,
+0.63992
 ],
 "markt": [
-0.4452,
-0.5548
+0.42712,
+0.57288
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 9 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 7 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
@@ -5313,29 +5307,29 @@
 ],
 "quoten": {
 "quote": [
-2.1,
-1.74
+2.2,
+1.68
 ],
 "anbieter": 19,
-"stand": "2026-12-30T18:13+01:00",
+"stand": "2027-01-01T18:09+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-d9a186d988a3": {
 "id": "nfl-d9a186d988a3",
-"zeit": "2026-12-30T18:15+01:00",
+"zeit": "2027-01-01T18:13+01:00",
 "anstoss": "2027-01-03T19:01+01:00",
 "p": [
-0.08343,
-0.91657
+0.07937,
+0.92063
 ],
 "modell": [
-0.17265,
-0.82735
+0.17324,
+0.82676
 ],
 "markt": [
-0.08343,
-0.91657
+0.07937,
+0.92063
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -5383,33 +5377,33 @@
 ],
 "quoten": {
 "quote": [
-9.38,
+9.42,
 1.06
 ],
 "anbieter": 19,
-"stand": "2026-12-30T18:13+01:00",
+"stand": "2027-01-01T18:09+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-e5dd9cc3fd54": {
 "id": "nfl-e5dd9cc3fd54",
-"zeit": "2026-12-30T18:15+01:00",
+"zeit": "2027-01-01T18:13+01:00",
 "anstoss": "2027-01-03T19:01+01:00",
 "p": [
-0.3974,
-0.6026
+0.4452,
+0.5548
 ],
 "modell": [
-0.48346,
-0.51654
+0.48364,
+0.51636
 ],
 "markt": [
-0.3974,
-0.6026
+0.4452,
+0.5548
 ],
-"stufe": "mittel",
+"stufe": "hoch",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 9 Punkte auseinander."
+"Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
@@ -5453,33 +5447,33 @@
 ],
 "quoten": {
 "quote": [
-2.37,
-1.58
+2.12,
+1.72
 ],
 "anbieter": 19,
-"stand": "2026-12-30T18:13+01:00",
+"stand": "2027-01-01T18:09+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-08abdb683fcb": {
 "id": "nfl-08abdb683fcb",
-"zeit": "2026-12-30T18:15+01:00",
+"zeit": "2027-01-01T18:13+01:00",
 "anstoss": "2027-01-03T22:06+01:00",
 "p": [
-0.29248,
-0.70752
+0.31455,
+0.68545
 ],
 "modell": [
-0.4336,
-0.5664
+0.43392,
+0.56608
 ],
 "markt": [
-0.29248,
-0.70752
+0.31455,
+0.68545
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 14 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 12 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
@@ -5523,33 +5517,33 @@
 ],
 "quoten": {
 "quote": [
-3.13,
-1.36
+2.91,
+1.41
 ],
 "anbieter": 19,
-"stand": "2026-12-30T18:13+01:00",
+"stand": "2027-01-01T18:09+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-e7820b1226ed": {
 "id": "nfl-e7820b1226ed",
-"zeit": "2026-12-30T18:15+01:00",
+"zeit": "2027-01-01T18:13+01:00",
 "anstoss": "2027-01-03T22:26+01:00",
 "p": [
-0.92519,
-0.07481
+0.91907,
+0.08093
 ],
 "modell": [
-0.81794,
-0.18206
+0.81773,
+0.18227
 ],
 "markt": [
-0.92519,
-0.07481
+0.91907,
+0.08093
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 11 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 10 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
@@ -5593,33 +5587,33 @@
 ],
 "quoten": {
 "quote": [
-1.05,
-9.73
+1.06,
+9.2
 ],
 "anbieter": 19,
-"stand": "2026-12-30T18:13+01:00",
+"stand": "2027-01-01T18:09+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-12089441cea5": {
 "id": "nfl-12089441cea5",
-"zeit": "2026-12-30T18:15+01:00",
+"zeit": "2027-01-01T18:13+01:00",
 "anstoss": "2027-01-03T22:26+01:00",
 "p": [
-0.68433,
-0.31567
+0.69578,
+0.30422
 ],
 "modell": [
-0.56079,
-0.43921
+0.56086,
+0.43914
 ],
 "markt": [
-0.68433,
-0.31567
+0.69578,
+0.30422
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 12 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 13 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
@@ -5663,33 +5657,33 @@
 ],
 "quoten": {
 "quote": [
-1.41,
-2.91
+1.39,
+3.0
 ],
 "anbieter": 19,
-"stand": "2026-12-30T18:13+01:00",
+"stand": "2027-01-01T18:09+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-f62dba1e2310": {
 "id": "nfl-f62dba1e2310",
-"zeit": "2026-12-30T18:15+01:00",
+"zeit": "2027-01-01T18:13+01:00",
 "anstoss": "2027-01-04T02:21+01:00",
 "p": [
-0.42035,
-0.57965
+0.42636,
+0.57364
 ],
 "modell": [
-0.49665,
-0.50335
+0.49682,
+0.50318
 ],
 "markt": [
-0.42035,
-0.57965
+0.42636,
+0.57364
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 8 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 7 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
@@ -5733,29 +5727,29 @@
 ],
 "quoten": {
 "quote": [
-2.23,
-1.66
+2.21,
+1.67
 ],
 "anbieter": 19,
-"stand": "2026-12-30T18:13+01:00",
+"stand": "2027-01-01T18:09+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-37bc346543da": {
 "id": "nfl-37bc346543da",
-"zeit": "2026-12-30T18:15+01:00",
+"zeit": "2027-01-01T18:13+01:00",
 "anstoss": "2027-01-05T02:16+01:00",
 "p": [
-0.62814,
-0.37186
+0.63113,
+0.36887
 ],
 "modell": [
-0.55806,
-0.44194
+0.55812,
+0.44188
 ],
 "markt": [
-0.62814,
-0.37186
+0.63113,
+0.36887
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -5803,103 +5797,33 @@
 ],
 "quoten": {
 "quote": [
-1.53,
-2.52
+1.52,
+2.55
 ],
 "anbieter": 19,
-"stand": "2026-12-30T18:13+01:00",
-"quelle": "The Odds API"
-}
-},
-"nfl-be268ce293cf": {
-"id": "nfl-be268ce293cf",
-"zeit": "2026-12-30T18:15+01:00",
-"anstoss": "2027-01-01T02:16+01:00",
-"p": [
-0.83389,
-0.16611
-],
-"modell": [
-0.67297,
-0.32703
-],
-"markt": [
-0.83389,
-0.16611
-],
-"stufe": "niedrig",
-"stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 16 Punkte auseinander."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
-"Bengals: 10 Siege, 5 Niederlagen in dieser Saison, im Schnitt +5,3 Punkte pro Spiel.",
-"Ravens: 5 Siege, 9 Niederlagen, 1 Unentschieden in dieser Saison, im Schnitt -3,5 Punkte pro Spiel."
-],
-"lam": null,
-"teams": [
-{
-"spiele": 15,
-"bilanz": [
-10,
-5,
-0
-],
-"abstand": 5.3,
-"form": [
-"S",
-"N",
-"S",
-"N",
-"S"
-]
-},
-{
-"spiele": 15,
-"bilanz": [
-5,
-9,
-1
-],
-"abstand": -3.5,
-"form": [
-"N",
-"N",
-"N",
-"U",
-"S"
-]
-}
-],
-"quoten": {
-"quote": [
-1.16,
-5.18
-],
-"anbieter": 19,
-"stand": "2026-12-30T18:13+01:00",
+"stand": "2027-01-01T18:09+01:00",
 "quelle": "The Odds API"
 }
 },
 "nfl-f2e03f9b8574": {
 "id": "nfl-f2e03f9b8574",
-"zeit": "2026-12-30T18:15+01:00",
+"zeit": "2027-01-01T18:13+01:00",
 "anstoss": "2027-01-03T19:01+01:00",
 "p": [
-0.6785,
-0.3215
+0.72779,
+0.27221
 ],
 "modell": [
-0.612,
-0.388
+0.61193,
+0.38807
 ],
 "markt": [
-0.6785,
-0.3215
+0.72779,
+0.27221
 ],
-"stufe": "mittel",
+"stufe": "niedrig",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 7 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 12 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
@@ -5943,11 +5867,11 @@
 ],
 "quoten": {
 "quote": [
-1.42,
-2.86
+1.33,
+3.31
 ],
 "anbieter": 19,
-"stand": "2026-12-30T18:13+01:00",
+"stand": "2027-01-01T18:09+01:00",
 "quelle": "The Odds API"
 }
 }
@@ -6008,10 +5932,6 @@
 "nfl-37bc346543da": [
 "Green Bay Packers",
 "Houston Texans"
-],
-"nfl-be268ce293cf": [
-"Cincinnati Bengals",
-"Baltimore Ravens"
 ],
 "nfl-f2e03f9b8574": [
 "Cleveland Browns",
@@ -6249,88 +6169,91 @@
 17,
 10
 ]
+},
+{
+"id": "nfl-be268ce293cf",
+"tag": "2026-12-31",
+"y": 0,
+"p": [
+0.83389,
+0.16611
+],
+"modell": [
+0.67297,
+0.32703
+],
+"markt": [
+0.83389,
+0.16611
+],
+"tore": [
+37,
+30
+]
 }
 ],
-"fehler": "Quotenabruf ausgelassen, um das Monatskontingent für die Bundesliga zu schonen",
-"statistik": "2026-12-31T18:24+01:00",
+"fehler": null,
+"statistik": "2027-01-01T18:13+01:00",
 "credits": {
-"rest": 95,
-"stand": "2026-12-30T17:15+00:00"
+"rest": 494,
+"stand": "2027-01-01T17:13+00:00"
 },
 "spaeter": null
 },
 "nba": {
-"letzte": "2026-12-31T18:24+01:00",
-"abruf": "2026-12-30T18:15+01:00",
+"letzte": "2027-01-01T18:13+01:00",
+"abruf": "2027-01-01T18:13+01:00",
 "termine": [
 {
-"id": "nba-387a0bb14c3c",
-"anstoss": "2026-12-31T19:10+01:00",
-"heim": "Charlotte Hornets",
+"id": "nba-6aaf2faa33b4",
+"anstoss": "2027-01-01T23:10+01:00",
+"heim": "Washington Wizards",
 "gast": "San Antonio Spurs"
 },
 {
-"id": "nba-1cb16ad5e5d0",
-"anstoss": "2026-12-31T21:10+01:00",
-"heim": "Atlanta Hawks",
-"gast": "Milwaukee Bucks"
-},
-{
-"id": "nba-66abf40b523f",
-"anstoss": "2026-12-31T21:10+01:00",
-"heim": "Cleveland Cavaliers",
+"id": "nba-4bf3ad85e25b",
+"anstoss": "2027-01-02T01:40+01:00",
+"heim": "Toronto Raptors",
 "gast": "Los Angeles Clippers"
 },
 {
-"id": "nba-d1a909f847c9",
-"anstoss": "2026-12-31T21:10+01:00",
-"heim": "Indiana Pacers",
+"id": "nba-fd7f1e262719",
+"anstoss": "2027-01-02T01:40+01:00",
+"heim": "Detroit Pistons",
 "gast": "Orlando Magic"
 },
 {
-"id": "nba-ca33b55d99e9",
-"anstoss": "2026-12-31T22:10+01:00",
-"heim": "Minnesota Timberwolves",
-"gast": "Denver Nuggets"
+"id": "nba-8e77ce35933c",
+"anstoss": "2027-01-02T02:10+01:00",
+"heim": "Milwaukee Bucks",
+"gast": "Philadelphia 76ers"
 },
 {
-"id": "nba-b7ccf8b2dade",
-"anstoss": "2027-01-01T00:10+01:00",
-"heim": "Sacramento Kings",
-"gast": "Brooklyn Nets"
+"id": "nba-73848306120b",
+"anstoss": "2027-01-02T02:40+01:00",
+"heim": "Houston Rockets",
+"gast": "Dallas Mavericks"
 },
 {
-"id": "nba-676fea61db81",
-"anstoss": "2027-01-01T02:10+01:00",
-"heim": "New Orleans Pelicans",
-"gast": "Los Angeles Lakers"
-},
-{
-"id": "nba-8d621fd7ab8d",
-"anstoss": "2027-01-01T02:10+01:00",
-"heim": "Oklahoma City Thunder",
-"gast": "Miami Heat"
-},
-{
-"id": "nba-3d321437ea99",
-"anstoss": "2027-01-01T03:10+01:00",
-"heim": "Phoenix Suns",
-"gast": "New York Knicks"
+"id": "nba-1ab2241c43e9",
+"anstoss": "2027-01-02T03:40+01:00",
+"heim": "Utah Jazz",
+"gast": "Boston Celtics"
 }
 ],
 "letzter": {
-"nba-9a72878e17a2": {
-"id": "nba-9a72878e17a2",
-"zeit": "2026-12-30T18:15+01:00",
-"anstoss": "2026-12-31T01:10+01:00",
+"nba-6aaf2faa33b4": {
+"id": "nba-6aaf2faa33b4",
+"zeit": "2027-01-01T18:13+01:00",
+"anstoss": "2027-01-01T23:10+01:00",
 "p": [
-0.77952,
-0.22048
+0.14843,
+0.85157
 ],
 "modell": null,
 "markt": [
-0.77952,
-0.22048
+0.14843,
+0.85157
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -6343,26 +6266,26 @@
 "teams": null,
 "quoten": {
 "quote": [
-1.24,
-4.06
+5.72,
+1.14
 ],
 "anbieter": 23,
-"stand": "2026-12-30T18:01+01:00",
+"stand": "2027-01-01T18:09+01:00",
 "quelle": "The Odds API"
 }
 },
-"nba-4e10de9a396f": {
-"id": "nba-4e10de9a396f",
-"zeit": "2026-12-30T18:15+01:00",
-"anstoss": "2026-12-31T01:40+01:00",
+"nba-4bf3ad85e25b": {
+"id": "nba-4bf3ad85e25b",
+"zeit": "2027-01-01T18:13+01:00",
+"anstoss": "2027-01-02T01:40+01:00",
 "p": [
-0.72442,
-0.27558
+0.775,
+0.225
 ],
 "modell": null,
 "markt": [
-0.72442,
-0.27558
+0.775,
+0.225
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -6375,26 +6298,26 @@
 "teams": null,
 "quoten": {
 "quote": [
-1.32,
-3.37
+1.25,
+3.99
 ],
 "anbieter": 23,
-"stand": "2026-12-30T18:12+01:00",
+"stand": "2027-01-01T18:09+01:00",
 "quelle": "The Odds API"
 }
 },
-"nba-79a6bc9f88e9": {
-"id": "nba-79a6bc9f88e9",
-"zeit": "2026-12-30T18:15+01:00",
-"anstoss": "2026-12-31T02:10+01:00",
+"nba-fd7f1e262719": {
+"id": "nba-fd7f1e262719",
+"zeit": "2027-01-01T18:13+01:00",
+"anstoss": "2027-01-02T01:40+01:00",
 "p": [
-0.16886,
-0.83114
+0.69785,
+0.30215
 ],
 "modell": null,
 "markt": [
-0.16886,
-0.83114
+0.69785,
+0.30215
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -6407,26 +6330,26 @@
 "teams": null,
 "quoten": {
 "quote": [
-5.14,
-1.17
+1.37,
+3.09
 ],
 "anbieter": 23,
-"stand": "2026-12-30T18:12+01:00",
+"stand": "2027-01-01T18:09+01:00",
 "quelle": "The Odds API"
 }
 },
-"nba-2067f17f6f49": {
-"id": "nba-2067f17f6f49",
-"zeit": "2026-12-30T18:15+01:00",
-"anstoss": "2026-12-31T03:10+01:00",
+"nba-8e77ce35933c": {
+"id": "nba-8e77ce35933c",
+"zeit": "2027-01-01T18:13+01:00",
+"anstoss": "2027-01-02T02:10+01:00",
 "p": [
-0.5754,
-0.4246
+0.14448,
+0.85552
 ],
 "modell": null,
 "markt": [
-0.5754,
-0.4246
+0.14448,
+0.85552
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -6439,26 +6362,26 @@
 "teams": null,
 "quoten": {
 "quote": [
-1.67,
-2.22
+5.91,
+1.13
 ],
 "anbieter": 23,
-"stand": "2026-12-30T18:12+01:00",
+"stand": "2027-01-01T18:09+01:00",
 "quelle": "The Odds API"
 }
 },
-"nba-3a1916abebfd": {
-"id": "nba-3a1916abebfd",
-"zeit": "2026-12-30T18:15+01:00",
-"anstoss": "2026-12-31T03:10+01:00",
+"nba-73848306120b": {
+"id": "nba-73848306120b",
+"zeit": "2027-01-01T18:13+01:00",
+"anstoss": "2027-01-02T02:40+01:00",
 "p": [
-0.35185,
-0.64815
+0.85947,
+0.14053
 ],
 "modell": null,
 "markt": [
-0.35185,
-0.64815
+0.85947,
+0.14053
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -6471,26 +6394,26 @@
 "teams": null,
 "quoten": {
 "quote": [
-2.65,
-1.49
+1.13,
+6.05
 ],
 "anbieter": 23,
-"stand": "2026-12-30T18:12+01:00",
+"stand": "2027-01-01T18:09+01:00",
 "quelle": "The Odds API"
 }
 },
-"nba-9391e1cfef8d": {
-"id": "nba-9391e1cfef8d",
-"zeit": "2026-12-30T18:15+01:00",
-"anstoss": "2026-12-31T04:10+01:00",
+"nba-1ab2241c43e9": {
+"id": "nba-1ab2241c43e9",
+"zeit": "2027-01-01T18:13+01:00",
+"anstoss": "2027-01-02T03:40+01:00",
 "p": [
-0.25721,
-0.74279
+0.23758,
+0.76242
 ],
 "modell": null,
 "markt": [
-0.25721,
-0.74279
+0.23758,
+0.76242
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -6503,52 +6426,16 @@
 "teams": null,
 "quoten": {
 "quote": [
-3.55,
-1.3
+3.83,
+1.27
 ],
 "anbieter": 23,
-"stand": "2026-12-30T18:12+01:00",
+"stand": "2027-01-01T18:09+01:00",
 "quelle": "The Odds API"
 }
 }
 },
 "paare": {
-"nba-0282962cfa78": [
-"Indiana Pacers",
-"Los Angeles Clippers"
-],
-"nba-4e44986e2a59": [
-"Atlanta Hawks",
-"Chicago Bulls"
-],
-"nba-e8c2d04da871": [
-"Charlotte Hornets",
-"Orlando Magic"
-],
-"nba-0e023bf1f7ff": [
-"Oklahoma City Thunder",
-"Milwaukee Bucks"
-],
-"nba-0fbfb5212bfa": [
-"Memphis Grizzlies",
-"San Antonio Spurs"
-],
-"nba-b219621a6cfc": [
-"Dallas Mavericks",
-"Miami Heat"
-],
-"nba-aac71b496263": [
-"Portland Trail Blazers",
-"Brooklyn Nets"
-],
-"nba-c8bd3a929fd8": [
-"Sacramento Kings",
-"Philadelphia 76ers"
-],
-"nba-d71e6cdb6fb6": [
-"Los Angeles Lakers",
-"Houston Rockets"
-],
 "nba-9a72878e17a2": [
 "Detroit Pistons",
 "New Orleans Pelicans"
@@ -6573,55 +6460,43 @@
 "Golden State Warriors",
 "Houston Rockets"
 ],
-"nba-387a0bb14c3c": [
-"Charlotte Hornets",
+"nba-6aaf2faa33b4": [
+"Washington Wizards",
 "San Antonio Spurs"
 ],
-"nba-1cb16ad5e5d0": [
-"Atlanta Hawks",
-"Milwaukee Bucks"
-],
-"nba-66abf40b523f": [
-"Cleveland Cavaliers",
+"nba-4bf3ad85e25b": [
+"Toronto Raptors",
 "Los Angeles Clippers"
 ],
-"nba-d1a909f847c9": [
-"Indiana Pacers",
+"nba-fd7f1e262719": [
+"Detroit Pistons",
 "Orlando Magic"
 ],
-"nba-ca33b55d99e9": [
-"Minnesota Timberwolves",
-"Denver Nuggets"
+"nba-8e77ce35933c": [
+"Milwaukee Bucks",
+"Philadelphia 76ers"
 ],
-"nba-b7ccf8b2dade": [
-"Sacramento Kings",
-"Brooklyn Nets"
+"nba-73848306120b": [
+"Houston Rockets",
+"Dallas Mavericks"
 ],
-"nba-676fea61db81": [
-"New Orleans Pelicans",
-"Los Angeles Lakers"
-],
-"nba-8d621fd7ab8d": [
-"Oklahoma City Thunder",
-"Miami Heat"
-],
-"nba-3d321437ea99": [
-"Phoenix Suns",
-"New York Knicks"
+"nba-1ab2241c43e9": [
+"Utah Jazz",
+"Boston Celtics"
 ]
 },
 "auswertung": [],
-"fehler": "Quotenabruf ausgelassen, um das Monatskontingent für die Bundesliga zu schonen",
+"fehler": null,
 "statistik": null,
 "credits": {
-"rest": 94,
-"stand": "2026-12-30T17:15+00:00"
+"rest": 493,
+"stand": "2027-01-01T17:13+00:00"
 },
 "spaeter": null
 },
 "ufc": {
-"letzte": "2026-12-31T18:24+01:00",
-"abruf": "2026-12-29T17:49+01:00",
+"letzte": "2027-01-01T18:13+01:00",
+"abruf": "2027-01-01T18:13+01:00",
 "termine": [
 {
 "id": "ufc-53c17ad98533",
@@ -6638,11 +6513,11 @@ false
 "id": "ufc-3b8fab53297c",
 "heim": "Daniel Rodriguez",
 "gast": "Roberto Soldić",
-"anstoss": "2027-01-17T02:00+01:00",
+"anstoss": "2027-01-16T23:00+01:00",
 "uhrzeit": true,
 "quote": [
 "ufc-0517fe2e3b18",
-false
+true
 ]
 },
 {
@@ -7166,6 +7041,30 @@ true
 "quote": null
 },
 {
+"id": "ufc-39513e577502",
+"heim": "Darya Zheleznyakova",
+"gast": "Alex Apodaca",
+"anstoss": "2027-02-28T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-f19656f209e2",
+"heim": "Vitor Petrino",
+"gast": "Brando Peričić",
+"anstoss": "2027-02-28T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
+"id": "ufc-06fbe7d3565e",
+"heim": "Namsrai Batbayar",
+"gast": "Christian Natividad",
+"anstoss": "2027-02-28T04:00+01:00",
+"uhrzeit": false,
+"quote": null
+},
+{
 "id": "ufc-d4b1c92579e9",
 "heim": "Kai Kamaka III",
 "gast": "Tom Pagliarulo",
@@ -7226,82 +7125,49 @@ true
 },
 "ufc-53c17ad98533": {
 "id": "ufc-53c17ad98533",
-"zeit": "2026-12-29T17:49+01:00",
+"zeit": "2027-01-01T18:13+01:00",
 "anstoss": "2027-01-16T23:00+01:00",
 "p": [
-0.43779,
-0.56221
+0.45731,
+0.54269
 ],
 "modell": null,
 "markt": [
-0.43779,
-0.56221
+0.45731,
+0.54269
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 7 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 8 Anbietern, ohne deren Marge.",
 "Ein Unentschieden ist selten und in den Quoten nicht enthalten."
 ],
 "lam": null,
 "teams": null,
 "quoten": {
 "quote": [
-2.14,
-1.69
+2.04,
+1.73
 ],
-"anbieter": 7,
-"stand": "2026-12-29T17:48+01:00",
+"anbieter": 8,
+"stand": "2027-01-01T18:08+01:00",
 "quelle": "The Odds API"
 }
 },
 "ufc-db9240999d69": {
 "id": "ufc-db9240999d69",
-"zeit": "2026-12-29T17:49+01:00",
+"zeit": "2027-01-01T18:13+01:00",
 "anstoss": "2027-01-24T02:00+01:00",
 "p": [
-0.41491,
-0.58509
+0.41569,
+0.58431
 ],
 "modell": null,
 "markt": [
-0.41491,
-0.58509
-],
-"stufe": "mittel",
-"stufe_gruende": [
-"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
-],
-"gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 10 Anbietern, ohne deren Marge.",
-"Ein Unentschieden ist selten und in den Quoten nicht enthalten."
-],
-"lam": null,
-"teams": null,
-"quoten": {
-"quote": [
-2.21,
-1.61
-],
-"anbieter": 10,
-"stand": "2026-12-29T17:48+01:00",
-"quelle": "The Odds API"
-}
-},
-"ufc-017900e2f13a": {
-"id": "ufc-017900e2f13a",
-"zeit": "2026-12-29T17:49+01:00",
-"anstoss": "2027-01-31T06:00+01:00",
-"p": [
-0.54698,
-0.45302
-],
-"modell": null,
-"markt": [
-0.54698,
-0.45302
+0.41569,
+0.58431
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -7315,116 +7181,149 @@ true
 "teams": null,
 "quoten": {
 "quote": [
-1.7,
-2.05
+2.22,
+1.61
 ],
 "anbieter": 12,
-"stand": "2026-12-29T17:48+01:00",
+"stand": "2027-01-01T18:08+01:00",
+"quelle": "The Odds API"
+}
+},
+"ufc-017900e2f13a": {
+"id": "ufc-017900e2f13a",
+"zeit": "2027-01-01T18:13+01:00",
+"anstoss": "2027-01-31T06:00+01:00",
+"p": [
+0.54824,
+0.45176
+],
+"modell": null,
+"markt": [
+0.54824,
+0.45176
+],
+"stufe": "mittel",
+"stufe_gruende": [
+"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 13 Anbietern, ohne deren Marge.",
+"Ein Unentschieden ist selten und in den Quoten nicht enthalten."
+],
+"lam": null,
+"teams": null,
+"quoten": {
+"quote": [
+1.7,
+2.07
+],
+"anbieter": 13,
+"stand": "2027-01-01T18:08+01:00",
 "quelle": "The Odds API"
 }
 },
 "ufc-65ff645f6d6b": {
 "id": "ufc-65ff645f6d6b",
-"zeit": "2026-12-29T17:49+01:00",
+"zeit": "2027-01-01T18:13+01:00",
 "anstoss": "2027-01-31T05:30+01:00",
 "p": [
-0.61912,
-0.38088
+0.61038,
+0.38962
 ],
 "modell": null,
 "markt": [
-0.61912,
-0.38088
+0.61038,
+0.38962
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 10 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 11 Anbietern, ohne deren Marge.",
 "Ein Unentschieden ist selten und in den Quoten nicht enthalten."
 ],
 "lam": null,
 "teams": null,
 "quoten": {
 "quote": [
-1.53,
+1.55,
 2.38
 ],
-"anbieter": 10,
-"stand": "2026-12-29T17:48+01:00",
+"anbieter": 11,
+"stand": "2027-01-01T18:08+01:00",
 "quelle": "The Odds API"
 }
 },
 "ufc-292b680b8fc3": {
 "id": "ufc-292b680b8fc3",
-"zeit": "2026-12-29T17:49+01:00",
+"zeit": "2027-01-01T18:13+01:00",
 "anstoss": "2027-02-06T23:00+01:00",
 "p": [
-0.74291,
-0.25709
+0.74445,
+0.25555
 ],
 "modell": null,
 "markt": [
-0.74291,
-0.25709
+0.74445,
+0.25555
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 10 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 11 Anbietern, ohne deren Marge.",
 "Ein Unentschieden ist selten und in den Quoten nicht enthalten."
 ],
 "lam": null,
 "teams": null,
 "quoten": {
 "quote": [
-1.29,
-3.28
+1.28,
+3.42
 ],
-"anbieter": 10,
-"stand": "2026-12-29T17:48+01:00",
+"anbieter": 11,
+"stand": "2027-01-01T18:08+01:00",
 "quelle": "The Odds API"
 }
 },
 "ufc-2ade642603c2": {
 "id": "ufc-2ade642603c2",
-"zeit": "2026-12-29T17:49+01:00",
+"zeit": "2027-01-01T18:13+01:00",
 "anstoss": "2027-02-06T21:00+01:00",
 "p": [
-0.43047,
-0.56953
+0.43174,
+0.56826
 ],
 "modell": null,
 "markt": [
-0.43047,
-0.56953
+0.43174,
+0.56826
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 10 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 11 Anbietern, ohne deren Marge.",
 "Ein Unentschieden ist selten und in den Quoten nicht enthalten."
 ],
 "lam": null,
 "teams": null,
 "quoten": {
 "quote": [
-2.12,
-1.64
+2.13,
+1.65
 ],
-"anbieter": 10,
-"stand": "2026-12-29T17:48+01:00",
+"anbieter": 11,
+"stand": "2027-01-01T18:08+01:00",
 "quelle": "The Odds API"
 }
 },
 "ufc-f89eee8a7948": {
 "id": "ufc-f89eee8a7948",
-"zeit": "2026-12-29T17:49+01:00",
+"zeit": "2027-01-01T18:13+01:00",
 "anstoss": "2027-02-21T06:00+01:00",
 "p": [
 0.51775,
@@ -7448,16 +7347,16 @@ true
 "quoten": {
 "quote": [
 1.79,
-1.96
+1.94
 ],
 "anbieter": 9,
-"stand": "2026-12-29T17:48+01:00",
+"stand": "2027-01-01T18:08+01:00",
 "quelle": "The Odds API"
 }
 },
 "ufc-9f6a0548703a": {
 "id": "ufc-9f6a0548703a",
-"zeit": "2026-12-29T17:49+01:00",
+"zeit": "2027-01-01T18:13+01:00",
 "anstoss": "2027-02-21T05:30+01:00",
 "p": [
 0.375,
@@ -7484,7 +7383,73 @@ true
 1.52
 ],
 "anbieter": 7,
-"stand": "2026-12-29T17:48+01:00",
+"stand": "2027-01-01T18:08+01:00",
+"quelle": "The Odds API"
+}
+},
+"ufc-3b8fab53297c": {
+"id": "ufc-3b8fab53297c",
+"zeit": "2027-01-01T18:13+01:00",
+"anstoss": "2027-01-16T23:00+01:00",
+"p": [
+0.13049,
+0.86951
+],
+"modell": null,
+"markt": [
+0.13049,
+0.86951
+],
+"stufe": "mittel",
+"stufe_gruende": [
+"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 5 Anbietern, ohne deren Marge.",
+"Ein Unentschieden ist selten und in den Quoten nicht enthalten."
+],
+"lam": null,
+"teams": null,
+"quoten": {
+"quote": [
+6.29,
+1.11
+],
+"anbieter": 5,
+"stand": "2027-01-01T18:08+01:00",
+"quelle": "The Odds API"
+}
+},
+"ufc-bf0c91b2b8dd": {
+"id": "ufc-bf0c91b2b8dd",
+"zeit": "2027-01-01T18:13+01:00",
+"anstoss": "2027-02-28T05:00+01:00",
+"p": [
+0.52768,
+0.47232
+],
+"modell": null,
+"markt": [
+0.52768,
+0.47232
+],
+"stufe": "niedrig",
+"stufe_gruende": [
+"Nur Markt: Für diese Begegnung gibt es kein eigenes Modell zum Vergleich. Außerdem liegen Quoten von weniger als fünf Anbietern vor."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 3 Anbietern, ohne deren Marge.",
+"Ein Unentschieden ist selten und in den Quoten nicht enthalten."
+],
+"lam": null,
+"teams": null,
+"quoten": {
+"quote": [
+1.76,
+1.95
+],
+"anbieter": 3,
+"stand": "2027-01-01T18:08+01:00",
 "quelle": "The Odds API"
 }
 }
@@ -7761,14 +7726,26 @@ true
 "ufc-ad485fcf5099": [
 "Curtis Blaydes",
 "Tyrell Fortune"
+],
+"ufc-39513e577502": [
+"Darya Zheleznyakova",
+"Alex Apodaca"
+],
+"ufc-f19656f209e2": [
+"Vitor Petrino",
+"Brando Peričić"
+],
+"ufc-06fbe7d3565e": [
+"Namsrai Batbayar",
+"Christian Natividad"
 ]
 },
 "auswertung": [],
 "fehler": null,
 "statistik": null,
 "credits": {
-"rest": 214,
-"stand": "2026-12-29T16:49+00:00"
+"rest": 492,
+"stand": "2027-01-01T17:13+00:00"
 },
 "events": [
 {
@@ -8343,6 +8320,30 @@ true
 "titel": null,
 "haupt": false,
 "id": "ufc-72e6ac0cd18f"
+},
+{
+"a": "Darya Zheleznyakova",
+"b": "Alex Apodaca",
+"gewicht": "Bantamgewicht der Frauen",
+"titel": null,
+"haupt": false,
+"id": "ufc-39513e577502"
+},
+{
+"a": "Vitor Petrino",
+"b": "Brando Peričić",
+"gewicht": "Schwergewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-f19656f209e2"
+},
+{
+"a": "Namsrai Batbayar",
+"b": "Christian Natividad",
+"gewicht": "Fliegengewicht",
+"titel": null,
+"haupt": false,
+"id": "ufc-06fbe7d3565e"
 }
 ]
 },
@@ -8427,7 +8428,7 @@ true
 ]
 },
 "f1": {
-"letzte": "2026-12-31T18:24+01:00",
+"letzte": "2027-01-01T18:13+01:00",
 "abruf": "2026-12-30T18:15+01:00",
 "termine": [],
 "letzter": {},
