@@ -1,1 +1,2 @@
 {"id": "epl-33c6284a1177", "zeit": "2026-12-31T11:32+01:00", "anstoss": "2027-01-05T21:15+01:00", "p": [0.19559, 0.23279, 0.57163], "modell": [0.21495, 0.25878, 0.52627], "markt": [0.19559, 0.23279, 0.57163], "stufe": "hoch"}
+{"id": "epl-33c6284a1177", "zeit": "2027-01-01T11:29+01:00", "anstoss": "2027-01-05T21:15+01:00", "p": [0.19278, 0.23003, 0.5772], "modell": [0.20771, 0.252, 0.54028], "markt": [0.19278, 0.23003, 0.5772], "stufe": "hoch", "anlass": {"ereignisse": ["Sunderland hat das letzte Spiel verloren", "Liverpool hat das letzte Spiel gewonnen"], "meldungen": []}}
