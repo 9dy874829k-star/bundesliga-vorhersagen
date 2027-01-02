@@ -1,14 +1,8 @@
 {
 "epl": {
-"letzte": "2027-01-01T11:29+01:00",
-"abruf": "2027-01-01T11:29+01:00",
+"letzte": "2027-01-02T11:35+01:00",
+"abruf": "2027-01-02T11:35+01:00",
 "termine": [
-{
-"id": "epl-13207f9928ae",
-"anstoss": "2027-01-01T21:00+01:00",
-"heim": "Leeds United",
-"gast": "Everton"
-},
 {
 "id": "epl-463e4b62d1ce",
 "anstoss": "2027-01-02T13:30+01:00",
@@ -127,26 +121,26 @@
 "letzter": {
 "epl-ffc65ae8ead9": {
 "id": "epl-ffc65ae8ead9",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-02T16:00+01:00",
 "p": [
-0.48065,
-0.28407,
-0.23527
+0.47474,
+0.30018,
+0.22508
 ],
 "modell": [
-0.43012,
-0.28898,
-0.2809
+0.43013,
+0.28896,
+0.28091
 ],
 "markt": [
-0.48065,
-0.28407,
-0.23527
+0.47474,
+0.30018,
+0.22508
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 5 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 22 Anbietern, ohne deren Marge.",
@@ -154,7 +148,7 @@
 "Sunderland lässt 1,6 xG pro Spiel zu, Hull 1,6."
 ],
 "lam": [
-1.42,
+1.43,
 1.11
 ],
 "teams": [
@@ -199,20 +193,13 @@
 ],
 "quoten": {
 "quote": [
-2.0,
-3.31,
-3.96
+2.02,
+3.18,
+4.15
 ],
 "anbieter": 22,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Sunderland hat das letzte Spiel verloren",
-"Hull hat das letzte Spiel verloren"
-],
-"meldungen": []
 }
 },
 "epl-13207f9928ae": {
@@ -307,22 +294,22 @@
 },
 "epl-463e4b62d1ce": {
 "id": "epl-463e4b62d1ce",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-02T13:30+01:00",
 "p": [
-0.53149,
-0.23203,
-0.23648
+0.5327,
+0.22814,
+0.23916
 ],
 "modell": [
-0.56239,
-0.22801,
-0.2096
+0.56225,
+0.22806,
+0.20969
 ],
 "markt": [
-0.53149,
-0.23203,
-0.23648
+0.5327,
+0.22814,
+0.23916
 ],
 "stufe": "hoch",
 "stufe_gruende": [
@@ -379,44 +366,37 @@
 ],
 "quoten": {
 "quote": [
-1.8,
-4.01,
+1.81,
+4.1,
 3.94
 ],
 "anbieter": 22,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Brighton hat das letzte Spiel unentschieden gespielt",
-"Man United hat das letzte Spiel gewonnen"
-],
-"meldungen": []
 }
 },
 "epl-0adfaae378e6": {
 "id": "epl-0adfaae378e6",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-02T16:00+01:00",
 "p": [
-0.78468,
-0.13272,
-0.0826
+0.7952,
+0.1294,
+0.07539
 ],
 "modell": [
-0.72492,
-0.17447,
-0.10061
+0.72478,
+0.17454,
+0.10068
 ],
 "markt": [
-0.78468,
-0.13272,
-0.0826
+0.7952,
+0.1294,
+0.07539
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 7 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 22 Anbietern, ohne deren Marge.",
@@ -469,44 +449,37 @@
 ],
 "quoten": {
 "quote": [
-1.24,
-6.7,
-10.48
+1.23,
+6.96,
+11.34
 ],
 "anbieter": 22,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Liverpool hat das letzte Spiel gewonnen",
-"Coventry hat das letzte Spiel verloren"
-],
-"meldungen": []
 }
 },
 "epl-65fb374c9824": {
 "id": "epl-65fb374c9824",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-02T16:00+01:00",
 "p": [
-0.60295,
-0.21894,
-0.17811
+0.62417,
+0.21594,
+0.15989
 ],
 "modell": [
-0.70266,
-0.17995,
-0.11739
+0.70253,
+0.18001,
+0.11746
 ],
 "markt": [
-0.60295,
-0.21894,
-0.17811
+0.62417,
+0.21594,
+0.15989
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 10 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 8 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 22 Anbietern, ohne deren Marge.",
@@ -559,40 +532,33 @@
 ],
 "quoten": {
 "quote": [
-1.6,
-4.24,
-5.11
+1.55,
+4.3,
+5.7
 ],
 "anbieter": 22,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Brentford hat das letzte Spiel gewonnen",
-"Crystal Palace hat das letzte Spiel verloren"
-],
-"meldungen": []
 }
 },
 "epl-b8a1f873d395": {
 "id": "epl-b8a1f873d395",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-02T16:00+01:00",
 "p": [
-0.83972,
-0.10974,
-0.05055
+0.84251,
+0.11511,
+0.04238
 ],
 "modell": [
-0.72771,
-0.17786,
-0.09444
+0.72755,
+0.17793,
+0.09452
 ],
 "markt": [
-0.83972,
-0.10974,
-0.05055
+0.84251,
+0.11511,
+0.04238
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
@@ -649,42 +615,33 @@
 ],
 "quoten": {
 "quote": [
-1.16,
-7.98,
-15.77
+1.15,
+7.82,
+18.79
 ],
 "anbieter": 22,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Arsenal hat das letzte Spiel gewonnen",
-"Ipswich hat das letzte Spiel verloren"
-],
-"meldungen": [
-"Arsenal im 118-Millionen-Rennen"
-]
 }
 },
 "epl-cada5c8a52a6": {
 "id": "epl-cada5c8a52a6",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-02T16:00+01:00",
 "p": [
-0.50912,
-0.26688,
-0.224
+0.51403,
+0.26986,
+0.21611
 ],
 "modell": [
-0.4849,
+0.48483,
 0.26835,
-0.24676
+0.24682
 ],
 "markt": [
-0.50912,
-0.26688,
-0.224
+0.51403,
+0.26986,
+0.21611
 ],
 "stufe": "hoch",
 "stufe_gruende": [
@@ -741,44 +698,37 @@
 ],
 "quoten": {
 "quote": [
-1.89,
+1.87,
 3.51,
-4.14
+4.32
 ],
 "anbieter": 22,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Nottingham hat das letzte Spiel unentschieden gespielt",
-"Fulham hat das letzte Spiel verloren"
-],
-"meldungen": []
 }
 },
 "epl-abc1f8407d11": {
 "id": "epl-abc1f8407d11",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-02T18:30+01:00",
 "p": [
-0.41737,
-0.25643,
-0.3262
+0.45199,
+0.25943,
+0.28858
 ],
 "modell": [
-0.5029,
-0.249,
-0.2481
+0.50286,
+0.24901,
+0.24812
 ],
 "markt": [
-0.41737,
-0.25643,
-0.3262
+0.45199,
+0.25943,
+0.28858
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 9 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 5 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 22 Anbietern, ohne deren Marge.",
@@ -831,40 +781,33 @@
 ],
 "quoten": {
 "quote": [
-2.29,
-3.65,
-2.88
+2.13,
+3.61,
+3.27
 ],
 "anbieter": 22,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Bournemouth hat das letzte Spiel gewonnen",
-"Aston Villa hat das letzte Spiel verloren"
-],
-"meldungen": []
 }
 },
 "epl-6776264263d5": {
 "id": "epl-6776264263d5",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-03T15:00+01:00",
 "p": [
-0.54481,
-0.23122,
-0.22397
+0.54365,
+0.23411,
+0.22224
 ],
 "modell": [
-0.45326,
-0.264,
-0.28274
+0.45323,
+0.26401,
+0.28276
 ],
 "markt": [
-0.54481,
-0.23122,
-0.22397
+0.54365,
+0.23411,
+0.22224
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -921,42 +864,33 @@
 ],
 "quoten": {
 "quote": [
-1.76,
+1.77,
 4.01,
-4.15
+4.16
 ],
 "anbieter": 22,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Chelsea hat das letzte Spiel gewonnen",
-"Newcastle hat das letzte Spiel unentschieden gespielt"
-],
-"meldungen": [
-"Chelsea bricht Leihe vorzeitig ab"
-]
 }
 },
 "epl-71ae98755d91": {
 "id": "epl-71ae98755d91",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-03T17:30+01:00",
 "p": [
-0.57617,
-0.2242,
-0.19963
+0.57265,
+0.22704,
+0.2003
 ],
 "modell": [
-0.42552,
-0.28566,
-0.28882
+0.42549,
+0.28564,
+0.28887
 ],
 "markt": [
-0.57617,
-0.2242,
-0.19963
+0.57265,
+0.22704,
+0.2003
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
@@ -1014,39 +948,32 @@
 "quoten": {
 "quote": [
 1.67,
-4.14,
-4.6
+4.12,
+4.64
 ],
 "anbieter": 22,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Man City hat das letzte Spiel unentschieden gespielt",
-"Tottenham hat das letzte Spiel unentschieden gespielt"
-],
-"meldungen": []
 }
 },
 "epl-288275191e73": {
 "id": "epl-288275191e73",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-05T20:30+01:00",
 "p": [
-0.33794,
-0.2672,
-0.39486
+0.30953,
+0.26562,
+0.42485
 ],
 "modell": [
-0.35048,
+0.35053,
 0.27413,
-0.37539
+0.37533
 ],
 "markt": [
-0.33794,
-0.2672,
-0.39486
+0.30953,
+0.26562,
+0.42485
 ],
 "stufe": "hoch",
 "stufe_gruende": [
@@ -1103,40 +1030,33 @@
 ],
 "quoten": {
 "quote": [
-2.77,
-3.47,
-2.38
+3.01,
+3.49,
+2.22
 ],
 "anbieter": 20,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Everton hat das letzte Spiel unentschieden gespielt",
-"Aston Villa hat das letzte Spiel verloren"
-],
-"meldungen": []
 }
 },
 "epl-5c4b83fbb411": {
 "id": "epl-5c4b83fbb411",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-05T20:30+01:00",
 "p": [
-0.56368,
-0.22867,
-0.20765
+0.56306,
+0.22765,
+0.20929
 ],
 "modell": [
-0.46736,
-0.26039,
-0.27225
+0.4673,
+0.2604,
+0.2723
 ],
 "markt": [
-0.56368,
-0.22867,
-0.20765
+0.56306,
+0.22765,
+0.20929
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -1193,40 +1113,33 @@
 ],
 "quoten": {
 "quote": [
-1.69,
-4.0,
-4.38
+1.7,
+4.02,
+4.35
 ],
 "anbieter": 20,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Brighton hat das letzte Spiel unentschieden gespielt",
-"Bournemouth hat das letzte Spiel gewonnen"
-],
-"meldungen": []
 }
 },
 "epl-75c97460d6ed": {
 "id": "epl-75c97460d6ed",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-05T20:30+01:00",
 "p": [
-0.61394,
-0.22805,
-0.15801
+0.61198,
+0.2279,
+0.16012
 ],
 "modell": [
-0.52226,
+0.52222,
 0.26565,
-0.21209
+0.21214
 ],
 "markt": [
-0.61394,
-0.22805,
-0.15801
+0.61198,
+0.2279,
+0.16012
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -1284,39 +1197,32 @@
 "quoten": {
 "quote": [
 1.57,
-4.0,
-5.59
+3.99,
+5.6
 ],
 "anbieter": 20,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Nottingham hat das letzte Spiel unentschieden gespielt",
-"Hull hat das letzte Spiel verloren"
-],
-"meldungen": []
 }
 },
 "epl-c2b760b9a197": {
 "id": "epl-c2b760b9a197",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-05T20:30+01:00",
 "p": [
-0.62964,
-0.20821,
-0.16215
+0.62992,
+0.20763,
+0.16245
 ],
 "modell": [
-0.53447,
-0.24996,
-0.21557
+0.53441,
+0.24997,
+0.21562
 ],
 "markt": [
-0.62964,
-0.20821,
-0.16215
+0.62992,
+0.20763,
+0.16245
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -1374,41 +1280,32 @@
 "quoten": {
 "quote": [
 1.52,
-4.37,
-5.44
+4.38,
+5.45
 ],
 "anbieter": 20,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Arsenal hat das letzte Spiel gewonnen",
-"Brentford hat das letzte Spiel gewonnen"
-],
-"meldungen": [
-"Arsenal im 118-Millionen-Rennen"
-]
 }
 },
 "epl-33c6284a1177": {
 "id": "epl-33c6284a1177",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-05T21:15+01:00",
 "p": [
-0.19278,
-0.23003,
-0.5772
+0.1897,
+0.22793,
+0.58237
 ],
 "modell": [
-0.20771,
-0.252,
-0.54028
+0.20779,
+0.25203,
+0.54018
 ],
 "markt": [
-0.19278,
-0.23003,
-0.5772
+0.1897,
+0.22793,
+0.58237
 ],
 "stufe": "hoch",
 "stufe_gruende": [
@@ -1465,47 +1362,40 @@
 ],
 "quoten": {
 "quote": [
-4.71,
-3.97,
+4.77,
+3.99,
 1.65
 ],
 "anbieter": 20,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Sunderland hat das letzte Spiel verloren",
-"Liverpool hat das letzte Spiel gewonnen"
-],
-"meldungen": []
 }
 },
 "epl-30d689f0caf8": {
 "id": "epl-30d689f0caf8",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-06T20:30+01:00",
 "p": [
-0.22315,
-0.24109,
-0.53575
+0.22393,
+0.23991,
+0.53616
 ],
 "modell": [
-0.16655,
-0.21137,
-0.62208
+0.16662,
+0.21141,
+0.62197
 ],
 "markt": [
-0.22315,
-0.24109,
-0.53575
+0.22393,
+0.23991,
+0.53616
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 9 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 20 Anbietern, ohne deren Marge.",
 "Crystal Palace erspielt 1,2 xG pro Spiel, Chelsea 1,4.",
 "Crystal Palace lässt 2,1 xG pro Spiel zu, Chelsea 1,5."
 ],
@@ -1559,45 +1449,36 @@
 3.81,
 1.78
 ],
-"anbieter": 19,
-"stand": "2027-01-01T11:27+01:00",
+"anbieter": 20,
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Crystal Palace hat das letzte Spiel verloren",
-"Chelsea hat das letzte Spiel gewonnen"
-],
-"meldungen": [
-"Chelsea bricht Leihe vorzeitig ab"
-]
 }
 },
 "epl-5ea1a696daf1": {
 "id": "epl-5ea1a696daf1",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-06T20:30+01:00",
 "p": [
-0.27744,
-0.26215,
-0.46041
+0.27671,
+0.26299,
+0.4603
 ],
 "modell": [
-0.24054,
+0.24061,
 0.28254,
-0.47692
+0.47685
 ],
 "markt": [
-0.27744,
-0.26215,
-0.46041
+0.27671,
+0.26299,
+0.4603
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 20 Anbietern, ohne deren Marge.",
 "Fulham erspielt 1,3 xG pro Spiel, Tottenham 1,4.",
 "Fulham lässt 1,8 xG pro Spiel zu, Tottenham 1,1."
 ],
@@ -1648,46 +1529,39 @@
 "quoten": {
 "quote": [
 3.36,
-3.52,
-2.05
+3.51,
+2.06
 ],
-"anbieter": 19,
-"stand": "2027-01-01T11:27+01:00",
+"anbieter": 20,
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Fulham hat das letzte Spiel verloren",
-"Tottenham hat das letzte Spiel unentschieden gespielt"
-],
-"meldungen": []
 }
 },
 "epl-b26692ad4633": {
 "id": "epl-b26692ad4633",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-06T20:30+01:00",
 "p": [
-0.44964,
-0.26301,
-0.28735
+0.42964,
+0.26748,
+0.30287
 ],
 "modell": [
-0.38528,
-0.27429,
-0.34043
+0.3853,
+0.27428,
+0.34042
 ],
 "markt": [
-0.44964,
-0.26301,
-0.28735
+0.42964,
+0.26748,
+0.30287
 ],
-"stufe": "mittel",
+"stufe": "hoch",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
+"Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 20 Anbietern, ohne deren Marge.",
 "Ipswich erspielt 1,1 xG pro Spiel, Coventry 1,1.",
 "Ipswich lässt 1,9 xG pro Spiel zu, Coventry 1,8."
 ],
@@ -1737,53 +1611,46 @@
 ],
 "quoten": {
 "quote": [
-2.11,
-3.51,
-3.22
+2.18,
+3.47,
+3.08
 ],
-"anbieter": 19,
-"stand": "2027-01-01T11:27+01:00",
+"anbieter": 20,
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Ipswich hat das letzte Spiel verloren",
-"Coventry hat das letzte Spiel verloren"
-],
-"meldungen": []
 }
 },
 "epl-81ef702a6307": {
 "id": "epl-81ef702a6307",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-06T21:15+01:00",
 "p": [
-0.29103,
-0.25954,
-0.44943
+0.30719,
+0.25997,
+0.43284
 ],
 "modell": [
 0.38269,
-0.28592,
-0.33139
+0.28591,
+0.3314
 ],
 "markt": [
-0.29103,
-0.25954,
-0.44943
+0.30719,
+0.25997,
+0.43284
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 12 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 10 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 20 Anbietern, ohne deren Marge.",
 "Leeds erspielt 1,6 xG pro Spiel, Man City 1,9.",
 "Leeds lässt 1,1 xG pro Spiel zu, Man City 1,2."
 ],
 "lam": [
 1.38,
-1.26
+1.27
 ],
 "teams": [
 {
@@ -1827,47 +1694,40 @@
 ],
 "quoten": {
 "quote": [
-3.23,
-3.57,
-2.09
+3.04,
+3.54,
+2.17
 ],
-"anbieter": 19,
-"stand": "2027-01-01T11:27+01:00",
+"anbieter": 20,
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Leeds hat das letzte Spiel gewonnen",
-"Man City hat das letzte Spiel unentschieden gespielt"
-],
-"meldungen": []
 }
 },
 "epl-78e49eb1ce17": {
 "id": "epl-78e49eb1ce17",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-07T21:00+01:00",
 "p": [
-0.47123,
-0.24577,
-0.28301
+0.47712,
+0.2444,
+0.27848
 ],
 "modell": [
-0.43311,
-0.25821,
-0.30869
+0.4331,
+0.25822,
+0.30868
 ],
 "markt": [
-0.47123,
-0.24577,
-0.28301
+0.47712,
+0.2444,
+0.27848
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 20 Anbietern, ohne deren Marge.",
 "Man United erspielt 1,8 xG pro Spiel, Newcastle 1,3.",
 "Man United lässt 1,8 xG pro Spiel zu, Newcastle 1,6."
 ],
@@ -1917,20 +1777,13 @@
 ],
 "quoten": {
 "quote": [
-2.01,
-3.74,
-3.26
+1.98,
+3.77,
+3.33
 ],
-"anbieter": 19,
-"stand": "2027-01-01T11:27+01:00",
+"anbieter": 20,
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
-},
-"anlass": {
-"ereignisse": [
-"Man United hat das letzte Spiel gewonnen",
-"Newcastle hat das letzte Spiel unentschieden gespielt"
-],
-"meldungen": []
 }
 }
 },
@@ -2331,16 +2184,16 @@
 }
 ],
 "fehler": null,
-"statistik": "2027-01-01T11:29+01:00",
+"statistik": "2027-01-02T11:35+01:00",
 "credits": {
-"rest": 499,
-"stand": "2027-01-01T10:29+00:00"
+"rest": 489,
+"stand": "2027-01-02T10:35+00:00"
 },
 "spaeter": null
 },
 "laliga": {
-"letzte": "2027-01-01T11:29+01:00",
-"abruf": "2027-01-01T11:29+01:00",
+"letzte": "2027-01-02T11:35+01:00",
+"abruf": "2027-01-02T11:35+01:00",
 "termine": [
 {
 "id": "laliga-ff08e916069f",
@@ -2466,26 +2319,26 @@
 "letzter": {
 "laliga-ff08e916069f": {
 "id": "laliga-ff08e916069f",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-02T14:00+01:00",
 "p": [
-0.19341,
-0.23418,
-0.57241
+0.1833,
+0.23144,
+0.58526
 ],
 "modell": [
-0.2325,
-0.25079,
-0.51671
+0.23262,
+0.25083,
+0.51656
 ],
 "markt": [
-0.19341,
-0.23418,
-0.57241
+0.1833,
+0.23144,
+0.58526
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 7 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge.",
@@ -2538,37 +2391,37 @@
 ],
 "quoten": {
 "quote": [
-4.76,
-3.98,
-1.69
+5.06,
+4.06,
+1.65
 ],
 "anbieter": 17,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-c2478bdbc2c0": {
 "id": "laliga-c2478bdbc2c0",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-02T16:15+01:00",
 "p": [
-0.36392,
-0.28809,
-0.34799
+0.34818,
+0.29333,
+0.35849
 ],
 "modell": [
-0.40243,
-0.28117,
-0.3164
+0.40249,
+0.28115,
+0.31635
 ],
 "markt": [
-0.36392,
-0.28809,
-0.34799
+0.34818,
+0.29333,
+0.35849
 ],
-"stufe": "hoch",
+"stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen nah beieinander."
+"Eigenes Modell und Markt liegen bis zu 5 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
@@ -2621,33 +2474,33 @@
 ],
 "quoten": {
 "quote": [
-2.6,
-3.28,
-2.72
+2.73,
+3.23,
+2.67
 ],
 "anbieter": 19,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-34def6f47501": {
 "id": "laliga-34def6f47501",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-02T18:30+01:00",
 "p": [
-0.60278,
-0.21665,
-0.18058
+0.58918,
+0.2234,
+0.18742
 ],
 "modell": [
-0.582,
-0.22532,
-0.19268
+0.58198,
+0.22533,
+0.19269
 ],
 "markt": [
-0.60278,
-0.21665,
-0.18058
+0.58918,
+0.2234,
+0.18742
 ],
 "stufe": "hoch",
 "stufe_gruende": [
@@ -2704,37 +2557,37 @@
 ],
 "quoten": {
 "quote": [
-1.6,
-4.27,
-5.06
+1.64,
+4.19,
+4.92
 ],
 "anbieter": 19,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-4702c0883977": {
 "id": "laliga-4702c0883977",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-02T21:00+01:00",
 "p": [
-0.05718,
-0.10656,
-0.83627
+0.06414,
+0.11184,
+0.82402
 ],
 "modell": [
-0.10016,
-0.1638,
-0.73604
+0.10026,
+0.16389,
+0.73584
 ],
 "markt": [
-0.05718,
-0.10656,
-0.83627
+0.06414,
+0.11184,
+0.82402
 ],
-"stufe": "niedrig",
+"stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 10 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 9 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
@@ -2787,33 +2640,33 @@
 ],
 "quoten": {
 "quote": [
-14.32,
-8.21,
-1.16
+13.03,
+7.83,
+1.18
 ],
 "anbieter": 18,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-53155e04237a": {
 "id": "laliga-53155e04237a",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-03T14:00+01:00",
 "p": [
-0.50525,
-0.24203,
-0.25273
+0.50564,
+0.24088,
+0.25347
 ],
 "modell": [
-0.51776,
-0.2564,
+0.51777,
+0.25639,
 0.22584
 ],
 "markt": [
-0.50525,
-0.24203,
-0.25273
+0.50564,
+0.24088,
+0.25347
 ],
 "stufe": "hoch",
 "stufe_gruende": [
@@ -2870,33 +2723,33 @@
 ],
 "quoten": {
 "quote": [
-1.9,
-3.84,
-3.68
+1.89,
+3.87,
+3.7
 ],
 "anbieter": 19,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-fc024ad509a9": {
 "id": "laliga-fc024ad509a9",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-03T16:15+01:00",
 "p": [
-0.90506,
-0.0681,
-0.02684
+0.90512,
+0.06665,
+0.02823
 ],
 "modell": [
-0.84166,
-0.11532,
-0.04302
+0.84153,
+0.1154,
+0.04308
 ],
 "markt": [
-0.90506,
-0.0681,
-0.02684
+0.90512,
+0.06665,
+0.02823
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -2954,36 +2807,36 @@
 "quoten": {
 "quote": [
 1.08,
-12.07,
-25.54
+12.21,
+25.78
 ],
 "anbieter": 19,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-b5903f892ee3": {
 "id": "laliga-b5903f892ee3",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-03T18:30+01:00",
 "p": [
-0.21712,
-0.2187,
-0.56418
+0.21676,
+0.21572,
+0.56752
 ],
 "modell": [
-0.16527,
-0.20244,
-0.63229
+0.16538,
+0.20252,
+0.6321
 ],
 "markt": [
-0.21712,
-0.2187,
-0.56418
+0.21676,
+0.21572,
+0.56752
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 7 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
@@ -3036,33 +2889,33 @@
 ],
 "quoten": {
 "quote": [
-4.24,
-4.25,
-1.7
+4.26,
+4.32,
+1.69
 ],
 "anbieter": 19,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-b8be5d6fc327": {
 "id": "laliga-b8be5d6fc327",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-03T18:30+01:00",
 "p": [
-0.38256,
-0.26645,
-0.35099
+0.38349,
+0.26753,
+0.34898
 ],
 "modell": [
-0.33686,
-0.27453,
-0.38861
+0.33693,
+0.27452,
+0.38855
 ],
 "markt": [
-0.38256,
-0.26645,
-0.35099
+0.38349,
+0.26753,
+0.34898
 ],
 "stufe": "hoch",
 "stufe_gruende": [
@@ -3121,33 +2974,33 @@
 "quote": [
 2.49,
 3.51,
-2.7
+2.71
 ],
 "anbieter": 19,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-6c6e37e9f543": {
 "id": "laliga-6c6e37e9f543",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-03T21:00+01:00",
 "p": [
-0.50608,
-0.26862,
-0.22529
+0.50683,
+0.26865,
+0.22452
 ],
 "modell": [
-0.40657,
-0.29433,
-0.2991
+0.40661,
+0.2943,
+0.29909
 ],
 "markt": [
-0.50608,
-0.26862,
-0.22529
+0.50683,
+0.26865,
+0.22452
 ],
-"stufe": "mittel",
+"stufe": "niedrig",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 10 Punkte auseinander."
 ],
@@ -3207,32 +3060,32 @@
 4.13
 ],
 "anbieter": 19,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-efabfbb5bd7d": {
 "id": "laliga-efabfbb5bd7d",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-04T21:00+01:00",
 "p": [
-0.57835,
-0.22517,
-0.19648
+0.57616,
+0.22527,
+0.19858
 ],
 "modell": [
-0.40225,
-0.25915,
-0.3386
+0.40231,
+0.25916,
+0.33853
 ],
 "markt": [
-0.57835,
-0.22517,
-0.19648
+0.57616,
+0.22527,
+0.19858
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 18 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 17 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
@@ -3287,35 +3140,35 @@
 "quote": [
 1.67,
 4.11,
-4.65
+4.64
 ],
 "anbieter": 19,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-291ea6f31719": {
 "id": "laliga-291ea6f31719",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-08T21:00+01:00",
 "p": [
-0.41013,
-0.29587,
-0.29401
+0.37432,
+0.30748,
+0.31819
 ],
 "modell": [
-0.51132,
-0.27904,
-0.20964
+0.51133,
+0.27901,
+0.20966
 ],
 "markt": [
-0.41013,
-0.29587,
-0.29401
+0.37432,
+0.30748,
+0.31819
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 10 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 14 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 15 Anbietern, ohne deren Marge.",
@@ -3368,33 +3221,33 @@
 ],
 "quoten": {
 "quote": [
-2.31,
-3.17,
-3.17
+2.51,
+3.05,
+2.98
 ],
 "anbieter": 15,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:34+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-98c3bd8bef44": {
 "id": "laliga-98c3bd8bef44",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-09T14:00+01:00",
 "p": [
-0.80688,
-0.11913,
-0.07399
+0.80707,
+0.11902,
+0.07392
 ],
 "modell": [
-0.82235,
-0.11608,
-0.06156
+0.82222,
+0.11616,
+0.06162
 ],
 "markt": [
-0.80688,
-0.11913,
-0.07399
+0.80707,
+0.11902,
+0.07392
 ],
 "stufe": "hoch",
 "stufe_gruende": [
@@ -3452,17 +3305,17 @@
 "quoten": {
 "quote": [
 1.2,
-7.3,
-11.37
+7.32,
+11.41
 ],
 "anbieter": 14,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:34+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-601eb778e220": {
 "id": "laliga-601eb778e220",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-09T16:15+01:00",
 "p": [
 0.40418,
@@ -3470,9 +3323,9 @@
 0.32004
 ],
 "modell": [
-0.40511,
-0.27867,
-0.31622
+0.40515,
+0.27865,
+0.31619
 ],
 "markt": [
 0.40418,
@@ -3535,32 +3388,32 @@
 "quoten": {
 "quote": [
 2.35,
-3.36,
+3.37,
 2.93
 ],
 "anbieter": 15,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:34+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-a7c6fe3787f7": {
 "id": "laliga-a7c6fe3787f7",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-09T21:00+01:00",
 "p": [
-0.91434,
+0.91428,
 0.05913,
-0.02653
+0.0266
 ],
 "modell": [
-0.8533,
-0.10176,
-0.04495
+0.85314,
+0.10185,
+0.04501
 ],
 "markt": [
-0.91434,
+0.91428,
 0.05913,
-0.02653
+0.0266
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -3618,32 +3471,32 @@
 "quoten": {
 "quote": [
 1.06,
-13.61,
-25.75
+13.8,
+25.95
 ],
 "anbieter": 15,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:34+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-989d110066ff": {
 "id": "laliga-989d110066ff",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-10T14:00+01:00",
 "p": [
-0.40991,
-0.26277,
-0.32732
+0.41019,
+0.26403,
+0.32577
 ],
 "modell": [
-0.46722,
-0.25172,
-0.28105
+0.46718,
+0.25174,
+0.28108
 ],
 "markt": [
-0.40991,
-0.26277,
-0.32732
+0.41019,
+0.26403,
+0.32577
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -3700,33 +3553,33 @@
 ],
 "quoten": {
 "quote": [
-2.3,
-3.53,
+2.31,
+3.52,
 2.87
 ],
 "anbieter": 15,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:34+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-1dc6e19e3fd0": {
 "id": "laliga-1dc6e19e3fd0",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-10T16:15+01:00",
 "p": [
-0.31974,
-0.26575,
-0.41451
+0.32163,
+0.26413,
+0.41424
 ],
 "modell": [
-0.37454,
-0.27883,
-0.34663
+0.37458,
+0.27882,
+0.34659
 ],
 "markt": [
-0.31974,
-0.26575,
-0.41451
+0.32163,
+0.26413,
+0.41424
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -3783,33 +3636,33 @@
 ],
 "quoten": {
 "quote": [
-2.94,
+2.95,
 3.52,
-2.27
+2.26
 ],
 "anbieter": 15,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:34+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-db0c21acf154": {
 "id": "laliga-db0c21acf154",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-10T16:15+01:00",
 "p": [
-0.58804,
-0.23673,
-0.17523
+0.58847,
+0.23757,
+0.17396
 ],
 "modell": [
-0.479,
-0.27389,
-0.24711
+0.47898,
+0.27388,
+0.24714
 ],
 "markt": [
-0.58804,
-0.23673,
-0.17523
+0.58847,
+0.23757,
+0.17396
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
@@ -3871,28 +3724,28 @@
 5.17
 ],
 "anbieter": 15,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:34+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-cb14a508b51a": {
 "id": "laliga-cb14a508b51a",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-10T18:30+01:00",
 "p": [
-0.49679,
-0.24051,
-0.2627
+0.49629,
+0.24127,
+0.26243
 ],
 "modell": [
-0.43811,
+0.43813,
 0.26862,
-0.29327
+0.29326
 ],
 "markt": [
-0.49679,
-0.24051,
-0.2627
+0.49629,
+0.24127,
+0.26243
 ],
 "stufe": "mittel",
 "stufe_gruende": [
@@ -3951,31 +3804,31 @@
 "quote": [
 1.92,
 3.83,
-3.53
+3.52
 ],
 "anbieter": 15,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:34+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-3edf65a55f7a": {
 "id": "laliga-3edf65a55f7a",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-10T21:00+01:00",
 "p": [
-0.08218,
-0.13251,
-0.78532
+0.08204,
+0.13276,
+0.78519
 ],
 "modell": [
-0.07253,
-0.12233,
-0.80513
+0.07264,
+0.12245,
+0.8049
 ],
 "markt": [
-0.08218,
-0.13251,
-0.78532
+0.08204,
+0.13276,
+0.78519
 ],
 "stufe": "hoch",
 "stufe_gruende": [
@@ -4032,33 +3885,33 @@
 ],
 "quoten": {
 "quote": [
-9.99,
-6.62,
+9.97,
+6.61,
 1.23
 ],
 "anbieter": 15,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:34+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga-4a078ace1991": {
 "id": "laliga-4a078ace1991",
-"zeit": "2027-01-01T11:29+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-11T21:00+01:00",
 "p": [
-0.50554,
-0.268,
-0.22645
+0.50856,
+0.26632,
+0.22511
 ],
 "modell": [
-0.549,
-0.2611,
-0.1899
+0.54898,
+0.26109,
+0.18994
 ],
 "markt": [
-0.50554,
-0.268,
-0.22645
+0.50856,
+0.26632,
+0.22511
 ],
 "stufe": "hoch",
 "stufe_gruende": [
@@ -4115,12 +3968,12 @@
 ],
 "quoten": {
 "quote": [
-1.89,
-3.48,
-4.03
+1.88,
+3.49,
+4.07
 ],
 "anbieter": 15,
-"stand": "2027-01-01T11:27+01:00",
+"stand": "2027-01-02T11:34+01:00",
 "quelle": "The Odds API"
 }
 }
@@ -4209,10 +4062,10 @@
 },
 "auswertung": [],
 "fehler": null,
-"statistik": "2027-01-01T11:29+01:00",
+"statistik": "2027-01-02T11:35+01:00",
 "credits": {
-"rest": 498,
-"stand": "2027-01-01T10:29+00:00"
+"rest": 488,
+"stand": "2027-01-02T10:35+00:00"
 },
 "spaeter": null
 },
@@ -8558,82 +8411,9 @@ true
 }
 },
 "elc": {
-"letzte": "2027-01-01T11:29+01:00",
+"letzte": "2027-01-02T11:35+01:00",
 "abruf": "2027-01-01T11:29+01:00",
-"termine": [
-{
-"id": "elc-3db4d9ab5269",
-"anstoss": "2027-01-01T13:30+01:00",
-"heim": "Millwall",
-"gast": "Wolverhampton Wanderers"
-},
-{
-"id": "elc-0fa2c3a662fc",
-"anstoss": "2027-01-01T16:00+01:00",
-"heim": "Birmingham City",
-"gast": "Portsmouth"
-},
-{
-"id": "elc-1bc2adecf74f",
-"anstoss": "2027-01-01T16:00+01:00",
-"heim": "West Bromwich Albion",
-"gast": "Stoke City"
-},
-{
-"id": "elc-464abd874323",
-"anstoss": "2027-01-01T16:00+01:00",
-"heim": "Norwich City",
-"gast": "Lincoln City"
-},
-{
-"id": "elc-5b81cd2df3e1",
-"anstoss": "2027-01-01T16:00+01:00",
-"heim": "Southampton",
-"gast": "Cardiff City"
-},
-{
-"id": "elc-5fb2429c81f1",
-"anstoss": "2027-01-01T16:00+01:00",
-"heim": "Swansea City",
-"gast": "Charlton Athletic"
-},
-{
-"id": "elc-876fa4d62384",
-"anstoss": "2027-01-01T16:00+01:00",
-"heim": "Watford",
-"gast": "Queens Park Rangers"
-},
-{
-"id": "elc-8cc0bbc69d1a",
-"anstoss": "2027-01-01T16:00+01:00",
-"heim": "Bristol City",
-"gast": "West Ham United"
-},
-{
-"id": "elc-9db614aa2f2d",
-"anstoss": "2027-01-01T16:00+01:00",
-"heim": "Derby County",
-"gast": "Blackburn Rovers"
-},
-{
-"id": "elc-f94ca803c14a",
-"anstoss": "2027-01-01T16:00+01:00",
-"heim": "Middlesbrough",
-"gast": "Preston North End"
-},
-{
-"id": "elc-f965485de296",
-"anstoss": "2027-01-01T16:00+01:00",
-"heim": "Wrexham AFC",
-"gast": "Bolton Wanderers"
-},
-{
-"id": "elc-034a89f89074",
-"anstoss": "2027-01-01T18:30+01:00",
-"heim": "Burnley",
-"gast": "Sheffield United"
-}
-],
+"termine": [],
 "letzter": {
 "elc-3db4d9ab5269": {
 "id": "elc-3db4d9ab5269",
@@ -10057,7 +9837,7 @@ true
 }
 ],
 "fehler": null,
-"statistik": "2027-01-01T11:29+01:00",
+"statistik": "2027-01-02T11:35+01:00",
 "spaeter": null,
 "credits": {
 "rest": 497,
@@ -10065,8 +9845,8 @@ true
 }
 },
 "laliga2": {
-"letzte": "2027-01-01T11:29+01:00",
-"abruf": "2026-12-30T11:26+01:00",
+"letzte": "2027-01-02T11:35+01:00",
+"abruf": "2027-01-02T11:35+01:00",
 "termine": [
 {
 "id": "laliga2-0ea1d0cd4cc1",
@@ -10133,34 +9913,40 @@ true
 "anstoss": "2027-01-04T21:00+01:00",
 "heim": "CD Eldense",
 "gast": "AD Ceuta FC"
+},
+{
+"id": "laliga2-282e2b25be1f",
+"anstoss": "2027-01-08T20:30+01:00",
+"heim": "Sabadell FC",
+"gast": "Real Valladolid CF"
 }
 ],
 "letzter": {
 "laliga2-0ea1d0cd4cc1": {
 "id": "laliga2-0ea1d0cd4cc1",
-"zeit": "2026-12-30T11:26+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-02T14:00+01:00",
 "p": [
-0.58189,
-0.2331,
-0.18502
+0.56884,
+0.23495,
+0.19621
 ],
 "modell": [
-0.50257,
-0.26623,
-0.2312
+0.5023,
+0.26631,
+0.23139
 ],
 "markt": [
-0.58189,
-0.2331,
-0.18502
+0.56884,
+0.23495,
+0.19621
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 8 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 7 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
 "Eibar erspielt 1,4 xG pro Spiel, Sociedad B 1,2.",
 "Eibar lässt 1,2 xG pro Spiel zu, Sociedad B 1,5."
 ],
@@ -10210,40 +9996,40 @@ true
 ],
 "quoten": {
 "quote": [
-1.61,
-3.82,
-4.62
+1.65,
+3.8,
+4.49
 ],
-"anbieter": 17,
-"stand": "2026-12-30T11:25+01:00",
+"anbieter": 18,
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga2-43bc230437ad": {
 "id": "laliga2-43bc230437ad",
-"zeit": "2026-12-30T11:26+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-02T16:15+01:00",
 "p": [
-0.51124,
-0.26741,
-0.22134
+0.48296,
+0.27117,
+0.24587
 ],
 "modell": [
-0.37823,
-0.30385,
-0.31792
+0.37824,
+0.30381,
+0.31795
 ],
 "markt": [
-0.51124,
-0.26741,
-0.22134
+0.48296,
+0.27117,
+0.24587
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 13 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 10 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 15 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge.",
 "Girona erspielt 1,4 xG pro Spiel, Sabadell 1,2.",
 "Girona lässt 1,4 xG pro Spiel zu, Sabadell 1,1."
 ],
@@ -10293,46 +10079,46 @@ true
 ],
 "quoten": {
 "quote": [
-1.82,
-3.36,
-4.02
+1.94,
+3.33,
+3.7
 ],
-"anbieter": 15,
-"stand": "2026-12-30T11:25+01:00",
+"anbieter": 17,
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga2-d7939407193e": {
 "id": "laliga2-d7939407193e",
-"zeit": "2026-12-30T11:26+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-02T18:30+01:00",
 "p": [
-0.50346,
-0.26695,
-0.22959
+0.53342,
+0.25848,
+0.2081
 ],
 "modell": [
-0.50253,
-0.25945,
-0.23802
+0.50247,
+0.2595,
+0.23803
 ],
 "markt": [
-0.50346,
-0.26695,
-0.22959
+0.53342,
+0.25848,
+0.2081
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Valladolid erspielt 1,5 xG pro Spiel, Burgos 1,3.",
 "Valladolid lässt 1,4 xG pro Spiel zu, Burgos 1,3."
 ],
 "lam": [
 1.73,
-1.14
+1.13
 ],
 "teams": [
 {
@@ -10376,40 +10162,40 @@ true
 ],
 "quoten": {
 "quote": [
-1.85,
-3.36,
-3.87
+1.75,
+3.51,
+4.25
 ],
-"anbieter": 18,
-"stand": "2026-12-30T11:25+01:00",
+"anbieter": 19,
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga2-09a1643e0495": {
 "id": "laliga2-09a1643e0495",
-"zeit": "2026-12-30T11:26+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-02T21:00+01:00",
 "p": [
-0.37481,
-0.27761,
-0.34758
+0.34886,
+0.29416,
+0.35698
 ],
 "modell": [
 0.48213,
 0.27449,
-0.24338
+0.24337
 ],
 "markt": [
-0.37481,
-0.27761,
-0.34758
+0.34886,
+0.29416,
+0.35698
 ],
 "stufe": "niedrig",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 11 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 13 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge.",
 "Granada erspielt 1,5 xG pro Spiel, Almería 1,5.",
 "Granada lässt 1,2 xG pro Spiel zu, Almería 1,2."
 ],
@@ -10459,40 +10245,40 @@ true
 ],
 "quoten": {
 "quote": [
-2.45,
-3.23,
-2.63
+2.63,
+3.1,
+2.58
 ],
-"anbieter": 18,
-"stand": "2026-12-30T11:25+01:00",
+"anbieter": 17,
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga2-068144fa8f5b": {
 "id": "laliga2-068144fa8f5b",
-"zeit": "2026-12-30T11:26+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-03T14:00+01:00",
 "p": [
-0.51207,
-0.23921,
-0.24872
+0.51163,
+0.23288,
+0.25549
 ],
 "modell": [
-0.59664,
-0.21938,
-0.18398
+0.59647,
+0.21949,
+0.18404
 ],
 "markt": [
-0.51207,
-0.23921,
-0.24872
+0.51163,
+0.23288,
+0.25549
 ],
 "stufe": "mittel",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen bis zu 8 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Córdoba erspielt 1,8 xG pro Spiel, Andorra 1,4.",
 "Córdoba lässt 1,6 xG pro Spiel zu, Andorra 1,2."
 ],
@@ -10542,40 +10328,40 @@ true
 ],
 "quoten": {
 "quote": [
-1.81,
-3.69,
-3.58
+1.83,
+3.79,
+3.49
 ],
-"anbieter": 18,
-"stand": "2026-12-30T11:25+01:00",
+"anbieter": 19,
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga2-f38172743d95": {
 "id": "laliga2-f38172743d95",
-"zeit": "2026-12-30T11:26+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-03T16:15+01:00",
 "p": [
-0.37248,
-0.27665,
-0.35087
+0.36954,
+0.2773,
+0.35316
 ],
 "modell": [
-0.37514,
-0.28773,
-0.33713
+0.37517,
+0.28774,
+0.33709
 ],
 "markt": [
-0.37248,
-0.27665,
-0.35087
+0.36954,
+0.2773,
+0.35316
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Cádiz erspielt 1,1 xG pro Spiel, Albacete 1,3.",
 "Cádiz lässt 1,3 xG pro Spiel zu, Albacete 1,5."
 ],
@@ -10625,40 +10411,40 @@ true
 ],
 "quoten": {
 "quote": [
-2.45,
+2.48,
 3.26,
-2.62
+2.59
 ],
-"anbieter": 18,
-"stand": "2026-12-30T11:25+01:00",
+"anbieter": 19,
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga2-396fde82619b": {
 "id": "laliga2-396fde82619b",
-"zeit": "2026-12-30T11:26+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-03T18:30+01:00",
 "p": [
-0.23965,
-0.26317,
-0.49718
+0.24496,
+0.26348,
+0.49156
 ],
 "modell": [
-0.24264,
-0.2847,
-0.47266
+0.24302,
+0.28476,
+0.47222
 ],
 "markt": [
-0.23965,
-0.26317,
-0.49718
+0.24496,
+0.26348,
+0.49156
 ],
 "stufe": "hoch",
 "stufe_gruende": [
 "Eigenes Modell und Markt liegen nah beieinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Oviedo erspielt 1,2 xG pro Spiel, Castellón 1,7.",
 "Oviedo lässt 1,5 xG pro Spiel zu, Castellón 0,9."
 ],
@@ -10708,40 +10494,40 @@ true
 ],
 "quoten": {
 "quote": [
-3.7,
-3.39,
-1.88
+3.66,
+3.42,
+1.89
 ],
-"anbieter": 18,
-"stand": "2026-12-30T11:25+01:00",
+"anbieter": 19,
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga2-7ebb150849e0": {
 "id": "laliga2-7ebb150849e0",
-"zeit": "2026-12-30T11:26+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-03T18:30+01:00",
 "p": [
-0.4532,
-0.28353,
-0.26327
+0.45057,
+0.28113,
+0.26829
 ],
 "modell": [
-0.37694,
-0.30805,
-0.31501
+0.37702,
+0.30799,
+0.31499
 ],
 "markt": [
-0.4532,
-0.28353,
-0.26327
+0.45057,
+0.28113,
+0.26829
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 8 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 7 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 19 Anbietern, ohne deren Marge.",
 "Las Palmas erspielt 1,1 xG pro Spiel, Tenerife 0,9.",
 "Las Palmas lässt 1,4 xG pro Spiel zu, Tenerife 1,1."
 ],
@@ -10791,40 +10577,40 @@ true
 ],
 "quoten": {
 "quote": [
-2.04,
-3.18,
-3.39
+2.06,
+3.21,
+3.36
 ],
-"anbieter": 18,
-"stand": "2026-12-30T11:25+01:00",
+"anbieter": 19,
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga2-1f9691796f47": {
 "id": "laliga2-1f9691796f47",
-"zeit": "2026-12-30T11:26+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-03T21:00+01:00",
 "p": [
-0.54616,
-0.25994,
-0.1939
+0.53887,
+0.25936,
+0.20177
 ],
 "modell": [
-0.4856,
-0.29877,
-0.21562
+0.48564,
+0.2987,
+0.21566
 ],
 "markt": [
-0.54616,
-0.25994,
-0.1939
+0.53887,
+0.25936,
+0.20177
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 5 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
 "Mallorca erspielt 1,2 xG pro Spiel, Gijón 1,2.",
 "Mallorca lässt 1,2 xG pro Spiel zu, Gijón 1,1."
 ],
@@ -10874,37 +10660,37 @@ true
 ],
 "quoten": {
 "quote": [
-1.71,
-3.45,
-4.42
+1.74,
+3.44,
+4.37
 ],
-"anbieter": 17,
-"stand": "2026-12-30T11:25+01:00",
+"anbieter": 18,
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga2-4a6bc9ad102e": {
 "id": "laliga2-4a6bc9ad102e",
-"zeit": "2026-12-30T11:26+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-04T19:00+01:00",
 "p": [
-0.55446,
-0.24152,
-0.20401
+0.55155,
+0.24366,
+0.20479
 ],
 "modell": [
-0.48702,
-0.26102,
-0.25196
+0.48695,
+0.26108,
+0.25198
 ],
 "markt": [
-0.55446,
-0.24152,
-0.20401
+0.55155,
+0.24366,
+0.20479
 ],
 "stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen bis zu 7 Punkte auseinander."
+"Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
 ],
 "gruende": [
 "Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge.",
@@ -10957,40 +10743,40 @@ true
 ],
 "quoten": {
 "quote": [
-1.67,
-3.65,
-4.35
+1.68,
+3.66,
+4.33
 ],
 "anbieter": 17,
-"stand": "2026-12-30T11:25+01:00",
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
 }
 },
 "laliga2-e533f7cb8f1a": {
 "id": "laliga2-e533f7cb8f1a",
-"zeit": "2026-12-30T11:26+01:00",
+"zeit": "2027-01-02T11:35+01:00",
 "anstoss": "2027-01-04T21:00+01:00",
 "p": [
-0.55685,
-0.24901,
-0.19414
+0.57236,
+0.24384,
+0.1838
 ],
 "modell": [
-0.51239,
-0.25777,
-0.22984
+0.51207,
+0.25787,
+0.23005
 ],
 "markt": [
-0.55685,
-0.24901,
-0.19414
+0.57236,
+0.24384,
+0.1838
 ],
-"stufe": "hoch",
+"stufe": "mittel",
 "stufe_gruende": [
-"Eigenes Modell und Markt liegen nah beieinander."
+"Eigenes Modell und Markt liegen bis zu 6 Punkte auseinander."
 ],
 "gruende": [
-"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 17 Anbietern, ohne deren Marge.",
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 18 Anbietern, ohne deren Marge.",
 "Eldense erspielt 1,3 xG pro Spiel, Ceuta 1,3.",
 "Eldense lässt 1,1 xG pro Spiel zu, Ceuta 1,8."
 ],
@@ -11040,12 +10826,95 @@ true
 ],
 "quoten": {
 "quote": [
-1.68,
-3.59,
-4.47
+1.64,
+3.65,
+4.69
 ],
-"anbieter": 17,
-"stand": "2026-12-30T11:25+01:00",
+"anbieter": 18,
+"stand": "2027-01-02T11:33+01:00",
+"quelle": "The Odds API"
+}
+},
+"laliga2-282e2b25be1f": {
+"id": "laliga2-282e2b25be1f",
+"zeit": "2027-01-02T11:35+01:00",
+"anstoss": "2027-01-08T20:30+01:00",
+"p": [
+0.42296,
+0.30042,
+0.27663
+],
+"modell": [
+0.50057,
+0.27589,
+0.22355
+],
+"markt": [
+0.42296,
+0.30042,
+0.27663
+],
+"stufe": "mittel",
+"stufe_gruende": [
+"Eigenes Modell und Markt liegen bis zu 8 Punkte auseinander."
+],
+"gruende": [
+"Die Prozente sind der mittlere Wert (Median) aus den Quoten von 10 Anbietern, ohne deren Marge.",
+"Sabadell erspielt 1,2 xG pro Spiel, Valladolid 1,5.",
+"Sabadell lässt 1,1 xG pro Spiel zu, Valladolid 1,4."
+],
+"lam": [
+1.58,
+0.98
+],
+"teams": [
+{
+"spiele": 19,
+"tore": 0.89,
+"gegentore": 0.89,
+"tore_heim": 1.22,
+"gegentore_heim": 0.67,
+"tore_ausw": 0.6,
+"gegentore_ausw": 1.1,
+"xg": 1.21,
+"xg_gegen": 1.05,
+"ecken": 2.26,
+"form": [
+"U",
+"U",
+"U",
+"U",
+"S"
+]
+},
+{
+"spiele": 19,
+"tore": 1.63,
+"gegentore": 1.42,
+"tore_heim": 2.22,
+"gegentore_heim": 1.44,
+"tore_ausw": 1.1,
+"gegentore_ausw": 1.4,
+"xg": 1.49,
+"xg_gegen": 1.44,
+"ecken": 0.42,
+"form": [
+"U",
+"S",
+"N",
+"S",
+"S"
+]
+}
+],
+"quoten": {
+"quote": [
+2.15,
+2.98,
+3.21
+],
+"anbieter": 10,
+"stand": "2027-01-02T11:33+01:00",
 "quelle": "The Odds API"
 }
 }
@@ -11094,15 +10963,19 @@ true
 "laliga2-e533f7cb8f1a": [
 "CD Eldense",
 "AD Ceuta FC"
+],
+"laliga2-282e2b25be1f": [
+"Sabadell FC",
+"Real Valladolid CF"
 ]
 },
 "auswertung": [],
 "fehler": null,
-"statistik": "2027-01-01T11:29+01:00",
+"statistik": "2027-01-02T11:35+01:00",
 "spaeter": null,
 "credits": {
-"rest": 99,
-"stand": "2026-12-30T10:26+00:00"
+"rest": 487,
+"stand": "2027-01-02T10:35+00:00"
 }
 }
 }
